@@ -64,8 +64,8 @@ a {
   position: sticky;
   z-index: 2;
   top: 0;
-  border-bottom: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(16, 40, 58, 0.98);
 }
 
 .site-nav {
@@ -84,7 +84,7 @@ a {
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 24px;
-  color: #435261;
+  color: rgba(255, 255, 255, 0.9);
   font-size: 13px;
   font-weight: 600;
 }
@@ -343,12 +343,51 @@ h1 {
   gap: 18px;
 }
 
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.whatsapp-float {
+  position: fixed;
+  z-index: 9;
+  right: 22px;
+  bottom: 22px;
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border-radius: 50%;
+  background: #25d366;
+  box-shadow: 0 4px 14px rgba(16, 39, 56, 0.24);
+  color: #fff;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-2px);
+  background: #1ebc59;
+}
+
+.whatsapp-float svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
 @media (max-width: 760px) {
   .topline-inner,
   .contact-inner,
   .footer-inner {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .whatsapp-float {
+    right: 16px;
+    bottom: 16px;
   }
 
   .topline-inner {

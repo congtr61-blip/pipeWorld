@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f7f8fa" />
+    <meta name="theme-color" content="#10283a" />
     <meta
       name="description"
-      content="Looking for HDPE or PVC pipes in Botswana? PIPE WORLD supplies HDPE and U-PVC pressure pipes, fittings and electrical conduit. Contact our Gaborone team for specifications and a quotation."
+      content="PIPE WORLD manufactures BOBS-certified HDPE, PVC-U and PVC-M pipes in Botswana at its Selebi Phikwe factory, serving water, sewerage, agriculture, mining and municipal projects."
     />
     <title>HDPE &amp; PVC Pipes Supplier Botswana | PIPE WORLD</title>
     <link rel="canonical" href="https://www.pipeworld-bw.com/" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="HDPE &amp; PVC Pipes Supplier Botswana | PIPE WORLD" />
     <meta
       property="og:description"
-      content="Looking for HDPE or PVC pipes in Botswana? PIPE WORLD supplies HDPE and U-PVC pressure pipes, fittings and electrical conduit. Contact our Gaborone team for specifications and a quotation."
+      content="PIPE WORLD manufactures BOBS-certified HDPE, PVC-U and PVC-M pipes in Botswana at its Selebi Phikwe factory, serving water, sewerage, agriculture, mining and municipal projects."
     />
     <meta property="og:url" content="https://www.pipeworld-bw.com/" />
     <meta property="og:image" content="https://www.pipeworld-bw.com/assets/hero-pipeworld-delivery.jpg" />
@@ -24,7 +24,7 @@
     <meta name="twitter:title" content="HDPE &amp; PVC Pipes Supplier Botswana | PIPE WORLD" />
     <meta
       name="twitter:description"
-      content="Looking for HDPE or PVC pipes in Botswana? PIPE WORLD supplies HDPE and U-PVC pressure pipes, fittings and electrical conduit. Contact our Gaborone team for specifications and a quotation."
+      content="PIPE WORLD manufactures BOBS-certified HDPE, PVC-U and PVC-M pipes in Botswana at its Selebi Phikwe factory, serving water, sewerage, agriculture, mining and municipal projects."
     />
     <meta name="twitter:image" content="https://www.pipeworld-bw.com/assets/hero-pipeworld-delivery.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,9 +40,11 @@
         --muted: #667381;
         --blue: #1384d5;
         --blue-dark: #0868b2;
+        --lime: #c6db58;
         --pale: #f3f6f8;
         --line: #e1e7ec;
         --white: #fff;
+        --navy: #10283a;
         --content: 1200px;
         font-family: "DM Sans", "Manrope", Arial, sans-serif;
       }
@@ -121,8 +123,8 @@
         position: sticky;
         z-index: 10;
         top: 0;
-        background: rgba(255, 255, 255, 0.97);
-        box-shadow: 0 1px 0 rgba(16, 32, 45, 0.08);
+        background: rgba(16, 40, 58, 0.98);
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12);
         backdrop-filter: blur(14px);
       }
 
@@ -143,14 +145,13 @@
       .brand img {
         width: 167px;
         height: auto;
-        filter: brightness(0) saturate(100%) invert(29%) sepia(82%) saturate(1768%) hue-rotate(177deg) brightness(91%) contrast(101%);
       }
 
       .nav-links {
         display: flex;
         align-items: center;
         gap: clamp(19px, 2.6vw, 38px);
-        color: #344454;
+        color: rgba(255, 255, 255, 0.9);
         font-size: 13px;
         font-weight: 600;
       }
@@ -257,34 +258,28 @@
       }
 
       .hero-slides {
-        z-index: -2;
+        z-index: 0;
         overflow: hidden;
       }
 
       .hero-slide {
+        z-index: 0;
         visibility: hidden;
         opacity: 0;
-        transition: opacity 800ms ease, visibility 0s linear 800ms;
+        pointer-events: none;
+        transition: opacity 0.6s ease;
       }
 
-      .hero-slide.is-active {
+      .hero-slide.active {
+        z-index: 1;
         visibility: visible;
         opacity: 1;
-        transition-delay: 0s;
+        pointer-events: auto;
+        transition: opacity 0.6s ease;
       }
 
       .hero-slide img {
         object-fit: cover;
-      }
-
-      .hero::after {
-        position: absolute;
-        z-index: -1;
-        inset: 0;
-        background:
-          linear-gradient(90deg, rgba(8, 25, 40, 0.88) 0%, rgba(8, 25, 40, 0.72) 43%, rgba(8, 25, 40, 0.18) 100%),
-          linear-gradient(0deg, rgba(8, 25, 40, 0.3), transparent 55%);
-        content: "";
       }
 
       .hero-content {
@@ -370,7 +365,8 @@
       }
 
       .hero-slide-picker,
-      .hero-play-toggle {
+      .hero-play-toggle,
+      .hero-arrow {
         display: inline-grid;
         width: 36px;
         height: 36px;
@@ -385,9 +381,16 @@
       }
 
       .hero-slide-picker:hover,
-      .hero-play-toggle:hover {
+      .hero-play-toggle:hover,
+      .hero-arrow:hover {
         border-color: #fff;
         background: rgba(8, 25, 40, 0.75);
+      }
+
+      .hero-dot-controls {
+        display: flex;
+        align-items: center;
+        gap: 9px;
       }
 
       .hero-slide-picker {
@@ -410,7 +413,8 @@
       }
 
       .hero-slide-picker:focus-visible,
-      .hero-play-toggle:focus-visible {
+      .hero-play-toggle:focus-visible,
+      .hero-arrow:focus-visible {
         outline: 2px solid #fff;
         outline-offset: 3px;
       }
@@ -818,6 +822,10 @@
         font-weight: 700;
         letter-spacing: 0.12em;
         text-transform: uppercase;
+        padding: 9px 16px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.9);
+        color: #10283a;
       }
 
       .plant-content > p,
@@ -1045,6 +1053,10 @@
         margin-bottom: 20px;
       }
 
+      .credentials-head-lab {
+        margin-top: 30px;
+      }
+
       .credentials-head h3 {
         margin: 0;
         font-size: 17px;
@@ -1066,6 +1078,18 @@
         object-fit: contain;
       }
 
+      .credential-grid p {
+        grid-column: 1 / -1;
+        margin: 0;
+        padding: 16px;
+        border: 1px solid #e2e7eb;
+        border-radius: 3px;
+        background: #fff;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
       .news-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -1080,6 +1104,10 @@
         border-radius: 4px;
         background: #fff;
         transition: box-shadow 180ms ease, transform 180ms ease;
+      }
+
+      .news-card-placeholder {
+        grid-template-columns: 1fr;
       }
 
       .news-card:hover {
@@ -1478,6 +1506,537 @@
         cursor: pointer;
       }
 
+      .whatsapp-float {
+        position: fixed;
+        z-index: 9;
+        right: 76px;
+        bottom: 22px;
+        display: grid;
+        width: 48px;
+        height: 48px;
+        place-items: center;
+        border-radius: 50%;
+        background: #25d366;
+        box-shadow: 0 4px 14px rgba(16, 39, 56, 0.24);
+        color: #fff;
+        transition: background 160ms ease, transform 160ms ease;
+      }
+
+      .hero-slide:nth-child(1) img {
+        object-position: 72% center;
+      }
+
+      .hero-slide:nth-child(2) img {
+        object-position: 68% center;
+      }
+
+      .hero-slide:nth-child(3) img {
+        object-position: 72% center;
+      }
+
+      .hero-slide:nth-child(4) img {
+        object-position: 68% center;
+      }
+
+      .whatsapp-float:hover {
+        transform: translateY(-2px);
+        background: #1ebc59;
+      }
+
+      .whatsapp-float svg {
+        display: block;
+        width: 26px;
+        height: 26px;
+        fill: currentColor;
+      }
+
+      .hero-slide:nth-child(1) img {
+        object-position: 72% center;
+      }
+
+      .hero-slide:nth-child(2) img {
+        object-position: 68% center;
+      }
+
+      .hero-slide:nth-child(3) img {
+        object-position: 72% center;
+      }
+
+      .hero-slide:nth-child(4) img {
+        object-position: 68% center;
+      }
+
+      .topline {
+        display: none;
+        position: absolute;
+        z-index: 12;
+        top: 0;
+        right: 0;
+        left: 0;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.84);
+      }
+
+      .topbar {
+        top: 0;
+        margin-bottom: -83px;
+        background: transparent;
+        box-shadow: none;
+        backdrop-filter: none;
+        transition: background 220ms ease, box-shadow 220ms ease, backdrop-filter 220ms ease;
+      }
+
+      .nav-inner {
+        min-height: 83px;
+      }
+
+      .brand img {
+        filter: brightness(0) saturate(100%) invert(29%) sepia(82%) saturate(1768%) hue-rotate(177deg) brightness(91%) contrast(101%);
+      }
+
+      .nav-links {
+        gap: clamp(12px, 1.7vw, 24px);
+        font-size: 12px;
+      }
+
+      .nav-links a:not(.nav-contact)::after {
+        background: var(--lime);
+      }
+
+      .nav-contact,
+      .button {
+        border-color: var(--blue);
+        background: var(--blue);
+      }
+
+      .nav-contact:hover,
+      .button:hover {
+        border-color: var(--blue-dark);
+        background: var(--blue-dark);
+      }
+
+      body.is-scrolled .topbar {
+        background: rgba(255, 255, 255, 0.97);
+        box-shadow: 0 1px 0 rgba(16, 40, 58, 0.1);
+        backdrop-filter: blur(14px);
+      }
+
+      body.is-scrolled .nav-links {
+        color: #344454;
+      }
+
+      body.is-scrolled .menu-toggle {
+        border-color: var(--line);
+        background: #fff;
+        color: var(--ink);
+      }
+
+      body.is-scrolled .nav-links .language-toggle {
+        border-color: var(--line);
+        background: #fff;
+        color: #344454;
+      }
+
+      .hero {
+        min-height: 100svh;
+        background: #223b4c;
+      }
+
+      .hero-slides {
+        transform: translate3d(0, var(--hero-bg-y, 0), 0) scale(1.025);
+      }
+
+      .hero-content {
+        max-width: 860px;
+        padding: 140px 40px 170px;
+      }
+
+      .hero-content h1,
+      .hero h1 {
+        max-width: 760px;
+        color: #fff;
+        font-size: clamp(46px, 6.4vw, 82px);
+        line-height: 1.04;
+        text-shadow: 0 2px 16px rgba(8, 24, 36, 0.24);
+      }
+
+      .hero h1 span {
+        color: #fff;
+      }
+
+      .hero .hero-copy {
+        color: rgba(255, 255, 255, 0.92);
+        text-shadow: 0 1px 9px rgba(8, 24, 36, 0.22);
+      }
+
+      .hero .eyebrow {
+        color: var(--lime);
+      }
+
+      .hero .button:not(.button-light) {
+        border-color: var(--blue);
+        background: var(--blue);
+        color: #fff;
+      }
+
+      .hero .button:not(.button-light):hover {
+        border-color: var(--blue-dark);
+        background: var(--blue-dark);
+      }
+
+      .hero-caption {
+        right: auto;
+        bottom: 40px;
+        left: max(32px, calc((100vw - var(--content)) / 2));
+        z-index: 2;
+      }
+
+      .hero-controls {
+        right: max(32px, calc((100vw - var(--content)) / 2));
+        bottom: 24px;
+        z-index: 2;
+        gap: 8px;
+      }
+
+      .hero-slide-picker {
+        position: relative;
+        display: flex;
+        width: clamp(72px, 8.2vw, 112px);
+        height: 66px;
+        flex: 0 1 112px;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 5px;
+        padding: 4px 4px 8px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.38);
+        border-radius: 2px;
+        background: rgba(11, 30, 44, 0.18);
+        text-align: left;
+      }
+
+      .hero-slide-picker img {
+        width: 100%;
+        height: 38px;
+        flex: 0 0 auto;
+        object-fit: cover;
+      }
+
+      .hero-slide-picker span {
+        overflow: hidden;
+        color: #fff;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        line-height: 1;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .hero-slide-picker::after {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 2px;
+        background: var(--lime);
+        content: "";
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+
+      .hero-slide-picker[aria-pressed="true"] {
+        width: clamp(72px, 8.2vw, 112px);
+        border: 1px solid rgba(255, 255, 255, 0.78);
+        border-radius: 2px;
+        background: rgba(11, 30, 44, 0.22);
+      }
+
+      .hero-slide-picker[aria-pressed="true"]::after {
+        transform: scaleX(var(--hero-progress, 0));
+        transition: transform 6s linear;
+      }
+
+      .hero-slide-picker:focus-visible {
+        outline: 2px solid var(--lime);
+        outline-offset: 3px;
+      }
+
+      .hero-arrow,
+      .hero-play-toggle {
+        display: none;
+      }
+
+      .scroll-progress {
+        background: var(--lime);
+      }
+
+      .trust-strip {
+        display: none;
+      }
+
+      #products {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: #f7f9fa;
+      }
+
+      .product-scene {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .product-scene::after {
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.76);
+        content: "";
+      }
+
+      .product-scene img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.56;
+        transition: opacity 450ms ease, transform 700ms ease;
+      }
+
+      .product-card {
+        border: 1px solid rgba(225, 231, 236, 0.9);
+        border-top: 2px solid transparent;
+        background: rgba(255, 255, 255, 0.94);
+        transition: border-color 220ms ease, transform 220ms ease, background 220ms ease;
+      }
+
+      .product-card:hover,
+      .product-card.is-active {
+        border-top-color: var(--lime);
+        background: #fff;
+        box-shadow: none;
+      }
+
+      .product-card:hover {
+        transform: translateY(-3px);
+      }
+
+      .credential-documents {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+        margin: 0 0 24px;
+      }
+
+      .credential-document {
+        min-width: 0;
+        margin: 0;
+      }
+
+      .credential-document img {
+        width: 100%;
+        height: 160px;
+        padding: 8px;
+        border: 1px solid var(--line);
+        background: #fff;
+        object-fit: contain;
+      }
+
+      .credential-document figcaption {
+        padding-top: 8px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .credential-summary {
+        border: 1px solid var(--line);
+        border-top: 2px solid var(--lime);
+        box-shadow: none;
+      }
+
+      .tender-panel {
+        border-top-color: var(--lime);
+      }
+
+      .timeline-progress,
+      .timeline-item::before {
+        background-color: var(--lime);
+        border-color: var(--lime);
+      }
+
+      .timeline-progress {
+        background-color: var(--lime);
+      }
+
+      .plant-photo::after {
+        background: linear-gradient(90deg, rgba(10, 29, 43, 0.72), rgba(10, 29, 43, 0.36) 52%, rgba(10, 29, 43, 0.12));
+      }
+
+      .plant-content h2,
+      .plant-content > p,
+      .plant-content .feature-link {
+        text-shadow: none;
+      }
+
+      .plant-photo > span,
+      .plant-content .section-kicker,
+      .plant-content .feature-link,
+      .contact-hours a {
+        color: var(--lime);
+      }
+
+      .plant-content .factory-stat {
+        border-color: rgba(255, 255, 255, 0.42);
+        background: rgba(12, 34, 50, 0.3);
+      }
+
+      .section {
+        padding-block: 104px;
+      }
+
+      .section-header h2,
+      .plant-content h2,
+      .contact-hours h3 {
+        letter-spacing: -0.035em;
+      }
+
+      @media (max-width: 1180px) {
+        .topbar {
+          margin-bottom: -72px;
+        }
+
+        .nav-inner {
+          min-height: 72px;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .topline {
+          display: none;
+        }
+
+        .topbar {
+          margin-bottom: -70px;
+        }
+
+        .nav-inner {
+          min-height: 70px;
+        }
+
+        .nav-links {
+          background: var(--navy);
+        }
+
+        body.is-scrolled .nav-links {
+          background: #fff;
+        }
+
+        .hero {
+          min-height: 100svh;
+        }
+
+        .hero-content {
+          padding: 110px 24px 165px;
+        }
+
+        .hero-content h1,
+        .hero h1 {
+          font-size: clamp(40px, 11vw, 60px);
+        }
+
+        .hero-caption {
+          bottom: 88px;
+          left: 19px;
+          max-width: calc(100% - 38px);
+          font-size: 9px;
+        }
+
+        .hero-controls {
+          right: 16px;
+          bottom: 14px;
+          gap: 5px;
+        }
+
+        .hero-slide-picker,
+        .hero-slide-picker[aria-pressed="true"] {
+          width: clamp(48px, 14vw, 72px);
+          height: 54px;
+          flex-basis: clamp(48px, 14vw, 72px);
+          gap: 4px;
+          padding: 3px 3px 7px;
+        }
+
+        .hero-slide-picker img {
+          height: 34px;
+        }
+
+        .hero-slide-picker span {
+          font-size: 8px;
+        }
+
+        .section {
+          padding-block: 72px;
+        }
+
+        .credential-documents {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+
+        .credential-document:last-child {
+          display: none;
+        }
+
+        .credential-document img {
+          height: 130px;
+        }
+
+        .product-scene::after {
+          background: rgba(255, 255, 255, 0.84);
+        }
+      }
+
+      .contact-location {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(220px, 0.8fr);
+        gap: 20px;
+        margin-top: 28px;
+      }
+
+      .contact-map,
+      .contact-hours {
+        min-width: 0;
+        border: 1px solid #dce4ea;
+        border-radius: 4px;
+        background: #fff;
+      }
+
+      .contact-map iframe {
+        display: block;
+        width: 100%;
+        height: 270px;
+        border: 0;
+      }
+
+      .contact-hours {
+        padding: 22px;
+      }
+
+      .contact-hours h3 {
+        margin: 0 0 12px;
+        font-size: 16px;
+      }
+
+      .contact-hours p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.75;
+      }
+
       .back-to-top.is-visible {
         opacity: 1;
         pointer-events: auto;
@@ -1489,6 +2048,10 @@
       }
 
       @media (max-width: 940px) {
+        .contact-location {
+          grid-template-columns: 1fr;
+        }
+
         .nav-links {
           gap: 17px;
           font-size: 12px;
@@ -1521,6 +2084,22 @@
         .container,
         .hero-content {
           width: min(100% - 38px, var(--content));
+        }
+
+        .hero-slide:nth-child(1) img {
+          object-position: 38% center;
+        }
+
+        .hero-slide:nth-child(2) img {
+          object-position: 50% center;
+        }
+
+        .hero-slide:nth-child(3) img {
+          object-position: 45% center;
+        }
+
+        .hero-slide:nth-child(4) img {
+          object-position: 50% center;
         }
 
         .topline-inner {
@@ -1557,9 +2136,9 @@
           align-items: stretch;
           gap: 0;
           padding: 8px 19px 19px;
-          border-top: 1px solid var(--line);
-          background: #fff;
-          box-shadow: 0 15px 25px rgba(20, 42, 59, 0.1);
+          border-top: 1px solid rgba(255, 255, 255, 0.16);
+          background: var(--navy);
+          box-shadow: 0 15px 25px rgba(20, 42, 59, 0.24);
         }
 
         .nav-links.is-open {
@@ -1569,7 +2148,7 @@
 
         .nav-links a:not(.nav-contact) {
           padding: 13px 2px;
-          border-bottom: 1px solid #edf0f2;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         .language-toggle {
@@ -1614,6 +2193,11 @@
         }
 
         .hero-play-toggle {
+          width: 32px;
+          height: 32px;
+        }
+
+        .hero-arrow {
           width: 32px;
           height: 32px;
         }
@@ -1758,6 +2342,20 @@
       }
 
       @media (max-width: 480px) {
+        .back-to-top {
+          right: 16px;
+          bottom: 78px;
+        }
+
+        .whatsapp-float {
+          right: 16px;
+          bottom: 16px;
+        }
+
+        .contact-map iframe {
+          height: 230px;
+        }
+
         .topline {
           font-size: 10px;
         }
@@ -1851,131 +2449,1808 @@
         }
       }
 
-      /* Industrial visual system */
-      :root {
-        --ink: #071d31;
-        --muted: #526574;
-        --blue: #1098f7;
-        --blue-dark: #07538c;
-        --lime: #d4ef5a;
-        --line: rgba(7, 29, 49, 0.16);
-        --pale: #f4f7f8;
-      }
-
-      body { overflow-x: hidden; }
-      .topline { display: none; }
-      .topbar {
+      .scroll-progress {
         position: fixed;
-        z-index: 20;
-        width: 100%;
-        border-bottom-color: transparent;
-        background: transparent;
-        box-shadow: none;
-        color: #fff;
-        transition: background 240ms ease, color 240ms ease, border-color 240ms ease;
+        z-index: 1000;
+        inset: 0 0 auto;
+        height: 3px;
+        background: var(--lime);
+        transform: scaleX(0);
+        transform-origin: left center;
+        pointer-events: none;
       }
-      .topbar.is-scrolled {
-        border-bottom-color: var(--line);
-        background: rgba(255, 255, 255, 0.96);
-        color: var(--ink);
-      }
-      .topbar .nav-links { flex-wrap: nowrap; gap: clamp(13px, 1.8vw, 28px); color: inherit; }
-      .topbar .nav-links a { white-space: nowrap; }
-      .topbar .brand img { filter: brightness(0) invert(1); }
-      .topbar.is-scrolled .brand img { filter: none; }
-      .topbar .language-toggle { border-color: currentColor; background: transparent; color: inherit; }
-      .topbar .nav-contact { padding: 9px 14px; border: 1px solid currentColor; background: transparent; color: inherit; }
-      .topbar.is-scrolled .nav-contact { border-color: var(--blue); background: var(--blue); color: #fff; }
 
       .hero {
-        min-height: max(720px, 100svh);
-        display: flex;
-        align-items: flex-end;
-        isolation: isolate;
-        background: #08243b;
+        min-height: min(720px, 82vh);
+        background: #10283a;
       }
-      .hero::after { display: none; }
-      .hero-slides { position: absolute; z-index: 0; inset: 0; overflow: hidden; }
-      .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 900ms ease; }
-      .hero-slide.is-active { opacity: 1; }
-      .hero-slide img { width: 100%; height: 100%; object-fit: cover; }
-      .hero-slide:nth-child(1) img { object-position: 68% center; }
-      .hero-slide:nth-child(2) img { object-position: 72% center; }
-      .hero-slide:nth-child(3) img { object-position: 64% center; }
-      .hero-content { position: relative; z-index: 1; width: min(var(--content), calc(100% - 64px)); padding: 0 0 170px; }
-      .hero h1 { max-width: 920px; margin: 0; font-size: clamp(62px, 9vw, 138px); line-height: .91; letter-spacing: -.075em; color: rgba(255,255,255,.92); }
-      .hero h1 span { color: rgba(255,255,255,.7); }
-      .hero-copy { max-width: 500px; color: rgba(255,255,255,.9); font-size: 15px; line-height: 1.7; }
-      .hero .eyebrow { color: var(--lime); }
-      .hero-actions .button { border-color: var(--blue); background: var(--blue); color: #fff; }
-      .hero-actions .button-light { display: none; }
-      .hero-caption { right: max(32px, calc((100vw - var(--content)) / 2)); bottom: 132px; color: var(--lime); }
-      .hero-rail { position: absolute; z-index: 2; right: max(32px, calc((100vw - var(--content)) / 2)); bottom: 30px; left: max(32px, calc((100vw - var(--content)) / 2)); display: flex; align-items: end; gap: 12px; }
-      .hero-thumbnails { display: flex; gap: 10px; }
-      .hero-thumbnail { width: 112px; padding: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.45); background: transparent; cursor: pointer; }
-      .hero-thumbnail img { display: block; width: 100%; aspect-ratio: 1.7; object-fit: cover; opacity: .6; transition: opacity 180ms ease, transform 180ms ease; }
-      .hero-thumbnail[aria-pressed="true"] { border-color: var(--lime); }
-      .hero-thumbnail[aria-pressed="true"] img, .hero-thumbnail:hover img { opacity: 1; transform: scale(1.04); }
-      .hero-progress { height: 3px; flex: 1; margin: 0 0 2px 16px; background: rgba(255,255,255,.35); }
-      .hero-progress::before { display: block; width: var(--hero-progress, 33.33%); height: 100%; background: var(--lime); content: ""; transition: width 300ms ease; }
 
-      .section { padding: 124px 0; }
-      .section-header { margin-bottom: 52px; }
-      .section-kicker { color: var(--blue-dark); }
-      .section-header h2, .split-copy h2 { font-size: clamp(34px, 4.6vw, 62px); letter-spacing: -.055em; }
-      .product-grid { position: relative; z-index: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      #products { position: relative; overflow: hidden; background: #071d31; color: #fff; }
-      #products::before { position: absolute; inset: 0; background: var(--product-backdrop, url("assets/product-hdpe-pressure.jpg")) center / cover; opacity: .2; content: ""; transition: background 400ms ease; }
-      #products .section-header, #products .product-tabs, #products .empty-state { position: relative; z-index: 1; }
-      #products .section-kicker, #products .section-header p { color: var(--lime); }
-      #products .product-tab { border-color: rgba(255,255,255,.38); background: transparent; color: #fff; }
-      #products .product-tab[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); }
-      .product-card { border: 1px solid rgba(255,255,255,.34); border-radius: 0; background: rgba(7,29,49,.72); box-shadow: none; }
-      .product-card:hover { transform: translateY(-4px); box-shadow: none; border-color: var(--lime); }
-      .product-card:nth-child(1), .product-card:nth-child(2), .product-card:nth-child(3) { --product-image: url("assets/product-upvc-pressure.jpg"); }
-      .product-card:nth-child(4) { --product-image: url("assets/product-electricity-pipe.jpg"); }
-      .product-card:nth-child(5), .product-card:nth-child(6) { --product-image: url("assets/product-hdpe-pressure.jpg"); }
-      .product-body { color: #fff; }
-      .product-body h3, .product-body p { color: inherit; }
-      .icon-link { border-color: rgba(255,255,255,.6); color: #fff; }
-      .product-card:hover .icon-link { border-color: var(--blue); background: var(--blue); }
+      .hero-slides {
+        z-index: 0;
+        transform: translate3d(0, var(--hero-bg-y, 0), 0) scale(1.08);
+        will-change: transform;
+      }
 
-      .credentials { margin-top: 76px; padding-top: 30px; border-top: 1px solid var(--line); }
-      .credential-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-      .credential-grid img { border: 1px solid var(--line); box-shadow: none; }
-      .credential-grid img:nth-child(n + 4) { display: none; }
-      .about-points { display: none; }
-      .news-card, .tender-panel, .inquiry-panel { box-shadow: none; }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        box-sizing: border-box;
+        padding-inline: clamp(22px, 3vw, 42px);
+      }
+
+      .hero h1 {
+        max-width: 760px;
+        font-size: clamp(42px, 6vw, 76px);
+        color: #10283a;
+      }
+
+      .hero h1 span {
+        color: #10283a;
+      }
+
+      .hero .hero-copy {
+        color: #294354;
+      }
+
+      .hero .eyebrow {
+        color: var(--lime);
+      }
+
+      .hero .button:not(.button-light) {
+        border-color: var(--blue);
+        background: var(--blue);
+        color: #fff;
+      }
+
+      .hero .button:not(.button-light):hover {
+        border-color: var(--blue-dark);
+        background: var(--blue-dark);
+      }
+
+      .hero .button-light {
+        border-color: #10283a;
+        background: #10283a;
+        color: #fff;
+      }
+
+      .hero .button-light:hover {
+        border-color: #1a405b;
+        background: #1a405b;
+      }
+
+      .hero-caption,
+      .hero-controls {
+        z-index: 1;
+      }
+
+      .trust-strip {
+        position: relative;
+        z-index: 2;
+        padding: 25px 0;
+        background: #10283a;
+        color: #fff;
+      }
+
+      .trust-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .trust-item {
+        padding: 6px 20px;
+        border-left: 2px solid #ee9d34;
+      }
+
+      .trust-item strong {
+        display: block;
+        color: #fff;
+        font-family: "Manrope", sans-serif;
+        font-size: 17px;
+      }
+
+      .trust-item span {
+        display: block;
+        margin-top: 5px;
+        color: rgba(255,255,255,.7);
+        font-size: 11px;
+      }
+
+      .trust-item strong .counter {
+        display: inline;
+        margin: 0;
+        color: #fff;
+        font-size: clamp(25px, 2.4vw, 32px);
+        line-height: 1;
+      }
+
+      .factory-stat strong .counter {
+        color: inherit;
+        font-size: inherit;
+      }
+
+      [data-reveal] {
+        opacity: 0;
+        transform: translate3d(0, 24px, 0);
+        transition: opacity 600ms ease, transform 600ms cubic-bezier(.2,.7,.2,1);
+      }
+
+      [data-reveal].is-revealed {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .product-card {
+        height: 100%;
+      }
+
+      .product-body {
+        display: block;
+        min-height: 0;
+      }
+
+      .product-body p {
+        font-size: 12px;
+        line-height: 1.65;
+      }
+
+      .product-specs {
+        display: grid;
+        gap: 8px;
+        margin: 0;
+        padding: 0 19px 20px;
+        color: #586775;
+        font-size: 12px;
+        line-height: 1.65;
+        list-style: none;
+      }
+
+      .product-specs strong {
+        color: #24394b;
+      }
+
+      .popular-chip {
+        display: inline-flex;
+        margin: 0 0 10px;
+        padding: 4px 8px;
+        border-radius: 2px;
+        background: #f1f5dd;
+        color: #536315;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+      }
+
+      .factory-stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 26px;
+      }
+
+      .factory-stat {
+        padding: 16px;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+
+      .factory-stat strong {
+        display: block;
+        color: #102f48;
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(21px, 3vw, 31px);
+      }
+
+      .factory-stat span {
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .factory-parallax {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .factory-parallax img {
+        transition: transform 450ms ease;
+        will-change: transform;
+      }
+
+      .certification-grid,
+      .lab-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+      }
+
+      .certification-card,
+      .lab-item,
+      .tender-panel {
+        padding: 18px;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+
+      .certification-card h3,
+      .tender-panel h3 {
+        margin: 0 0 8px;
+        color: #17364f;
+        font-size: 15px;
+      }
+
+      .certification-card p,
+      .tender-panel p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.7;
+      }
+
+      .lab-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: 18px;
+      }
+
+      .lab-item {
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      .tender-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .tender-panel {
+        border-top: 3px solid var(--lime);
+      }
+
+      .tender-panel strong {
+        display: block;
+        margin: 12px 0 6px;
+        color: #122f46;
+        font-family: "Manrope", sans-serif;
+        font-size: 27px;
+      }
+
+      .timeline {
+        position: relative;
+        display: grid;
+        gap: 0;
+        max-width: 850px;
+        margin: 30px auto 0;
+        padding-left: 32px;
+      }
+
+      .timeline::before,
+      .timeline-progress {
+        position: absolute;
+        top: 5px;
+        bottom: 5px;
+        left: 7px;
+        width: 2px;
+      }
+
+      .timeline::before {
+        background: #d7e1e8;
+        content: "";
+      }
+
+      .timeline-progress {
+        height: calc(100% - 10px);
+        background: var(--lime);
+        transform: scaleY(0);
+        transform-origin: top;
+      }
+
+      .timeline-item {
+        position: relative;
+        min-height: 73px;
+        padding: 0 0 25px 8px;
+      }
+
+      .timeline-item::before {
+        position: absolute;
+        top: 3px;
+        left: -31px;
+        width: 12px;
+        height: 12px;
+        border: 2px solid var(--lime);
+        border-radius: 50%;
+        background: #fff;
+        content: "";
+      }
+
+      .timeline-item strong {
+        display: inline-block;
+        min-width: 52px;
+        margin-right: 10px;
+        color: #17364f;
+        font-family: "Manrope", sans-serif;
+      }
+
+      .timeline-item span {
+        color: #526170;
+        font-size: 13px;
+      }
+
+      .application-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .application-card {
+        min-height: 170px;
+      }
+
+      .inquiry-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .inquiry-form .form-note {
+        grid-column: 1 / -1;
+      }
+
+      .sticky-quote {
+        position: fixed;
+        z-index: 30;
+        right: 18px;
+        bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 8px;
+        border: 1px solid rgba(255,255,255,.14);
+        border-radius: 5px;
+        background: #10283a;
+        box-shadow: 0 10px 32px rgba(8,25,40,.25);
+        color: #fff;
+        transition: opacity 180ms ease, transform 180ms ease;
+      }
+
+      .sticky-quote a,
+      .sticky-quote button {
+        display: inline-flex;
+        min-height: 42px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 14px;
+        border: 0;
+        border-radius: 3px;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .sticky-quote a {
+        background: #ed9c36;
+        color: #10283a;
+      }
+
+      .sticky-quote a:first-child {
+        border: 1px solid rgba(255,255,255,.5);
+        background: transparent;
+        color: #fff;
+      }
+
+      .sticky-quote-close {
+        width: 32px;
+        padding: 0 !important;
+        background: transparent;
+        color: #fff;
+        font-size: 18px !important;
+      }
+
+      .motion-off *,
+      .motion-off *::before,
+      .motion-off *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .motion-off [data-reveal] {
+        opacity: 1;
+        transform: none;
+      }
+
+      body.sticky-quote-dismissed {
+        padding-bottom: 0;
+      }
+
+      .back-to-top,
+      .whatsapp-float {
+        bottom: 82px;
+      }
+
+      .factory-parallax {
+        transform: translate3d(0, var(--parallax-y, 0), 0);
+      }
+
+      .section-header {
+        min-width: 0;
+      }
+
+      .nav-links.is-open {
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
+      }
+
+      @media (max-width: 1040px) {
+        .menu-toggle {
+          display: inline-flex;
+        }
+
+        .nav-links {
+          position: absolute;
+          top: 100%;
+          right: 0;
+          left: 0;
+          display: none;
+          align-items: stretch;
+          gap: 0;
+          padding: 8px 19px 19px;
+          border-top: 1px solid rgba(255, 255, 255, 0.16);
+          background: var(--navy);
+          box-shadow: 0 15px 25px rgba(20, 42, 59, 0.24);
+        }
+
+        .nav-links.is-open {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .nav-links a:not(.nav-contact) {
+          padding: 13px 2px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .nav-links a:not(.nav-contact)::after {
+          display: none;
+        }
+
+        .language-toggle,
+        .nav-contact {
+          align-self: flex-start;
+          margin-top: 12px;
+        }
+      }
 
       @media (max-width: 720px) {
-        .topbar .nav-inner { min-height: 68px; }
-        .topbar .brand img { width: 132px; }
-        .topbar .nav-links { background: #fff; color: var(--ink); }
-        .hero { min-height: 760px; }
-        .hero-slide:nth-child(n) img { object-position: 64% center; }
-        .hero-content { width: min(var(--content), calc(100% - 36px)); padding-bottom: 190px; }
-        .hero h1 { font-size: clamp(50px, 14vw, 76px); }
-        .hero-caption { display: none; }
-        .hero-rail { right: 18px; bottom: 22px; left: 18px; gap: 8px; }
-        .hero-thumbnails { gap: 7px; }
-        .hero-thumbnail { width: min(27vw, 98px); }
-        .hero-progress { margin-left: 2px; }
-        .section { padding: 82px 0; }
-        .product-grid { grid-template-columns: 1fr; }
-        .credential-grid { grid-template-columns: 1fr; }
+        .trust-grid,
+        .factory-stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .trust-item {
+          padding-left: 12px;
+        }
+
+        .product-grid,
+        .certification-grid,
+        .tender-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .lab-grid,
+        .application-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .sticky-quote {
+          right: 10px;
+          bottom: 10px;
+          left: 10px;
+          justify-content: center;
+        }
+
+        body {
+          padding-bottom: 68px;
+        }
+
+        .back-to-top {
+          right: 74px;
+          bottom: 80px;
+        }
+
+        .whatsapp-float {
+          right: 16px;
+          bottom: 80px;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .lab-grid,
+        .application-list {
+          grid-template-columns: 1fr;
+        }
+
+        .sticky-quote a,
+        .sticky-quote button {
+          padding-inline: 10px;
+          font-size: 11px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        [data-reveal] {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+
+        .hero-slides,
+        .timeline-progress {
+          transform: none !important;
+        }
+      }
+
+      .hero {
+        min-height: min(760px, calc(100svh - 120px));
+      }
+
+      .hero-content {
+        max-width: 820px;
+      }
+
+      .hero-content h1 {
+        max-width: 780px;
+        font-size: clamp(42px, 6.3vw, 76px);
+      }
+
+      .hero-content .button-light {
+        border-color: rgba(255, 255, 255, 0.8);
+      }
+
+      .quick-search,
+      #applications,
+      #advantages,
+      #news,
+      .customer-band,
+      .factory-gallery,
+      .sticky-quote,
+      .back-to-top,
+      .product-tabs,
+      .popular-chip,
+      .product-specs,
+      .empty-state,
+      .contact-map {
+        display: none !important;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .product-card {
+        overflow: hidden;
+        border: 0;
+        border-radius: 0;
+        background: #f4f6f7;
+        box-shadow: none;
+      }
+
+      .product-card > a {
+        display: block;
+        height: 100%;
+      }
+
+      .product-image {
+        aspect-ratio: 1.15 / 1;
+      }
+
+      .product-body {
+        padding: 22px 22px 25px;
+      }
+
+      .product-body h3 {
+        margin-bottom: 10px;
+        font-size: 19px;
+      }
+
+      .product-summary {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .product-card-link {
+        display: inline-block;
+        margin-top: 16px;
+        color: var(--blue-dark);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .product-overview-link {
+        margin-top: 30px;
+      }
+
+      #plant {
+        overflow: hidden;
+        padding: 0;
+        background: var(--navy);
+        color: #fff;
+      }
+
+      .plant-layout {
+        position: relative;
+        display: block;
+        width: 100%;
+        max-width: none;
+        min-height: 680px;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      .plant-photo {
+        position: absolute;
+        inset: 0;
+        min-height: 0;
+        border-radius: 0;
+      }
+
+      .plant-photo::after {
+        background: linear-gradient(90deg, rgba(10, 29, 43, 0.94), rgba(10, 29, 43, 0.72) 52%, rgba(10, 29, 43, 0.48));
+      }
+
+      .plant-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .plant-photo > span,
+      .plant-content .section-kicker {
+        color: var(--lime);
+      }
+
+      .plant-content {
+        position: relative;
+        z-index: 1;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 112px 32px;
+        color: #fff;
+      }
+
+      .plant-content h2 {
+        max-width: 700px;
+        color: #fff;
+        font-size: clamp(38px, 5vw, 62px);
+        text-shadow: 0 2px 12px rgba(3, 18, 29, 0.92);
+      }
+
+      .plant-content > p {
+        max-width: 720px;
+        color: rgba(255, 255, 255, 0.84);
+        line-height: 1.8;
+        text-shadow: 0 2px 10px rgba(3, 18, 29, 0.88);
+      }
+
+      .plant-content .equipment-grid {
+        display: none;
+      }
+
+      .plant-lab-summary {
+        max-width: 760px;
+      }
+
+      .factory-stats {
+        max-width: 850px;
+        margin: 36px 0;
+      }
+
+      .factory-stat {
+        border-color: rgba(255, 255, 255, 0.28);
+        background: rgba(12, 34, 50, 0.48);
+      }
+
+      .factory-stat strong,
+      .factory-stat > span {
+        color: #fff;
+        text-shadow: 0 2px 10px rgba(3, 18, 29, 0.88);
+      }
+
+      .plant-content .feature-link {
+        color: var(--lime);
+        text-shadow: 0 2px 10px rgba(3, 18, 29, 0.88);
+      }
+
+      #quality {
+        background: #f5f6f7;
+      }
+
+      .credentials-summary {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .credential-summary {
+        min-height: 220px;
+        padding: 28px;
+        background: #fff;
+      }
+
+      .credential-summary h3 {
+        margin: 12px 0;
+        font-size: 25px;
+      }
+
+      .credential-summary p {
+        min-height: 46px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .contact-cta {
+        padding: 96px 0;
+        background: var(--navy);
+        color: #fff;
+      }
+
+      .contact-cta > .container {
+        display: grid;
+        grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+        align-items: start;
+        gap: 36px;
+      }
+
+      .contact-cta-inner {
+        display: none;
+      }
+
+      .contact-location {
+        display: contents;
+      }
+
+      .contact-hours {
+        grid-column: 1;
+        grid-row: 1;
+        padding: 12px 0;
+        background: transparent;
+        color: #fff;
+      }
+
+      .contact-hours h3 {
+        color: #fff;
+        font-size: clamp(28px, 3vw, 40px);
+      }
+
+      .contact-hours p {
+        color: #d3dde5;
+        line-height: 2;
+      }
+
+      .contact-hours a {
+        color: var(--lime);
+      }
+
+      .inquiry-panel {
+        grid-column: 2;
+        grid-row: 1;
+        margin-top: 0;
+        padding: 32px;
+      }
+
+      .inquiry-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .inquiry-form .form-field-wide,
+      .inquiry-form .form-note,
+      .inquiry-form .form-status {
+        grid-column: 1 / -1;
+      }
+
+      .footer-brand img {
+        width: 180px;
+        height: auto;
+      }
+
+      @media (max-width: 1180px) {
+        .nav-inner {
+          min-height: 72px;
+        }
+
+        .menu-toggle {
+          display: grid;
+        }
+
+        .nav-links {
+          position: absolute;
+          top: 100%;
+          right: 0;
+          left: 0;
+          display: none;
+          align-items: stretch;
+          gap: 0;
+          padding: 8px 24px 20px;
+          border-top: 1px solid rgba(255, 255, 255, 0.16);
+          background: var(--navy);
+          box-shadow: 0 15px 25px rgba(20, 42, 59, 0.24);
+        }
+
+        .nav-links.is-open {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .nav-links a:not(.nav-contact) {
+          padding: 13px 2px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .nav-links a:not(.nav-contact)::after {
+          display: none;
+        }
+      }
+
+      @media (min-width: 1181px) {
+        .menu-toggle {
+          display: none;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .product-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .plant-content {
+          padding: 92px 28px;
+        }
+
+        .credentials-summary {
+          grid-template-columns: 1fr;
+        }
+
+        .credential-summary {
+          min-height: 0;
+        }
+
+        .credential-summary p {
+          min-height: 0;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .hero {
+          min-height: 660px;
+          min-height: min(740px, calc(100svh - 110px));
+        }
+
+        .hero-content {
+          padding: 88px 24px;
+        }
+
+        .hero-content h1 {
+          font-size: clamp(38px, 11vw, 56px);
+        }
+
+        .product-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .product-image {
+          aspect-ratio: 1.45 / 1;
+        }
+
+        .plant-layout {
+          min-height: 760px;
+        }
+
+        .plant-content {
+          padding: 82px 22px;
+        }
+
+        .factory-stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .contact-cta {
+          padding: 68px 0;
+        }
+
+        .contact-cta > .container {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .contact-hours,
+        .inquiry-panel {
+          grid-column: 1;
+          grid-row: auto;
+        }
+
+        .inquiry-panel {
+          padding: 24px 18px;
+        }
+
+        .inquiry-form {
+          grid-template-columns: 1fr;
+        }
+
+        .inquiry-form .form-field-wide,
+        .inquiry-form .form-note,
+        .inquiry-form .form-status {
+          grid-column: 1;
+        }
+
+        body {
+          padding-bottom: 0;
+        }
+
+        .whatsapp-float {
+          bottom: 18px;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .container {
+          width: min(var(--content), calc(100% - 36px));
+        }
+
+        .hero-content {
+          padding-inline: 18px;
+        }
+
+        .hero-actions .button {
+          width: 100%;
+        }
+
+        .trust-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .topline {
+        position: absolute;
+        z-index: 12;
+        top: 0;
+        right: 0;
+        left: 0;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.84);
+      }
+
+      .topbar {
+        top: 0;
+        margin-bottom: -83px;
+        background: transparent;
+        box-shadow: none;
+        backdrop-filter: none;
+      }
+
+      .brand img {
+        filter: brightness(0) saturate(100%) invert(29%) sepia(82%) saturate(1768%) hue-rotate(177deg) brightness(91%) contrast(101%);
+      }
+
+      .nav-links {
+        gap: clamp(12px, 1.7vw, 24px);
+        color: #10283a;
+        font-size: 12px;
+      }
+
+      .nav-links a:not(.nav-contact)::after {
+        background: var(--lime);
+      }
+
+      body.is-scrolled .topbar {
+        background: rgba(255, 255, 255, 0.97);
+        box-shadow: 0 1px 0 rgba(16, 40, 58, 0.1);
+        backdrop-filter: blur(14px);
+      }
+
+      body.is-scrolled .nav-links {
+        color: #344454;
+      }
+
+      .hero {
+        min-height: 100svh;
+        background: #223b4c;
+      }
+
+      .hero-content {
+        width: min(var(--content), calc(100% - 64px));
+        max-width: var(--content);
+        padding: 140px 0 170px;
+      }
+
+      .hero-content h1,
+      .hero h1 {
+        max-width: 760px;
+        color: #10283a;
+        font-size: clamp(46px, 6.4vw, 82px);
+        line-height: 1.04;
+        text-shadow: none;
+      }
+
+      .hero h1 span,
+      .hero .hero-copy {
+        color: #294354;
+      }
+
+      .hero h1 span {
+        color: var(--blue);
+      }
+
+      .hero .eyebrow {
+        color: var(--blue);
+      }
+
+      .hero .button:not(.button-light) {
+        border-color: var(--blue);
+        background: var(--blue);
+        color: #fff;
+      }
+
+      .hero .button:not(.button-light):hover {
+        border-color: var(--blue-dark);
+        background: var(--blue-dark);
+      }
+
+      .hero-slide:nth-child(1) img {
+        object-position: 72% center;
+      }
+
+      .hero-slide:nth-child(2) img {
+        object-position: 68% center;
+      }
+
+      .hero-slide:nth-child(3) img {
+        object-position: 72% center;
+      }
+
+      .hero-slide:nth-child(4) img {
+        object-position: 68% center;
+      }
+
+      .hero-caption {
+        right: auto;
+        bottom: 40px;
+        left: max(32px, calc((100vw - var(--content)) / 2));
+        z-index: 2;
+      }
+
+      .hero-controls {
+        right: max(32px, calc((100vw - var(--content)) / 2));
+        bottom: 24px;
+        z-index: 2;
+      }
+
+      .hero-slide-picker,
+      .hero-slide-picker[aria-pressed="true"] {
+        position: relative;
+        display: flex;
+        width: clamp(72px, 8.2vw, 112px);
+        height: 66px;
+        flex: 0 1 112px;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 5px;
+        padding: 4px 4px 8px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.48);
+        border-radius: 2px;
+        background: rgba(11, 30, 44, 0.18);
+        text-align: left;
+      }
+
+      .hero-slide-picker img {
+        width: 100%;
+        height: 38px;
+        flex: 0 0 auto;
+        object-fit: cover;
+      }
+
+      .hero-slide-picker span {
+        overflow: hidden;
+        color: #fff;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        line-height: 1;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .hero-slide-picker::after {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 2px;
+        background: var(--lime);
+        content: "";
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+
+      .hero-slide-picker[aria-pressed="true"]::after {
+        transform: scaleX(var(--hero-progress, 0));
+        transition: transform 6s linear;
+      }
+
+      .hero-arrow,
+      .hero-play-toggle {
+        display: none;
+      }
+
+      .scroll-progress {
+        background: var(--lime);
+      }
+
+      #products {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: #f7f9fa;
+      }
+
+      #products > .container {
+        position: relative;
+      }
+
+      .product-scene {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .product-scene::after {
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.76);
+        content: "";
+      }
+
+      .product-scene img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.56;
+        transition: opacity 450ms ease, transform 700ms ease;
+      }
+
+      .product-card {
+        border: 1px solid rgba(225, 231, 236, 0.9);
+        border-top: 2px solid transparent;
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow: none;
+      }
+
+      .product-card:hover,
+      .product-card.is-active {
+        border-top-color: var(--lime);
+        background: #fff;
+        box-shadow: none;
+      }
+
+      .credential-documents {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+        margin: 0 0 24px;
+      }
+
+      .credential-document {
+        min-width: 0;
+        margin: 0;
+      }
+
+      .credential-document img {
+        width: 100%;
+        height: 160px;
+        padding: 8px;
+        border: 1px solid var(--line);
+        background: #fff;
+        object-fit: contain;
+      }
+
+      .credential-document figcaption {
+        padding-top: 8px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .tender-panel {
+        border-top-color: var(--lime);
+      }
+
+      .timeline-progress {
+        background: var(--lime);
+      }
+
+      .timeline-item::before {
+        border-color: var(--lime);
+      }
+
+      .plant-photo::after {
+        background: linear-gradient(90deg, rgba(10, 29, 43, 0.72), rgba(10, 29, 43, 0.36) 52%, rgba(10, 29, 43, 0.12));
+      }
+
+      .plant-content h2,
+      .plant-content > p,
+      .plant-content .feature-link {
+        text-shadow: none;
+      }
+
+      .plant-photo > span,
+      .plant-content .section-kicker,
+      .plant-content .feature-link,
+      .contact-hours a {
+        color: var(--lime);
+      }
+
+      .plant-content .factory-stat {
+        border-color: rgba(255, 255, 255, 0.42);
+        background: rgba(12, 34, 50, 0.3);
+      }
+
+      .section {
+        padding-block: 104px;
+      }
+
+      .section-header h2,
+      .plant-content h2,
+      .contact-hours h3 {
+        letter-spacing: -0.035em;
+      }
+
+      .hero-slide:nth-child(1) img {
+        object-position: 72% center;
+      }
+
+      .hero-slide:nth-child(2) img {
+        object-position: 68% center;
+      }
+
+      .hero-slide:nth-child(3) img {
+        object-position: 72% center;
+      }
+
+      .hero-slide:nth-child(4) img {
+        object-position: 68% center;
+      }
+
+      @media (max-width: 1180px) {
+        .topbar {
+          margin-bottom: -72px;
+        }
+
+        .nav-inner {
+          min-height: 72px;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .topline {
+          display: none;
+        }
+
+        .topbar {
+          margin-bottom: -70px;
+        }
+
+        .nav-inner {
+          min-height: 70px;
+        }
+
+        .nav-links {
+          background: var(--navy);
+        }
+
+        body.is-scrolled .nav-links {
+          background: #fff;
+        }
+
+        .hero-content {
+          padding: 110px 24px 165px;
+        }
+
+        .hero-content h1,
+        .hero h1 {
+          font-size: clamp(40px, 11vw, 60px);
+        }
+
+        .hero-content {
+          width: min(100% - 38px, var(--content));
+        }
+
+        .hero-caption {
+          bottom: 88px;
+          left: 19px;
+          max-width: calc(100% - 38px);
+          font-size: 9px;
+        }
+
+        .hero-controls {
+          right: 16px;
+          bottom: 14px;
+          gap: 5px;
+        }
+
+        .hero-slide-picker,
+        .hero-slide-picker[aria-pressed="true"] {
+          width: clamp(48px, 14vw, 72px);
+          height: 54px;
+          flex-basis: clamp(48px, 14vw, 72px);
+          gap: 4px;
+          padding: 3px 3px 7px;
+        }
+
+        .hero-slide-picker img {
+          height: 34px;
+        }
+
+        .hero-slide-picker span {
+          font-size: 8px;
+        }
+
+        .section {
+          padding-block: 72px;
+        }
+
+        .credential-documents {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+
+        .credential-document:last-child {
+          display: none;
+        }
+
+        .credential-document img {
+          height: 130px;
+        }
+
+        .product-scene::after {
+          background: rgba(255, 255, 255, 0.84);
+        }
+      }
+
+      @media (max-width: 720px) {
+        .hero-slide:nth-child(1) img {
+          object-position: 38% center;
+        }
+
+        .hero-slide:nth-child(2) img {
+          object-position: 50% center;
+        }
+
+        .hero-slide:nth-child(3) img {
+          object-position: 45% center;
+        }
+
+        .hero-slide:nth-child(4) img {
+          object-position: 50% center;
+        }
+      }
+
+      #contact {
+        --navy: #1b4a6e;
+        --blue: #0b93dc;
+        --green: #8dc63f;
+        --green-hover: #78ae36;
+        --bg-soft: #f3f7fa;
+        --text: #1e293b;
+        --white: #fff;
+        --muted: #64748b;
+        --muted-on-dark: #d3e2ed;
+        --border: #cbd5e1;
+        --focus-ring: rgba(11, 147, 220, 0.18);
+        --card-shadow: 0 24px 70px rgba(15, 23, 42, 0.18);
+        --error: #b42318;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: 0 0 96px;
+        background: var(--navy);
+        color: var(--white);
+      }
+
+      #contact::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0 0 auto;
+        height: 118px;
+        background: linear-gradient(115deg, var(--navy), var(--blue));
+        clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+        content: "";
+      }
+
+      #contact > .container {
+        display: block;
+        width: min(var(--content), calc(100% - 64px));
+        max-width: var(--content);
+        padding-top: 156px;
+      }
+
+      #contact .contact-content {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+        gap: clamp(32px, 5vw, 72px);
+      }
+
+      #contact .contact-copy {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 0;
+      }
+
+      #contact .contact-copy h2 {
+        max-width: 540px;
+        margin: 0;
+        color: var(--white);
+        font-family: "Manrope", "DM Sans", Arial, sans-serif;
+        font-size: clamp(36px, 4vw, 54px);
+        font-weight: 700;
+        letter-spacing: -0.045em;
+        line-height: 1.08;
+      }
+
+      #contact .contact-lead {
+        max-width: 470px;
+        margin: 18px 0 32px;
+        color: var(--muted-on-dark);
+        font-size: 17px;
+        line-height: 1.65;
+      }
+
+      #contact .contact-methods {
+        display: grid;
+        width: 100%;
+        gap: 16px;
+      }
+
+      #contact .contact-method {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        gap: 16px;
+        color: var(--white);
+      }
+
+      #contact .contact-method-icon {
+        display: grid;
+        width: 50px;
+        height: 50px;
+        flex: 0 0 50px;
+        place-items: center;
+        border-radius: 10px;
+        background: var(--white);
+        color: var(--blue);
+      }
+
+      #contact .contact-method-icon svg {
+        width: 23px;
+        height: 23px;
+      }
+
+      #contact .contact-method small {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--muted-on-dark);
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      #contact .contact-method strong {
+        display: block;
+        color: var(--white);
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+
+      #contact .contact-method[href]:hover strong {
+        color: var(--green);
+      }
+
+      #contact .whatsapp-cta {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 30px;
+        padding: 0 22px;
+        border-radius: 8px;
+        background: var(--green);
+        color: var(--navy);
+        font-size: 14px;
+        font-weight: 700;
+        transition: background 180ms ease, transform 180ms ease;
+      }
+
+      #contact .whatsapp-cta:hover {
+        background: var(--green-hover);
+        transform: translateY(-1px);
+      }
+
+      #contact .whatsapp-cta svg {
+        width: 19px;
+        height: 19px;
+        fill: currentColor;
+      }
+
+      #contact .contact-copy .contact-hours {
+        margin: auto 0 0;
+        padding: 32px 0 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: var(--muted-on-dark);
+        font-size: 13px;
+        letter-spacing: 0.02em;
+      }
+
+      #contact .inquiry-panel {
+        display: block;
+        min-width: 0;
+        margin: 0;
+        padding: clamp(24px, 3vw, 38px);
+        border-radius: 12px;
+        background: var(--white);
+        box-shadow: var(--card-shadow);
+        color: var(--text);
+      }
+
+      #contact .inquiry-intro {
+        margin-bottom: 24px;
+      }
+
+      #contact .inquiry-intro h3 {
+        margin: 0;
+        color: var(--navy);
+        font-family: "Manrope", "DM Sans", Arial, sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+      }
+
+      #contact .inquiry-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px 14px;
+      }
+
+      #contact .form-field {
+        display: grid;
+        min-width: 0;
+        gap: 7px;
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      #contact .required-mark {
+        margin-left: 3px;
+        color: var(--blue);
+      }
+
+      #contact .form-field input,
+      #contact .form-field select,
+      #contact .form-field textarea {
+        width: 100%;
+        min-width: 0;
+        min-height: 46px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        outline: 0;
+        background: var(--bg-soft);
+        color: var(--text);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 400;
+        transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+      }
+
+      #contact .form-field input:focus,
+      #contact .form-field select:focus,
+      #contact .form-field textarea:focus {
+        border-color: var(--blue);
+        background: var(--white);
+        box-shadow: 0 0 0 3px var(--focus-ring);
+      }
+
+      #contact .form-field textarea {
+        min-height: 112px;
+        resize: vertical;
+      }
+
+      #contact .quantity-control {
+        display: flex;
+        min-width: 0;
+        gap: 8px;
+      }
+
+      #contact .quantity-control input {
+        flex: 1 1 auto;
+      }
+
+      #contact .quantity-control select {
+        width: 112px;
+        flex: 0 0 112px;
+      }
+
+      #contact .form-field-wide,
+      #contact .form-note,
+      #contact .form-status {
+        grid-column: 1 / -1;
+      }
+
+      #contact .form-note {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      #contact .form-status {
+        margin: 0 0 2px;
+        padding: 12px 14px;
+        border-left: 3px solid var(--blue);
+        border-radius: 4px;
+        background: var(--bg-soft);
+        color: var(--navy);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.5;
+      }
+
+      #contact .form-status[data-state="success"] {
+        border-left-color: var(--green);
+        color: var(--navy);
+      }
+
+      #contact .form-status[data-state="error"] {
+        border-left-color: var(--error);
+        color: var(--error);
+      }
+
+      #contact .inquiry-submit {
+        display: inline-flex;
+        width: 100%;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        justify-self: stretch;
+        border: 0;
+        border-radius: 8px;
+        background: var(--green);
+        color: var(--navy);
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 180ms ease, transform 180ms ease;
+      }
+
+      #contact .inquiry-submit:hover:not(:disabled) {
+        background: var(--green-hover);
+        transform: translateY(-1px);
+      }
+
+      #contact .inquiry-submit:disabled {
+        cursor: wait;
+        opacity: 0.8;
+      }
+
+      #contact .submit-spinner {
+        display: none;
+        width: 17px;
+        height: 17px;
+        margin-left: 10px;
+        border: 2px solid var(--navy);
+        border-right-color: transparent;
+        border-radius: 50%;
+      }
+
+      #contact .inquiry-submit.is-loading .submit-spinner {
+        display: inline-block;
+        animation: contact-spin 700ms linear infinite;
+      }
+
+      @keyframes contact-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (max-width: 1024px) {
+        #contact .contact-content {
+          grid-template-columns: 1fr;
+          gap: 38px;
+        }
+
+        #contact .inquiry-panel {
+          grid-column: 1;
+          grid-row: auto;
+          padding: 30px;
+        }
+      }
+
+      @media (max-width: 720px) {
+        #contact {
+          padding-bottom: 64px;
+        }
+
+        #contact > .container {
+          width: min(var(--content), calc(100% - 38px));
+          padding-top: 126px;
+        }
+
+        #contact .contact-content {
+          grid-template-columns: 1fr;
+          gap: 38px;
+        }
+
+        #contact .contact-copy {
+          min-height: 0;
+          padding: 0;
+        }
+
+        #contact .contact-copy h2 {
+          font-size: clamp(36px, 9vw, 46px);
+        }
+
+        #contact .contact-lead {
+          margin: 14px 0 25px;
+          font-size: 16px;
+        }
+
+        #contact .contact-copy .contact-hours {
+          margin-top: 0;
+          padding-top: 26px;
+        }
+
+        #contact .inquiry-panel {
+          padding: 24px 20px;
+        }
+
+        #contact .inquiry-form {
+          grid-template-columns: 1fr;
+        }
+
+        #contact .form-field-wide,
+        #contact .form-note,
+        #contact .form-status {
+          grid-column: 1;
+        }
       }
     </style>
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <div class="topline">
       <div class="container topline-inner">
         <div class="topline-contact">
-          <a href="tel:+26774082086">Call: +267 7408 2086</a>
+          <a href="tel:+26774082086">Call: +267 74 082 086</a>
           <a href="mailto:pipeworldbw@gmail.com">pipeworldbw@gmail.com</a>
         </div>
         <div class="topline-social">
           <span>Gaborone, Botswana</span>
-          <span>Quality pipes. Trusted supply.</span>
+          <span>Manufacturer and supplier · Established 2019</span>
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61595181328626" target="_blank" rel="noopener noreferrer" aria-label="Visit Pipe World on Facebook">Facebook ↗</a>
         </div>
       </div>
@@ -1992,15 +4267,15 @@
           </svg>
         </button>
         <nav class="nav-links" aria-label="Main navigation">
-          <a href="#home">Home</a>
-          <a href="#about">About Us</a>
-          <a href="#products">Products</a>
-          <a href="faq.html">FAQs</a>
-          <a href="#plant">Factory</a>
-          <a href="#cases">Projects</a>
-          <a href="#news">News</a>
+          <a href="products.html">Products</a>
+          <a href="company.html#factory-lab">Factory</a>
+          <a href="company.html#certifications">Quality</a>
+          <a href="company.html#about-journey">About</a>
+          <a href="company.html#gallery">Gallery</a>
+          <a href="company.html#news-insights">News</a>
+          <a href="#contact">Contact</a>
           <button class="language-toggle" type="button" aria-label="切换到中文" lang="zh">中文</button>
-          <a class="nav-contact" href="#contact">Contact Us <span aria-hidden="true">↗</span></a>
+          <a class="nav-contact" href="#contact">Request a Quote <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
     </header>
@@ -2008,30 +4283,29 @@
     <main>
       <section class="hero" id="home">
         <div class="hero-slides" aria-hidden="true">
-          <div class="hero-slide is-active"><img src="assets/delivery-pipeworld-truck.jpg" alt="" fetchpriority="high" decoding="async" /></div>
-          <div class="hero-slide"><img src="assets/product-upvc-pressure.jpg" alt="" loading="lazy" decoding="async" /></div>
-          <div class="hero-slide"><img src="assets/factory-production-floor.jpg" alt="" loading="lazy" decoding="async" /></div>
+          <div class="hero-slide active"><img src="assets/delivery-pipeworld-truck.jpg" width="2560" height="1440" alt="" fetchpriority="high" loading="eager" decoding="async" /></div>
+          <div class="hero-slide"><img data-src="assets/product-upvc-pressure.jpg" alt="" loading="lazy" decoding="async" /></div>
+          <div class="hero-slide"><img data-src="assets/factory-production-floor.jpg" alt="" loading="lazy" decoding="async" /></div>
+          <div class="hero-slide"><img data-src="assets/pipe-quality-testing-machine.jpg" alt="" loading="lazy" decoding="async" /></div>
         </div>
         <div class="hero-content">
-          <div class="eyebrow">PIPE WORLD · BOTSWANA</div>
-          <h1>HDPE &amp; PVC Pipes<br /><span>for Botswana projects.</span></h1>
+          <h1>HDPE &amp; PVC Pipes for Botswana Projects</h1>
           <p class="hero-copy">
-            HDPE and U-PVC pressure pipes, fittings and electrical conduit for homes, water networks, agriculture and
-            infrastructure projects across Botswana. Contact us for current product details and project quotations.
+            Locally manufactured PVC-U, PVC-M, HDPE and structured-wall pipes for water supply, sewerage, agriculture,
+            mining and municipal infrastructure.
           </p>
           <div class="hero-actions">
-            <a class="button" href="#products">Explore our products <span aria-hidden="true">↗</span></a>
-            <a class="button button-light" href="#about">Discover Pipe World</a>
+            <a class="button" href="#contact">Request a Quote <span aria-hidden="true">↗</span></a>
           </div>
-        </div>
-        <div class="hero-caption">QUALITY · SERVICE · TRUST</div>
-        <div class="hero-rail" role="group" aria-label="Homepage image slideshow controls">
-          <div class="hero-thumbnails">
-            <button class="hero-thumbnail" type="button" data-hero-slide="0" aria-label="Show delivery image" aria-pressed="true"><img src="assets/delivery-pipeworld-truck.jpg" alt="" /></button>
-            <button class="hero-thumbnail" type="button" data-hero-slide="1" aria-label="Show pipe image" aria-pressed="false"><img src="assets/product-upvc-pressure.jpg" alt="" /></button>
-            <button class="hero-thumbnail" type="button" data-hero-slide="2" aria-label="Show factory image" aria-pressed="false"><img src="assets/factory-production-floor.jpg" alt="" /></button>
+          <div class="hero-caption">PIPE WORLD · Botswana delivery</div>
+          <div class="hero-controls" role="group" aria-label="Homepage image slideshow controls">
+            <div class="hero-dot-controls" role="group" aria-label="Choose slide">
+              <button class="hero-slide-picker" type="button" data-hero-slide="0" aria-label="Show slide 1" aria-pressed="true"><img src="assets/delivery-pipeworld-truck.jpg" alt="" /><span>Delivery</span></button>
+              <button class="hero-slide-picker" type="button" data-hero-slide="1" aria-label="Show slide 2" aria-pressed="false"><img src="assets/product-upvc-pressure.jpg" alt="" /><span>PVC-U</span></button>
+              <button class="hero-slide-picker" type="button" data-hero-slide="2" aria-label="Show slide 3" aria-pressed="false"><img src="assets/factory-production-floor.jpg" alt="" /><span>Factory</span></button>
+              <button class="hero-slide-picker" type="button" data-hero-slide="3" aria-label="Show slide 4" aria-pressed="false"><img src="assets/pipe-quality-testing-machine.jpg" alt="" /><span>Quality</span></button>
+            </div>
           </div>
-          <div class="hero-progress" aria-hidden="true"></div>
         </div>
       </section>
 
@@ -2051,202 +4325,203 @@
         <div class="search-tags">
           <span>Popular:</span>
           <a href="#products" data-search="u-pvc">U-PVC Pressure Pipe</a>
-          <a href="#products" data-search="electricity">Electricity Pipe</a>
+        <a href="#products" data-search="pvc-m">PVC-M</a>
           <a href="#products" data-search="hdpe">HDPE Pressure Pipe</a>
+        <a href="electrical-conduit-botswana.html">Electrical Conduit</a>
         </div>
       </form>
 
-      <section class="seo-intro" aria-labelledby="seo-intro-title">
-        <div class="container seo-intro-content">
-          <div class="section-kicker">Pipe supplier in Botswana</div>
-          <h2 id="seo-intro-title">Pipe solutions for Botswana projects</h2>
-          <p>
-            PIPE WORLD (PTY) LTD is a Botswana-based manufacturer and supplier of U-PVC, HDPE pressure pipes and
-            electrical conduit, serving customers from Gaborone and projects across the country. If you are searching
-            for HDPE pipe Botswana, our team can help you identify a suitable pipe range for water supply networks,
-            agricultural irrigation and civil infrastructure. We also welcome enquiries for government engineering
-            projects and contractor requirements; product selection and tender compliance should follow the project
-            design and procurement specification.
-          </p>
-          <p>
-            As a PVC pipe supplier Gaborone customers can contact, Pipe World offers U-PVC pressure pipe and related
-            products for water conveyance, building services and infrastructure applications. Our range also includes
-            electrical conduit for routing and protecting cables in building and civil works. Tell us the intended use,
-            site location, quantity and any drawings or tender documents so we can respond with relevant product
-            information.
-          </p>
-          <p>
-            Pipe dimensions and technical ratings are project-specific. Ask our team to confirm current nominal sizes,
-            pressure class, SDR, lengths, fittings, stock and delivery options before ordering. Applicable SABS
-            standards and certification must be verified for the exact product and application; we do not imply
-            certification where it has not been confirmed. For a quotation or technical enquiry, contact Pipe World
-            in Gaborone and include your required standard, installation conditions and delivery schedule. Early
-            confirmation helps align product selection with project requirements.
-          </p>
-        </div>
-      </section>
-
       <section class="section" id="products">
-        <div class="container">
+        <div class="product-scene" aria-hidden="true">
+          <img id="product-scene-image" src="assets/product-upvc-pressure.jpg" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="container" data-reveal>
           <div class="section-header">
             <div>
-              <div class="section-kicker">Product display</div>
-              <h2>Products made for dependable performance</h2>
+              <div class="section-kicker">Products</div>
+              <h2>Pipe systems for essential infrastructure</h2>
             </div>
-            <p>Explore our pipe range, developed for reliable everyday use across homes, public infrastructure and industry.</p>
+          <p>Locally manufactured pipe solutions for water, sewerage and infrastructure projects.</p>
           </div>
           <div class="product-tabs" role="group" aria-label="Filter products">
             <button class="product-tab" type="button" data-filter="all" aria-pressed="true">All products</button>
-            <button class="product-tab" type="button" data-filter="upvc" aria-pressed="false">U-PVC</button>
-            <button class="product-tab" type="button" data-filter="electricity" aria-pressed="false">Electricity pipe</button>
-            <button class="product-tab" type="button" data-filter="hdpe" aria-pressed="false">HDPE</button>
+            <button class="product-tab" type="button" data-filter="popular" aria-pressed="false">Popular</button>
           </div>
           <div class="product-grid" id="product-grid">
-            <article class="product-card" data-category="upvc" data-search="u-pvc upvc pressure pipe pvc water pipe pvc压力管 u-pvc水管">
-              <a href="upvc-pressure-pipes-botswana.html" aria-label="View U-PVC Pressure Pipe details">
+            <article class="product-card" data-category="upvc" data-popular="true" data-search="u-pvc upvc pressure pipe pvc-u pvc water pipe">
+              <a href="products.html#pvc-u" aria-label="View PVC-U Pressure Pipes">
                 <div class="product-image">
-                  <img src="assets/product-upvc-pressure.jpg" alt="U-PVC pressure pipe product" loading="lazy" />
+                  <img src="assets/product-upvc-pressure.jpg" alt="Light-coloured PVC-U pressure pipes with dark socket seals" loading="lazy" decoding="async" />
                 </div>
                 <div class="product-body">
-                  <div><h3>U-PVC Pressure Pipe</h3><p>Pressure piping range</p></div>
-                  <span class="icon-link" aria-hidden="true">↗</span>
+                  <span class="popular-chip">Popular</span>
+                  <h3>PVC-U Pressure Pipes</h3>
+                  <p class="product-summary">BOBS ISO 1452-2:2009 · Potable-water supply and industrial applications.</p>
+                  <span class="product-card-link">Explore product →</span>
+                  <ul class="product-specs">
+                    <li><strong>Standard:</strong> BOBS ISO 1452-2:2009</li>
+                    <li><strong>Features:</strong> Lead-free potable-water compound; integral rubber-ring socket joints.</li>
+                    <li><strong>Applications:</strong> Water supply and industrial applications.</li>
+                  </ul>
                 </div>
               </a>
             </article>
-            <article class="product-card" data-category="upvc" data-search="u-pvc pipe series pvc pipes pvc管系列">
-              <a href="upvc-pressure-pipes-botswana.html" aria-label="View U-PVC pipe series details">
+            <article class="product-card" data-category="pvc-m" data-popular="true" data-search="pvc-m pressure pipe">
+              <a href="products.html#pvc-m" aria-label="View PVC-M Pipes">
                 <div class="product-image">
-                  <img src="assets/product-upvc-series.jpg" alt="U-PVC pipe series" loading="lazy" />
+                  <img src="assets/factory-gallery/blue-pipe-product-closeup-01.jpg" alt="Blue pressure pipes from PIPE WORLD's product range" loading="lazy" decoding="async" />
                 </div>
                 <div class="product-body">
-                  <div><h3>U-PVC Pipe Series</h3><p>Reliable water conveyance</p></div>
-                  <span class="icon-link" aria-hidden="true">↗</span>
+                  <span class="popular-chip">Popular</span>
+                  <h3>PVC-M Pipes</h3>
+                  <p class="product-summary">BOBS 77-2:2024 · High-pressure reticulation and rising mains.</p>
+                  <span class="product-card-link">Explore product →</span>
+                  <ul class="product-specs">
+                    <li><strong>Standard:</strong> BOBS 77-2:2024</li>
+                    <li><strong>Features:</strong> Improved toughness, ductility and fracture resistance.</li>
+                    <li><strong>Applications:</strong> High-pressure reticulation and rising mains.</li>
+                  </ul>
                 </div>
               </a>
             </article>
-            <article class="product-card" data-category="upvc" data-search="u-pvc fittings pvc fittings pvc管件">
-              <a href="upvc-pressure-pipes-botswana.html" aria-label="View U-PVC fittings details">
+            <article class="product-card" data-category="hdpe" data-popular="true" data-search="hdpe pressure pipe pe63 pe80 pe100">
+              <a href="products.html#hdpe" aria-label="View HDPE Pipes">
                 <div class="product-image">
-                  <img src="assets/product-upvc-fittings.jpg" alt="U-PVC pipe and fittings" loading="lazy" />
+                  <img src="assets/product-hdpe-pressure.jpg" alt="Black HDPE pressure pipes with blue stripes" loading="lazy" decoding="async" />
                 </div>
                 <div class="product-body">
-                  <div><h3>U-PVC Pipe &amp; Fittings</h3><p>Complete system solutions</p></div>
-                  <span class="icon-link" aria-hidden="true">↗</span>
+                  <span class="popular-chip">Popular</span>
+                  <h3>HDPE Pipes</h3>
+                  <p class="product-summary">BOBS ISO 4427-2:2019 · Water infrastructure; confirm size and class against project specifications.</p>
+                  <span class="product-card-link">Explore product →</span>
+                  <ul class="product-specs">
+                    <li><strong>Standard:</strong> BOBS ISO 4427-2:2019; PE63 / PE80 / PE100.</li>
+                    <li><strong>Features:</strong> Butt-fusion joining, corrosion resistance, flexibility and long service life.</li>
+                    <li><strong>Sizes and classes:</strong> Confirmed against project specification.</li>
+                  </ul>
                 </div>
               </a>
             </article>
-            <article class="product-card" data-category="electricity" data-search="electricity electrical conduit electrical pipe 电力管 电工套管">
-              <a href="electrical-conduit-botswana.html" aria-label="View Electricity Pipe details">
+            <article class="product-card" data-category="drainage" data-search="sewer drainage structured-wall road culverts telecom ducting">
+              <a href="products.html#drainage" aria-label="View Sewer, Drainage and Structured-Wall Pipes">
                 <div class="product-image">
-                  <img src="assets/product-electricity-pipe.jpg" alt="Electrical conduit pipe" loading="lazy" />
+                  <img src="assets/product-hdpe-series.jpg" alt="Structured-wall pipe products for drainage and infrastructure" loading="lazy" decoding="async" />
                 </div>
                 <div class="product-body">
-                  <div><h3>Electricity Pipe</h3><p>Electrical conduit range</p></div>
-                  <span class="icon-link" aria-hidden="true">↗</span>
-                </div>
-              </a>
-            </article>
-            <article class="product-card" data-category="hdpe" data-search="hdpe pressure pipe hdpe管 高密度聚乙烯压力管">
-              <a href="hdpe-pressure-pipes-botswana.html" aria-label="View HDPE Pressure Pipe details">
-                <div class="product-image">
-                  <img src="assets/product-hdpe-pressure.jpg" alt="HDPE pressure pipe product" loading="lazy" />
-                </div>
-                <div class="product-body">
-                  <div><h3>HDPE Pressure Pipe</h3><p>Durable pressure piping</p></div>
-                  <span class="icon-link" aria-hidden="true">↗</span>
-                </div>
-              </a>
-            </article>
-            <article class="product-card" data-category="hdpe" data-search="hdpe pipe series hdpe pipes hdpe管系列">
-              <a href="hdpe-pressure-pipes-botswana.html" aria-label="View HDPE pipe series details">
-                <div class="product-image">
-                  <img src="assets/product-hdpe-series.jpg" alt="HDPE pipe series" loading="lazy" />
-                </div>
-                <div class="product-body">
-                  <div><h3>HDPE Pipe Series</h3><p>Flexible infrastructure piping</p></div>
-                  <span class="icon-link" aria-hidden="true">↗</span>
+                  <h3>Sewer, Drainage &amp; Structured-Wall Pipes</h3>
+                  <p class="product-summary">For sewerage, drainage, road culverts and telecom ducting.</p>
+                  <span class="product-card-link">Explore product →</span>
+                  <ul class="product-specs">
+                    <li><strong>Applications:</strong> Sewerage, drainage, road culverts and telecom ducting.</li>
+                    <li><strong>Specifications:</strong> Confirmed against project requirements.</li>
+                  </ul>
                 </div>
               </a>
             </article>
           </div>
           <p class="empty-state" id="empty-state">No matching products or applications found. Try another search.</p>
+          <a class="feature-link product-overview-link" href="products.html">Explore all products <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
       <section class="section section-tint" id="applications">
-        <div class="container applications">
+        <div class="container applications" data-reveal>
           <div class="section-header">
             <div>
-              <div class="section-kicker">Product application</div>
-              <h2>Supporting the places we live and work</h2>
+              <div class="section-kicker">Applications</div>
+              <h2>Built for essential services and industry</h2>
             </div>
-            <p>
-              Pipe World is committed to providing quality products and services that earn the trust and confidence of
-              our customers.
-            </p>
+            <p>Pipe systems for public infrastructure, agriculture, mining and utility networks across Botswana.</p>
             <a class="feature-link" href="#contact">Talk to our team <span aria-hidden="true">→</span></a>
           </div>
           <div class="application-list">
-            <a class="application-card" href="#contact" data-detail-kind="application" data-detail-id="civil" data-search="civil building construction residential water drainage 民用建筑 建筑住宅 给水排水">
-              <img src="assets/application-civil-building.jpg" alt="" loading="lazy" />
-              <span>Civil Building Pipeline</span>
+            <a class="application-card" href="#contact" data-search="potable water supply">
+              <img src="assets/application-municipal.jpg" alt="Municipal water infrastructure application" loading="lazy" decoding="async" />
+              <span>Potable water supply</span>
             </a>
-            <a class="application-card" href="#contact" data-detail-kind="application" data-detail-id="municipal" data-search="municipal engineering infrastructure public water drainage 市政工程 基础设施 公共供排水">
-              <img src="assets/application-municipal.jpg" alt="" loading="lazy" />
-              <span>Municipal Engineering Pipelines</span>
+            <a class="application-card" href="#contact" data-search="sewer drainage">
+              <img src="assets/application-civil-building.jpg" alt="Civil drainage and sewer infrastructure application" loading="lazy" decoding="async" />
+              <span>Sewer &amp; drainage</span>
             </a>
-            <a class="application-card" href="#contact" data-detail-kind="application" data-detail-id="home" data-search="home decoration renovation household plumbing 家居装修 家装 管道">
-              <img src="assets/application-home.jpg" alt="" loading="lazy" />
-              <span>Home Decoration Piping</span>
+            <a class="application-card" href="#contact" data-search="irrigation agriculture">
+              <img src="assets/application-agriculture.jpg" alt="Agricultural irrigation application" loading="lazy" decoding="async" />
+              <span>Irrigation</span>
             </a>
-            <a class="application-card" href="#contact" data-detail-kind="application" data-detail-id="agriculture" data-search="agricultural irrigation farming water supply 农业 灌溉 农田供水">
-              <img src="assets/application-agriculture.jpg" alt="" loading="lazy" />
-              <span>Agricultural Pipes</span>
+            <a class="application-card" href="#contact" data-search="mining">
+              <img src="assets/factory-extrusion-line.jpg" alt="Pipe manufacturing equipment relevant to industrial applications" loading="lazy" decoding="async" />
+              <span>Mining</span>
+            </a>
+            <a class="application-card" href="#contact" data-search="telecom ducting">
+              <img src="assets/product-electricity-pipe.jpg" alt="Electrical conduit for utility and telecom ducting" loading="lazy" decoding="async" />
+              <span>Telecom ducting</span>
+            </a>
+            <a class="application-card" href="#contact" data-search="road culverts">
+              <img src="assets/delivery-pipeworld-truck.jpg" alt="Pipe transport for civil infrastructure applications" loading="lazy" decoding="async" />
+              <span>Road culverts</span>
             </a>
           </div>
         </div>
       </section>
 
-      <section class="section" id="cases">
+      <section class="section section-tint" id="advantages">
         <div class="container">
           <div class="section-header">
             <div>
-              <div class="section-kicker">Project experience</div>
-              <h2>Cooperation cases</h2>
+              <div class="section-kicker">Tender advantage</div>
+              <h2>Local manufacturing for Botswana projects</h2>
             </div>
-            <p>Selected projects and partnerships delivered with Pipe World products and support.</p>
+            <p>Local production, more controllable delivery planning and technical support for project teams.</p>
           </div>
-          <div class="product-grid case-grid" id="case-grid" aria-live="polite"></div>
-          <p class="case-empty" id="case-empty">Project cases will be published here.</p>
-          <p class="case-empty" id="case-error" hidden>Project cases could not be loaded. Please try again later.</p>
+          <div class="tender-layout" data-reveal>
+            <article class="tender-panel">
+              <h3>EDD Registration · EDDP6953</h3>
+              <strong>5% preference</strong>
+              <p>Preference margin on tenders of P20,000,000 and above. Registration valid to January 2029.</p>
+            </article>
+            <article class="tender-panel">
+              <h3>SPEDU Off-Take Certificate</h3>
+              <p>Local manufacturing status supported by an SPEDU Off-Take Certificate, alongside local production, more controllable delivery planning and technical support.</p>
+            </article>
+          </div>
+          <div hidden>
+            <div class="product-grid case-grid" id="case-grid" aria-live="polite"></div>
+            <p class="case-empty" id="case-empty">Project references are published when details and permission are confirmed.</p>
+            <p class="case-empty" id="case-error">Project cases could not be loaded.</p>
+          </div>
         </div>
       </section>
 
       <section class="section" id="plant">
-        <div class="container plant-layout">
-          <div class="plant-photo">
-            <img src="assets/factory-production-floor.jpg" alt="Pipe World factory production floor" loading="lazy" />
-            <span>Pipe manufacturing</span>
+        <div class="container plant-layout" data-reveal>
+          <div class="plant-photo factory-parallax" data-parallax="0.08">
+            <img src="assets/factory-production-floor.jpg" alt="Production floor at PIPE WORLD's Selebi Phikwe factory" loading="lazy" decoding="async" />
+            <span>Selebi Phikwe · Botswana</span>
           </div>
           <div class="plant-content">
-            <div class="section-kicker">Plant &amp; equipment</div>
-            <h2 class="split-copy h2">Investing in better products and processes</h2>
+            <div class="section-kicker">Factory · Selebi Phikwe</div>
+            <h2 class="split-copy h2">Manufacturing strength, close to the projects we serve.</h2>
             <p>
-              Pipe World continues to develop new products and technologies to meet changing market needs. Our
-              manufacturing capabilities and equipment support consistent quality from production through delivery.
+              PIPE WORLD's manufacturing plant is at Plot 19004, Bolelanoto Industrial Site, Selebi Phikwe.
             </p>
-            <div class="equipment-grid" aria-label="Factory equipment">
-              <img src="assets/factory-extrusion-line.jpg" alt="Pipe extrusion production line" loading="lazy" />
-              <img src="assets/pipe-quality-testing-machine.jpg" alt="Pipe material testing machine" loading="lazy" />
-              <img src="assets/finished-blue-pipes.jpg" alt="Finished blue pipes ready for supply" loading="lazy" />
+            <p class="plant-lab-summary">In-house quality control includes hydrostatic pressure testing, tensile strength and elongation, chemical resistance, dimensional checks and durability assessment.</p>
+            <div class="equipment-grid" aria-label="Factory images">
+              <img class="factory-parallax" data-parallax="0.13" src="assets/factory-extrusion-line.jpg" alt="Pipe extrusion line inside the Selebi Phikwe factory" loading="lazy" decoding="async" />
+              <img class="factory-parallax" data-parallax="0.06" src="assets/pipe-quality-testing-machine.jpg" alt="Pipe quality testing equipment at PIPE WORLD" loading="lazy" decoding="async" />
+              <img class="factory-parallax" data-parallax="0.1" src="assets/finished-blue-pipes.jpg" alt="Finished blue pipes at PIPE WORLD" loading="lazy" decoding="async" />
             </div>
-            <a class="feature-link" href="#contact" data-detail-kind="cooperation" data-detail-id="partnership">Learn about cooperation <span aria-hidden="true">→</span></a>
+            <div class="factory-stats" aria-label="Factory statistics">
+              <div class="factory-stat"><strong><span class="counter" data-count="3.5" data-decimals="1">3.5</span> ha</strong><span>Site area</span></div>
+              <div class="factory-stat"><strong><span class="counter" data-count="8000">8,000</span> m²</strong><span>Factory buildings</span></div>
+              <div class="factory-stat"><strong><span class="counter" data-count="20000">20,000</span> t</strong><span>Annual capacity</span></div>
+              <div class="factory-stat"><strong><span class="counter" data-count="2019" data-group="false">2019</span></strong><span>Established</span></div>
+            </div>
+            <a class="feature-link" href="company.html#factory-lab">Explore Factory &amp; Lab <span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <div class="container factory-gallery">
+        <div class="container factory-gallery" data-reveal>
           <div class="factory-gallery-heading">
-            <h3>Inside our factory</h3>
-            <p>Production, pipe products, quality testing and delivery from Pipe World.</p>
+            <h3>Factory and equipment</h3>
+            <p>Selected images of production, testing and finished pipe stock.</p>
           </div>
           <div class="factory-gallery-grid" id="factory-gallery-grid"></div>
           <nav class="factory-gallery-pagination" aria-label="Factory gallery pages">
@@ -2257,146 +4532,184 @@
         </div>
       </section>
 
-      <section class="section section-tint" id="about">
+      <section class="section section-tint" id="quality">
         <div class="container">
-          <div class="about-layout">
-            <div class="about-image">
-              <img src="assets/premium-application.png" alt="Pipe World premium PVC pipes and application infographic" loading="lazy" />
+          <div class="section-header" data-reveal>
+            <div>
+              <div class="section-kicker">Credentials</div>
+              <h2>Quality and local participation.</h2>
             </div>
-            <div class="split-copy">
-              <div class="section-kicker">About Pipe World</div>
-              <h2>Local expertise. A commitment to quality.</h2>
-              <p>
-                PIPE WORLD (PTY) LTD was established in Botswana in 2019. We provide a full range of customer
-                service—from pre-sales consultation to after-sales support and technical assistance.
-              </p>
-              <div class="about-points">
-                <div class="about-point">Company profile</div>
-                <div class="about-point">Our values</div>
-                <div class="about-point">Quality qualifications</div>
-                <div class="about-point">Plant and equipment</div>
-              </div>
-              <a class="feature-link" href="#contact" data-detail-kind="company" data-detail-id="profile">More about Pipe World <span aria-hidden="true">→</span></a>
-            </div>
+            <p>Key certification and local procurement credentials. See full details and scope.</p>
           </div>
-          <div class="credentials">
-            <div class="credentials-head">
-              <h3>Qualifications &amp; certifications</h3>
-              <span class="section-kicker">Quality you can rely on</span>
+          <div class="credentials-summary" data-reveal>
+            <div class="credential-documents" aria-label="Original qualification documents">
+              <figure class="credential-document"><img src="assets/qualification-01.jpg" alt="Original PIPE WORLD qualification document" loading="lazy" decoding="async" /><figcaption>Qualification document</figcaption></figure>
+              <figure class="credential-document"><img src="assets/qualification-02.jpg" alt="Original PIPE WORLD qualification document" loading="lazy" decoding="async" /><figcaption>Qualification document</figcaption></figure>
+              <figure class="credential-document"><img src="assets/qualification-03.jpg" alt="Original PIPE WORLD qualification document" loading="lazy" decoding="async" /><figcaption>Qualification document</figcaption></figure>
+              <figure class="credential-document"><img src="assets/qualification-04.jpg" alt="Original PIPE WORLD qualification document" loading="lazy" decoding="async" /><figcaption>Qualification document</figcaption></figure>
+              <figure class="credential-document"><img src="assets/qualification-05.jpg" alt="Original PIPE WORLD qualification document" loading="lazy" decoding="async" /><figcaption>Qualification document</figcaption></figure>
             </div>
-            <div class="credential-grid">
-              <img src="assets/qualification-01.jpg" alt="Pipe World qualification certificate" loading="lazy" />
-              <img src="assets/qualification-02.jpg" alt="Pipe World qualification certificate" loading="lazy" />
-              <img src="assets/qualification-03.jpg" alt="Pipe World qualification certificate" loading="lazy" />
-              <img src="assets/qualification-04.jpg" alt="Pipe World qualification certificate" loading="lazy" />
-              <img src="assets/qualification-05.jpg" alt="Pipe World qualification certificate" loading="lazy" />
-            </div>
+            <article class="credential-summary">
+              <span class="section-kicker">Standards</span>
+              <h3>BOBS Certified</h3>
+              <p>SM/24-12 PVC-U · SM/24-20 PE pipes</p>
+              <a class="feature-link" href="company.html#certifications">View certifications <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="credential-summary">
+              <span class="section-kicker">Tender preference</span>
+              <h3>EDD · 5%</h3>
+              <p>Registration EDDP6953 · qualifying tenders P20,000,000 and above.</p>
+              <a class="feature-link" href="company.html#certifications">View details <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="credential-summary">
+              <span class="section-kicker">Local industry</span>
+              <h3>SPEDU</h3>
+              <p>SPEDU Off-Take Certificate.</p>
+              <a class="feature-link" href="company.html#certifications">View credentials <span aria-hidden="true">→</span></a>
+            </article>
           </div>
         </div>
       </section>
 
       <section class="section" id="news">
         <div class="container">
-          <div class="section-header">
+          <div class="section-header" data-reveal>
             <div>
-              <div class="section-kicker">News &amp; information</div>
-              <h2>Updates from Pipe World</h2>
+              <div class="section-kicker">Our journey</div>
+              <h2>Growing with Botswana's industry</h2>
             </div>
-            <p>Company news and industry perspectives from our team.</p>
+            <p>A timeline of company milestones from establishment to planned industrial expansion.</p>
           </div>
-          <div class="news-grid">
-            <article class="news-card">
-              <div class="news-image">
-                <img src="assets/factory-extrusion-line.jpg" alt="Pipe extrusion production line" loading="lazy" />
-              </div>
-              <div class="news-body">
-                <span class="news-date">Industry dynamics · 16 Dec</span>
-                <h3>What are the advantages of PIPE WORLD?</h3>
-                <p>Advanced pipeline manufacturing technology and a customer-focused approach support dependable products and service.</p>
-                <a href="#contact" data-detail-kind="news" data-detail-id="advantages">Read more →</a>
-              </div>
-            </article>
-            <article class="news-card">
-              <div class="news-image">
-                <img src="assets/delivery-pipeworld-truck.jpg" alt="Pipe World truck loaded with pipes at the distribution yard" loading="lazy" />
-              </div>
-              <div class="news-body">
-                <span class="news-date">Corporate news · 16 Dec</span>
-                <h3>How about PIPE WORLD (PTY) LTD?</h3>
-                <p>Established in Botswana in 2019, Pipe World supplies pipe products and service for a wide range of applications.</p>
-                <a href="#contact" data-detail-kind="news" data-detail-id="company">Read more →</a>
-              </div>
-            </article>
+          <div class="timeline" id="company-timeline" data-reveal>
+            <div class="timeline-progress" aria-hidden="true"></div>
+            <article class="timeline-item"><strong>2019</strong><span>PIPE WORLD founded.</span></article>
+            <article class="timeline-item"><strong>2020</strong><span>Company incorporated.</span></article>
+            <article class="timeline-item"><strong>2023</strong><span>Factory completed in Selebi Phikwe.</span></article>
+            <article class="timeline-item"><strong>2024</strong><span>BOBS licences and EDD registration.</span></article>
+            <article class="timeline-item"><strong>2025</strong><span>Certified quality-control training.</span></article>
+            <article class="timeline-item"><strong>2026</strong><span>Additional industrial land secured for expansion.</span></article>
           </div>
         </div>
       </section>
 
-      <section class="customer-band" aria-label="Customer service">
-        <div class="container">
-          <div class="section-kicker">Here for your project</div>
-          <h2>Customer service from enquiry to delivery</h2>
-          <div class="customer-logos" aria-label="Our service commitments">
-            <div class="customer-logo">CONSULTATION</div>
-            <div class="customer-logo">QUALITY</div>
-            <div class="customer-logo">TECHNICAL</div>
-            <div class="customer-logo">AFTER-SALES</div>
+      <section class="customer-band" aria-label="Project enquiries">
+        <div class="container" data-reveal>
+          <div class="section-kicker">For a project enquiry</div>
+          <h2>Include these details in your request</h2>
+          <div class="customer-logos" aria-label="Enquiry requirements">
+            <div class="customer-logo">PRODUCT</div>
+            <div class="customer-logo">SPECIFICATION</div>
+            <div class="customer-logo">QUANTITY</div>
+            <div class="customer-logo">DELIVERY LOCATION</div>
           </div>
         </div>
       </section>
 
       <section class="contact-cta" id="contact">
-        <div class="container">
-          <div class="contact-cta-inner">
-            <div>
-              <h2>Looking for the right pipe solution?</h2>
-              <p>Talk to our team about products, availability and technical support.</p>
+        <div class="container" data-reveal>
+          <div class="contact-content">
+            <div class="contact-copy">
+              <h2>Get a quote for your project</h2>
+              <p class="contact-lead">Tell us what you need and we'll reply within 24 hours.</p>
+              <div class="contact-methods">
+                <a class="contact-method" href="tel:+26774082086">
+                  <span class="contact-method-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M7.1 3.8 9.5 3.3l2 4.7-2 1.4a14.3 14.3 0 0 0 5.1 5.1l1.4-2 4.7 2-.5 2.4a2 2 0 0 1-2 1.6A15.4 15.4 0 0 1 4.9 5.8a2 2 0 0 1 2.2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span><small>Cell</small><strong>+267 74 082 086</strong></span>
+                </a>
+                <a class="contact-method" href="tel:+2672650000">
+                  <span class="contact-method-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M6 3.8h12A2.2 2.2 0 0 1 20.2 6v12A2.2 2.2 0 0 1 18 20.2H6A2.2 2.2 0 0 1 3.8 18V6A2.2 2.2 0 0 1 6 3.8Z" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 7.5h9M7.5 11h9M7.5 14.5h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  </span>
+                  <span><small>Telephone</small><strong>+267 265 0000</strong></span>
+                </a>
+                <a class="contact-method" href="mailto:pipeworldbw@gmail.com">
+                  <span class="contact-method-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M4.5 6.5h15A1.5 1.5 0 0 1 21 8v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17V8a1.5 1.5 0 0 1 1.5-1.5Z" stroke="currentColor" stroke-width="1.7"/><path d="m4 8 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span><small>Email</small><strong>pipeworldbw@gmail.com</strong></span>
+                </a>
+                <div class="contact-method">
+                  <span class="contact-method-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M4 20V8l8-4 8 4v12M8 20v-6h8v6M8 9h.01M12 9h.01M16 9h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span><small>Factory</small><strong>Plot 19004, Bolelanoto Industrial Site,<br />Selebi Phikwe</strong></span>
+                </div>
+              </div>
+              <a class="whatsapp-cta" href="https://wa.me/26774082086" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .1C5.4.1.1 5.4.1 12c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7a12 12 0 0 0 5.7 1.4h.1c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.1-3.5-8.3ZM12 21.7a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.3-.4A9.8 9.8 0 1 1 12 21.7Zm5.4-7.3c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.1 8.1 0 0 1-2.5-1.6 9.3 9.3 0 0 1-1.7-2.1c-.2-.3 0-.5.2-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5H7.4c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.8 5.1.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.5Z"/></svg>
+                Chat on WhatsApp
+              </a>
+              <p class="contact-hours">Mon–Fri 8:30–17:30</p>
             </div>
-            <a class="button" href="#inquiry-form">Get in touch <span aria-hidden="true">↗</span></a>
-          </div>
           <div class="inquiry-panel" id="inquiry">
             <div class="inquiry-intro">
-              <h3>Send us an enquiry</h3>
-              <p>Tell us what you need. We will review your enquiry and follow up with the right information.</p>
-              <a class="feature-link" href="mailto:pipeworldbw@gmail.com">Or email us directly <span aria-hidden="true">→</span></a>
+              <h3>Request a Quote</h3>
             </div>
+            <!-- The form stays action-free; submitInquiry() currently posts to /api/contact. -->
             <form class="inquiry-form" id="inquiry-form">
+              <p class="form-status" id="inquiry-status" role="status" aria-live="polite" hidden></p>
               <label class="form-field">
-                <span>Your name *</span>
-                <input name="name" autocomplete="name" required />
+                <span>Full name<span class="required-mark">*</span></span>
+                <input name="name" autocomplete="name" maxlength="120" required />
               </label>
               <label class="form-field">
-                <span>Email address *</span>
-                <input name="email" type="email" autocomplete="email" required />
+                <span>Company</span>
+                <input name="company" autocomplete="organization" maxlength="120" />
               </label>
               <label class="form-field">
-                <span>Phone number</span>
-                <input name="phone" type="tel" autocomplete="tel" />
+                <span>Email<span class="required-mark">*</span></span>
+                <input name="email" type="email" autocomplete="email" maxlength="254" required />
               </label>
               <label class="form-field">
-                <span>Enquiry type *</span>
-                <select name="type" id="inquiry-type" required>
-                  <option value="general">General enquiry</option>
-                  <option value="product">Product enquiry</option>
-                  <option value="application">Application enquiry</option>
-                  <option value="cooperation">Cooperation enquiry</option>
-                  <option value="support">Technical support</option>
+                <span>Phone<span class="required-mark">*</span></span>
+                <input name="phone" type="tel" autocomplete="tel" maxlength="20" pattern="(?=(?:\D*\d){7})[\d\s\(\)\+\-]{7,20}" title="Enter 7–20 digits, with optional spaces, +, parentheses or hyphens." required />
+              </label>
+              <label class="form-field">
+                <span>Product</span>
+                <select name="product">
+                  <option value="">Select a product</option>
+                  <option>U-PVC Pipes</option>
+                  <option>HDPE Pipes</option>
+                  <option>Electrical Conduit</option>
+                  <option>Other</option>
                 </select>
               </label>
-              <label class="form-field form-field-wide">
-                <span>Product or subject</span>
-                <input name="subject" id="inquiry-subject" />
+              <label class="form-field">
+                <span>Size / specification</span>
+                <input name="size" maxlength="160" />
+              </label>
+              <label class="form-field">
+                <span>Quantity</span>
+                <span class="quantity-control">
+                  <input name="quantity" inputmode="decimal" maxlength="100" aria-label="Quantity" />
+                  <select name="quantityUnit" aria-label="Quantity unit">
+                    <option>pcs</option>
+                    <option>m</option>
+                    <option>bundles</option>
+                  </select>
+                </span>
+              </label>
+              <label class="form-field">
+                <span>Delivery location</span>
+                <input name="deliveryLocation" autocomplete="address-level2" maxlength="160" />
               </label>
               <label class="form-field form-field-wide">
-                <span>How can we help? *</span>
-                <textarea name="message" id="inquiry-message" required></textarea>
+                <span>Project details<span class="required-mark">*</span></span>
+                <textarea name="message" id="inquiry-message" maxlength="3000" required></textarea>
               </label>
+              <input type="hidden" name="type" id="inquiry-type" value="product" />
+              <input type="hidden" name="subject" id="inquiry-subject" value="Project quotation" />
               <label class="website-field" aria-hidden="true">
                 Leave this field empty
                 <input name="website" tabindex="-1" autocomplete="off" />
               </label>
-              <p class="form-note">We use your details only to respond to this enquiry and provide requested information. Your enquiry is stored securely for our team to follow up.</p>
-              <button class="button inquiry-submit form-field-wide" type="submit">Send enquiry <span aria-hidden="true">↗</span></button>
-              <p class="form-status" id="inquiry-status" role="status" aria-live="polite" hidden></p>
+              <p class="form-note">Your details will be used to respond to this enquiry and follow up on your request.</p>
+              <button class="button inquiry-submit form-field-wide" type="submit">
+                <span class="submit-label">Send Enquiry</span>
+                <span class="submit-spinner" aria-hidden="true"></span>
+              </button>
             </form>
           </div>
         </div>
@@ -2410,19 +4723,20 @@
             <a class="footer-brand" href="#home">
               <img src="assets/pipe-world-logo.png" alt="PIPE WORLD (PTY) LTD" loading="lazy" />
             </a>
-            <p>Quality pipe products and customer support, based in Gaborone, Botswana.</p>
-            <p><a href="tel:+26774082086">Cell: +267 7408 2086</a><br /><a href="tel:+2672650000">Tel: +267 265 0000</a></p>
+            <p>PIPE WORLD (PTY) LTD manufactures PVC-U, PVC-M, HDPE and structured-wall pipes in Botswana.</p>
+            <p>Plot 54225, Block 3, Gaborone, Botswana<br />Factory: Plot 19004, Bolelanoto Industrial Site, Selebi Phikwe</p>
+            <p><a href="tel:+26774082086">Cell: +267 74 082 086</a><br /><a href="tel:+2672650000">Tel: +267 265 0000</a></p>
             <p><a href="mailto:pipeworldbw@gmail.com">Email: pipeworldbw@gmail.com</a></p>
-            <p><a href="https://www.facebook.com/profile.php?id=61595181328626" target="_blank" rel="noopener noreferrer">Facebook page ↗</a></p>
-            <p>Plot 54225, Block 3<br />Gaborone, Botswana</p>
+            <p>BOBS licences: SM/24-12 (PVC-U) · SM/24-20 (PE pipes)</p>
           </div>
           <div>
             <h3>About us</h3>
             <ul>
-              <li><a href="#about">Company profile</a></li>
-              <li><a href="#about">Our values</a></li>
-              <li><a href="#about">Qualifications</a></li>
-              <li><a href="#plant">Plant and equipment</a></li>
+              <li><a href="company.html#about-journey">Company milestones</a></li>
+              <li><a href="company.html#factory-lab">Factory &amp; Lab</a></li>
+              <li><a href="company.html#certifications">Certifications</a></li>
+              <li><a href="company.html#gallery">Gallery</a></li>
+              <li><a href="company.html#news-insights">News / Insights</a></li>
             </ul>
           </div>
           <div>
@@ -2431,25 +4745,29 @@
               <li><a href="upvc-pressure-pipes-botswana.html">U-PVC Pressure Pipe</a></li>
               <li><a href="electrical-conduit-botswana.html">Electrical Conduit</a></li>
               <li><a href="hdpe-pressure-pipes-botswana.html">HDPE Pressure Pipe</a></li>
-              <li><a href="#applications">Applications</a></li>
+              <li><a href="products.html#applications">Applications</a></li>
             </ul>
           </div>
           <div>
             <h3>News &amp; support</h3>
             <ul>
-              <li><a href="#news">Corporate news</a></li>
-              <li><a href="#news">Industry dynamics</a></li>
               <li><a href="faq.html">Product FAQs</a></li>
               <li><a href="#contact">Contact us</a></li>
             </ul>
           </div>
         </div>
         <div class="footer-bottom">
-          <span>© <span id="year">2025</span> PIPE WORLD (PTY) LTD. All rights reserved.</span>
-          <span>Gaborone, Botswana · Quality pipes. Trusted supply.</span>
+          <span>© <span id="year">2026</span> PIPE WORLD (PTY) LTD. All rights reserved.</span>
+          <span>Plot 54225, Block 3, Gaborone · Factory: Plot 19004, Selebi Phikwe</span>
         </div>
       </div>
     </footer>
+
+    <div class="sticky-quote" id="sticky-quote" aria-label="Quick contact">
+      <a href="tel:+26774082086">Call</a>
+      <a href="#contact">Request a Quote</a>
+      <button class="sticky-quote-close" type="button" aria-label="Close quick contact bar">×</button>
+    </div>
 
     <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
       <div class="detail-dialog-header">
@@ -2468,7 +4786,6 @@
     </dialog>
 
     <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
-
     <script>
       const languageButton = document.querySelector(".language-toggle");
       const currentLanguage = () => document.documentElement.lang === "zh-CN" ? "zh" : "en";
@@ -2479,7 +4796,14 @@
         "Home": "首页",
         "About Us": "关于我们",
         "Products": "产品中心",
-        "Factory": "工厂图库",
+        "Factory": "工厂",
+        "Quality": "资质",
+        "About": "关于",
+        "Gallery": "图库",
+        "Request a Quote": "询价",
+        "Delivery": "运输",
+        "Original qualification documents": "资质文件原件",
+        "Qualification document": "资质文件",
         "Cooperation": "合作与工厂",
         "Projects": "合作案例",
         "News": "新闻资讯",
@@ -2769,7 +5093,89 @@
         "Electrical conduit pipe": "电力套管",
         "HDPE pressure pipe product": "HDPE 压力管产品",
         "HDPE pipe series": "HDPE 管系列",
-        "Pipe World team and facilities": "Pipe World 团队与厂房"
+        "Pipe World team and facilities": "Pipe World 团队与厂房",
+        "Manufacturer and supplier · Established 2019": "制造商与供应商 · 成立于 2019 年",
+        "PIPE WORLD · SELEBI-PHIKWE & GABORONE": "PIPE WORLD · Selebi-Phikwe 与哈博罗内",
+        "U-PVC & HDPE Pressure Pipes": "U-PVC 与 HDPE 压力管",
+        "and Electrical Conduit": "及电气套管",
+        "PIPE WORLD (PTY) LTD manufactures and supplies U-PVC pressure pipes, HDPE pressure pipes and electrical conduit from its manufacturing plant in Selebi-Phikwe, Botswana. Sales office in Gaborone.":
+          "PIPE WORLD (PTY) LTD 在博茨瓦纳 Selebi-Phikwe 的制造厂生产并供应 U-PVC 压力管、HDPE 压力管及电气套管。销售办事处位于哈博罗内。",
+        "Pipe manufacturer and supplier in Gaborone": "博茨瓦纳管材制造商与供应商",
+        "Manufacturing plant: Selebi-Phikwe": "制造厂：Selebi-Phikwe",
+        "Sales office: Gaborone (Plot 54225, Block 3)": "销售办事处：哈博罗内（Plot 54225, Block 3）",
+        "Sales office: Gaborone (Plot 54225, Block 3), Botswana": "销售办事处：博茨瓦纳哈博罗内（Plot 54225, Block 3）",
+        "Sales office: Gaborone (Plot 54225, Block 3). PIPE WORLD (PTY) LTD manufactures and supplies U-PVC pressure pipes, HDPE pressure pipes and electrical conduit. Established in 2019.":
+          "销售办事处：哈博罗内（Plot 54225, Block 3）。PIPE WORLD (PTY) LTD 制造并供应 U-PVC 压力管、HDPE 压力管及电气套管，公司成立于 2019 年。",
+        "Established in 2019, PIPE WORLD (PTY) LTD is a manufacturer and supplier of U-PVC pressure pipes, HDPE pressure pipes and electrical conduit. Manufacturing plant: Selebi-Phikwe. Sales office: Gaborone (Plot 54225, Block 3).":
+          "PIPE WORLD (PTY) LTD 于 2019 年成立，是 U-PVC 压力管、HDPE 压力管及电气套管的制造商和供应商。制造厂：Selebi-Phikwe。销售办事处：哈博罗内（Plot 54225, Block 3）。",
+        "Enquiries are relevant to contractors, government procurement teams, agricultural users and distributors. For a product enquiry, provide the intended use, required product, specification, quantity and delivery location.":
+          "产品咨询面向承包商、政府工程采购方、农业用户及经销商。咨询产品时，请提供用途、所需产品、规格、数量和交付地点。",
+        "PIPE WORLD (PTY) LTD is a manufacturer and supplier of U-PVC pressure pipes, HDPE pressure pipes and electrical conduit. Established in 2019, with its manufacturing plant in Selebi-Phikwe and sales office in Gaborone.":
+          "PIPE WORLD (PTY) LTD 是 U-PVC 压力管、HDPE 压力管及电气套管的制造商和供应商。公司成立于 2019 年，制造厂位于 Selebi-Phikwe，销售办事处位于哈博罗内。",
+        "PIPE WORLD (PTY) LTD manufactures and supplies U-PVC pressure pipes, HDPE pressure pipes and electrical conduit. Established in 2019.":
+          "PIPE WORLD (PTY) LTD 制造并供应 U-PVC 压力管、HDPE 压力管及电气套管。公司成立于 2019 年。",
+        "Factory": "工厂",
+        "Manufacturing": "制造",
+        "Selebi-Phikwe · Gaborone": "Selebi-Phikwe · 哈博罗内",
+        "— BOBS product licences are SM/24-12 for PVC-U pipes (valid to August 2027) and SM/24-20 for PE pipes (valid to December 2027).":
+          "— BOBS 产品许可证：SM/24-12 适用于 PVC-U 管（有效期至 2027 年 8 月），SM/24-20 适用于 PE 管（有效期至 2027 年 12 月）。",
+        "Manufacturing plant: Selebi-Phikwe. Sales office: Gaborone (Plot 54225, Block 3).":
+          "制造厂：Selebi-Phikwe。销售办事处：哈博罗内（Plot 54225, Block 3）。",
+        "Confirm current dimensions, pressure ratings, applicable standards, documentation, availability and delivery arrangements with PIPE WORLD before specifying or ordering.":
+          "在编制规格或订购前，请向 PIPE WORLD 确认当前尺寸、压力等级、适用标准、文件、供货情况及交付安排。",
+        "Product range": "产品范围",
+        "U-PVC pressure pipes, HDPE pressure pipes and electrical conduit. Confirm current dimensions, pressure classes and applicable standards against the project specification.":
+          "U-PVC 压力管、HDPE 压力管及电气套管。当前尺寸、压力等级及适用标准需根据项目规格确认。",
+        "Manufacturer and supplier": "制造商与供应商",
+        "Manufacturer": "制造商",
+        "Supplier": "供应商",
+        "Electrical Conduit": "电气套管",
+        "Electrical conduit": "电气套管",
+        "Electrical conduit pipe": "电气套管",
+        "Enquiries are welcome from contractors, government procurement teams, agricultural users and distributors.":
+          "欢迎承包商、政府工程采购方、农业用户及经销商咨询。",
+        "Contractors": "承包商",
+        "Government procurement": "政府工程采购",
+        "Agricultural users": "农业用户",
+        "Distributors": "经销商",
+        "Project references": "项目参考",
+        "Selected projects": "项目案例",
+        "Project references may be published here once details and permission to publish are confirmed.":
+          "在项目详情及发布许可确认后，可在此发布项目参考信息。",
+        "Manufacturing": "制造",
+        "Manufacturing plant: Selebi-Phikwe": "制造厂：Selebi-Phikwe",
+        "Factory and equipment": "厂房与设备",
+        "Company and product documentation": "公司及产品文件",
+        "For procurement enquiries": "采购咨询",
+        "News and information": "新闻与资讯",
+        "Company updates": "公司动态",
+        "Publish verified company updates and industry information here.": "在此发布经核实的公司动态及行业信息。",
+        "For a project enquiry": "项目咨询",
+        "Include these details in your request": "提交咨询时请提供以下信息",
+        "Enquiry requirements": "询价所需信息",
+        "PRODUCT": "产品",
+        "SPECIFICATION": "规格",
+        "QUANTITY": "数量",
+        "DELIVERY LOCATION": "交付地点",
+        "Request product information": "索取产品信息",
+        "Send your project or procurement requirements for confirmation of current product details.":
+          "请发送项目或采购需求，以便确认当前产品详情。",
+        "Visit PIPE WORLD": "访问 PIPE WORLD",
+        "Coordinates": "坐标",
+        "Business hours": "营业时间",
+        "Include the product, required specification, quantity and delivery location.":
+          "请提供产品、所需规格、数量和交付地点。",
+        "Manufacturer and supplier of U-PVC pressure pipes, HDPE pressure pipes and electrical conduit. Established in 2019. Manufacturing plant: Selebi-Phikwe. Sales office: Gaborone (Plot 54225, Block 3).":
+          "PIPE WORLD (PTY) LTD 于 2019 年成立，是 U-PVC 压力管、HDPE 压力管及电气套管的制造商与供应商。制造厂：Selebi-Phikwe。销售办事处：哈博罗内（Plot 54225, Block 3）。",
+        "Established 2019": "成立于 2019 年",
+        "Company and product documents": "公司及产品文件",
+        "Project enquiries": "项目咨询",
+        "Factory image": "工厂图片",
+        "Gaborone, Botswana · Established 2019": "博茨瓦纳哈博罗内 · 成立于 2019 年",
+        "PIPE WORLD factory image": "PIPE WORLD 工厂图片",
+        "PIPE WORLD manufacturing facility": "PIPE WORLD 制造厂房",
+        "PIPE WORLD pipe products and applications": "PIPE WORLD 管材产品及应用",
+        "Factory images": "工厂图片"
       };
 
       const originalTextNodes = new Map();
@@ -2819,182 +5225,97 @@
         "raw-material-mixer-02.jpg"
       ];
       const heroSlideCaptions = [
-        { en: "Ready for delivery", zh: "管材备货与配送" },
-        { en: "Pipe extrusion", zh: "管材挤出生产" },
-        { en: "Our production floor", zh: "工厂生产区域" },
-        { en: "Production equipment", zh: "管材生产设备" }
+        { en: "PIPE WORLD · Botswana delivery", zh: "PIPE WORLD · 博茨瓦纳运输" },
+        { en: "U-PVC pressure pipes", zh: "U-PVC 压力管" },
+        { en: "HDPE pressure pipes", zh: "HDPE 压力管" },
+        { en: "Electrical conduit", zh: "电气套管" }
       ];
+      heroSlideCaptions[3] = { en: "Quality testing lab", zh: "质量检测实验室" };
+
       const localizedAttributes = [
         [".brand", "aria-label", "Pipe World home", "Pipe World 首页"],
         [".menu-toggle", "aria-label", "Open navigation menu", "打开导航菜单"],
         [".nav-links", "aria-label", "Main navigation", "主导航"],
         [".hero-controls", "aria-label", "Homepage image slideshow controls", "首页图片轮播控制"],
+        [".hero-dot-controls", "aria-label", "Choose slide", "选择幻灯片"],
+        ["#hero-previous", "aria-label", "Previous slide", "上一张"],
+        ["#hero-next", "aria-label", "Next slide", "下一张"],
         [".factory-gallery-pagination", "aria-label", "Factory gallery pages", "工厂图库分页"],
         [".search-label", "for", "search-input", "search-input"],
         ["#search-input", "placeholder", "Search products and applications", "搜索产品或应用领域"],
         ['.search-box button', "aria-label", "Search products", "搜索产品"],
         [".product-tabs", "aria-label", "Filter products", "筛选产品"],
-        [".equipment-grid", "aria-label", "Factory equipment", "工厂设备"],
-        [".customer-band", "aria-label", "Customer service", "客户服务"],
-        [".customer-logos", "aria-label", "Our service commitments", "我们的服务承诺"],
+        [".equipment-grid", "aria-label", "Factory images", "工厂图片"],
+        [".customer-band", "aria-label", "Project enquiries", "项目咨询"],
+        [".customer-logos", "aria-label", "Enquiry requirements", "询价所需信息"],
         [".back-to-top", "aria-label", "Back to top", "返回顶部"],
+        [".whatsapp-float", "aria-label", "Contact PIPE WORLD on WhatsApp", "通过 WhatsApp 联系 PIPE WORLD"],
+        [".contact-map iframe", "title", "Google Maps location for PIPE WORLD, Plot 54225, Block 3, Gaborone", "PIPE WORLD 地图位置：博茨瓦纳哈博罗内 Block 3，Plot 54225"],
         [".dialog-close", "aria-label", "Close details", "关闭详情"]
       ];
       const originalTitle = document.title;
       const originalDescription = document.querySelector('meta[name="description"]').content;
 
       const details = {
-        product: {
-          "upvc-pressure": {
-            type: "product",
-            subject: "U-PVC Pressure Pipe",
-            image: "assets/product-upvc-pressure.jpg",
-            en: {
-              title: "U-PVC Pressure Pipe",
-              description: "A U-PVC pressure piping product in the Pipe World range.",
-              points: ["Product category: U-PVC pressure pipe.", "No specific sizes or pressure ratings are listed here. Contact our team to confirm current specifications and availability."]
-            },
-            zh: {
-              title: "U-PVC 压力管",
-              description: "Pipe World 产品系列中的 U-PVC 压力管产品。",
-              points: ["产品类别：U-PVC 压力管。", "此处未列明具体尺寸或压力等级，请联系我们确认当前规格及供货情况。"]
-            }
-          },
-          "upvc-series": {
-            type: "product",
-            subject: "U-PVC Pipe Series",
-            image: "assets/product-upvc-series.jpg",
-            en: {
-              title: "U-PVC Pipe Series",
-              description: "U-PVC pipes for water conveyance and related piping projects.",
-              points: ["Product category: U-PVC pipes.", "Confirm intended use, available sizes and specifications with our team before ordering."]
-            },
-            zh: {
-              title: "U-PVC 管系列",
-              description: "适用于输水及相关管道项目的 U-PVC 管材。",
-              points: ["产品类别：U-PVC 管材。", "订购前请与团队确认用途、可供尺寸及产品规格。"]
-            }
-          },
-          "upvc-fittings": {
-            type: "product",
-            subject: "U-PVC Pipe & Fittings",
-            image: "assets/product-upvc-fittings.jpg",
-            en: {
-              title: "U-PVC Pipe & Fittings",
-              description: "U-PVC pipe and fittings shown in the product range.",
-              points: ["Product category: U-PVC pipes and fittings.", "Contact our team to confirm fitting types, compatibility and availability."]
-            },
-            zh: {
-              title: "U-PVC 管材及管件",
-              description: "产品系列中展示的 U-PVC 管材及管件。",
-              points: ["产品类别：U-PVC 管材及管件。", "请联系我们确认管件类型、配套情况及供货信息。"]
-            }
-          },
-          electricity: {
-            type: "product",
-            subject: "Electricity Pipe",
-            image: "assets/product-electricity-pipe.jpg",
-            en: {
-              title: "Electricity Pipe",
-              description: "Electrical conduit pipe from the Pipe World product range.",
-              points: ["Product category: electrical conduit pipe.", "Confirm application, dimensions and specifications with the project designer and our team."]
-            },
-            zh: {
-              title: "电力管",
-              description: "Pipe World 产品系列中的电气套管。",
-              points: ["产品类别：电气套管。", "请与项目设计方及我们的团队确认应用场景、尺寸和规格。"]
-            }
-          },
-          "hdpe-pressure": {
-            type: "product",
-            subject: "HDPE Pressure Pipe",
-            image: "assets/product-hdpe-pressure.jpg",
-            en: {
-              title: "HDPE Pressure Pipe",
-              description: "An HDPE pressure pipe product in the Pipe World range.",
-              points: ["Product category: HDPE pressure pipe.", "No specific sizes or pressure ratings are listed here. Contact our team to confirm current specifications and availability."]
-            },
-            zh: {
-              title: "HDPE 压力管",
-              description: "Pipe World 产品系列中的 HDPE 压力管产品。",
-              points: ["产品类别：HDPE 压力管。", "此处未列明具体尺寸或压力等级，请联系我们确认当前规格及供货情况。"]
-            }
-          },
-          "hdpe-series": {
-            type: "product",
-            subject: "HDPE Pipe Series",
-            image: "assets/product-hdpe-series.jpg",
-            en: {
-              title: "HDPE Pipe Series",
-              description: "HDPE pipe products for infrastructure and other project applications.",
-              points: ["Product category: HDPE pipes.", "Contact our team to confirm the intended use, available sizes and specifications."]
-            },
-            zh: {
-              title: "HDPE 管系列",
-              description: "适用于基础设施及其他项目的 HDPE 管材产品。",
-              points: ["产品类别：HDPE 管材。", "欢迎联系我们确认用途、可供尺寸及产品规格。"]
-            }
-          }
-        },
         application: {
           civil: {
             type: "application",
-            subject: "Civil Building Pipeline",
+            subject: "Contractor enquiry",
             image: "assets/application-civil-building.jpg",
             en: {
-              title: "Civil Building Pipeline",
-              description: "Building pipeline projects can involve water supply, drainage and ventilation systems.",
-              points: ["Typical context: civil and residential building projects.", "A pipe selection depends on the project design and local requirements. Contact our team to discuss suitable product options."]
+              title: "Contractor enquiries",
+              description: "PIPE WORLD welcomes product enquiries from contractors in Botswana.",
+              points: ["Provide the project type and required product.", "Include the specification, quantity and delivery location."]
             },
             zh: {
-              title: "民用建筑管道",
-              description: "建筑管道项目可能涉及给水、排水和通风系统。",
-              points: ["常见场景：民用及住宅建筑项目。", "管材选择取决于项目设计和当地要求，欢迎联系我们讨论合适的产品方案。"]
+              title: "承包商询价",
+              description: "PIPE WORLD 欢迎博茨瓦纳承包商咨询产品。",
+              points: ["请提供项目类型及所需产品。", "请注明规格、数量和交付地点。"]
             }
           },
           municipal: {
             type: "application",
-            subject: "Municipal Engineering Pipelines",
+            subject: "Government procurement enquiry",
             image: "assets/application-municipal.jpg",
             en: {
-              title: "Municipal Engineering Pipelines",
-              description: "Municipal pipeline projects may include public water and drainage infrastructure.",
-              points: ["Typical context: public engineering and infrastructure.", "Product selection should follow the engineering design and applicable standards."]
+              title: "Government procurement",
+              description: "PIPE WORLD welcomes product enquiries from government procurement teams.",
+              points: ["Provide the tender or project requirements.", "Include the applicable specification, quantity and delivery location."]
             },
             zh: {
-              title: "市政工程管道",
-              description: "市政管道项目可能涉及公共给水及排水基础设施。",
-              points: ["常见场景：公共工程及基础设施。", "产品选择应遵循工程设计及适用标准。"]
+              title: "政府工程采购",
+              description: "PIPE WORLD 欢迎政府采购团队咨询产品。",
+              points: ["请提供招标或项目需求。", "请注明适用规格、数量和交付地点。"]
             }
           },
           home: {
             type: "application",
-            subject: "Home Decoration Piping",
-            image: "assets/application-home.jpg",
+            subject: "Agricultural user enquiry",
+            image: "assets/application-agriculture.jpg",
             en: {
-              title: "Home Decoration Piping",
-              description: "Home piping requirements vary by renovation plan and building layout.",
-              points: ["Typical context: residential renovation and home piping.", "Confirm intended use and specifications with the installer or project designer before ordering."]
+              title: "Agricultural users",
+              description: "PIPE WORLD welcomes product enquiries from agricultural users.",
+              points: ["Describe the intended use and required product.", "Include the specification, quantity and delivery location."]
             },
             zh: {
-              title: "家装管道",
-              description: "家装管道需求会因装修方案和建筑布局而异。",
-              points: ["常见场景：住宅装修及家庭管道。", "订购前请与安装人员或项目设计方确认用途和规格。"]
+              title: "农业用户",
+              description: "PIPE WORLD 欢迎农业用户咨询产品。",
+              points: ["请说明用途及所需产品。", "请注明规格、数量和交付地点。"]
             }
           },
           agriculture: {
             type: "application",
-            subject: "Agricultural Pipes",
-            image: "assets/application-agriculture.jpg",
+            subject: "Distributor enquiry",
+            image: "assets/delivery-pipeworld-truck.jpg",
             en: {
-              title: "Agricultural Pipes",
-              description: "Agricultural piping may be used in farm water supply and irrigation projects.",
-              points: ["Typical context: agricultural water supply and irrigation.", "Contact us to discuss project requirements and available products."]
+              title: "Distributors",
+              description: "PIPE WORLD welcomes enquiries from distributors.",
+              points: ["Provide the products and specifications of interest.", "Include the quantity and delivery location."]
             },
             zh: {
-              title: "农业管道",
-              description: "农业管道可用于农田供水及灌溉项目。",
-              points: ["常见场景：农业供水及灌溉。", "欢迎联系我们讨论项目需求和可供产品。"]
+              title: "经销商",
+              description: "PIPE WORLD 欢迎经销商咨询。",
+              points: ["请提供关注的产品及规格。", "请注明数量和交付地点。"]
             }
           }
         },
@@ -3006,13 +5327,13 @@
             image: "assets/factory.jpg",
             en: {
               title: "About Pipe World",
-              description: "PIPE WORLD (PTY) LTD was established in Botswana in 2019 and provides pre-sales consultation, after-sales service and technical support.",
-              points: ["Based in Gaborone, Botswana.", "Contact Pipe World for product specifications, stock availability or project-specific guidance."]
+              description: "PIPE WORLD (PTY) LTD is a manufacturer and supplier of U-PVC pressure pipes, HDPE pressure pipes and electrical conduit. Manufacturing plant: Selebi-Phikwe. Sales office: Gaborone (Plot 54225, Block 3). Established in 2019.",
+              points: ["BOBS product licences: SM/24-12 for PVC-U pipes and SM/24-20 for PE pipes; see the certifications page for validity dates.", "Confirm current product specifications and availability directly with PIPE WORLD."]
             },
             zh: {
               title: "关于 Pipe World",
-              description: "PIPE WORLD (PTY) LTD 于 2019 年在博茨瓦纳成立，提供售前咨询、售后服务及技术支持。",
-              points: ["公司位于博茨瓦纳哈博罗内。", "如需产品规格、库存情况或项目建议，请联系 Pipe World。"]
+              description: "PIPE WORLD (PTY) LTD 是 U-PVC 压力管、HDPE 压力管及电气套管的制造商和供应商。制造厂：Selebi-Phikwe。销售办事处：哈博罗内（Plot 54225, Block 3）。公司成立于 2019 年。",
+              points: ["BOBS 产品许可证：SM/24-12 适用于 PVC-U 管，SM/24-20 适用于 PE 管；有效期请参阅认证页面。", "请直接向 PIPE WORLD 确认当前产品规格和供货情况。"]
             }
           }
         },
@@ -3023,48 +5344,16 @@
             image: "assets/equipment-04.jpg",
             en: {
               title: "Explore cooperation with Pipe World",
-              description: "Pipe World develops pipe products and manufacturing capabilities in Botswana. For a supply, project or business enquiry, share the details below so the team can confirm suitable next steps.",
+              description: "PIPE WORLD (PTY) LTD manufactures and supplies U-PVC pressure pipes, HDPE pressure pipes and electrical conduit. Manufacturing plant: Selebi-Phikwe. Sales office: Gaborone (Plot 54225, Block 3). For a supply, project or business enquiry, share the details below.",
               points: ["Include the products or application you are interested in.", "Add estimated quantities, delivery location and timing if known.", "Product specifications, availability and cooperation terms must be confirmed directly with Pipe World."]
             },
             zh: {
               title: "了解与 Pipe World 的合作",
-              description: "Pipe World 在博茨瓦纳持续开发管材产品并建设制造能力。如有供货、项目或业务合作咨询，请在表单中提供相关信息，便于团队确认后续安排。",
+              description: "PIPE WORLD (PTY) LTD 制造并供应 U-PVC 压力管、HDPE 压力管及电气套管。制造厂：Selebi-Phikwe。销售办事处：哈博罗内（Plot 54225, Block 3）。如有供货、项目或业务咨询，请在表单中提供相关信息。",
               points: ["请说明关注的产品或应用领域。", "如已确定，请提供预计数量、交付地点和时间。", "产品规格、供货情况及合作条款需由 Pipe World 直接确认。"]
             }
           }
         },
-        news: {
-          advantages: {
-            type: "general",
-            subject: "What are the advantages of PIPE WORLD?",
-            image: "assets/factory-extrusion-line.jpg",
-            en: {
-              title: "What are the advantages of PIPE WORLD?",
-              description: "Pipe World describes its manufacturing approach as using advanced pipeline manufacturing technology, automated production and ongoing product development.",
-              points: ["The company also highlights a professional research and development team.", "Contact Pipe World to confirm current capabilities, products and project support."]
-            },
-            zh: {
-              title: "PIPE WORLD 有哪些优势？",
-              description: "Pipe World 介绍其制造方式包括先进管材制造技术、自动化生产及持续的产品开发。",
-              points: ["公司同时介绍了专业研发团队。", "如需了解当前生产能力、产品及项目支持，请联系 Pipe World。"]
-            }
-          },
-          company: {
-            type: "general",
-            subject: "How about PIPE WORLD (PTY) LTD?",
-            image: "assets/delivery-pipeworld-truck.jpg",
-            en: {
-              title: "How about PIPE WORLD (PTY) LTD?",
-              description: "The company profile states that PIPE WORLD (PTY) LTD was established in Botswana in 2019 and offers customer service from pre-sales consultation to technical support.",
-              points: ["The company is based in Gaborone, Botswana.", "Contact the team for current company, product and service information."]
-            },
-            zh: {
-              title: "PIPE WORLD (PTY) LTD 是怎样的企业？",
-              description: "公司资料显示，PIPE WORLD (PTY) LTD 于 2019 年在博茨瓦纳成立，并提供售前咨询及技术支持等客户服务。",
-              points: ["公司位于博茨瓦纳哈博罗内。", "如需最新公司、产品及服务信息，请联系团队。"]
-            }
-          }
-        }
       };
 
       function normalizeText(value) {
@@ -3079,27 +5368,12 @@
       const factoryGalleryPrevious = document.querySelector("#factory-gallery-previous");
       const factoryGalleryNext = document.querySelector("#factory-gallery-next");
       const factoryGalleryPageStatus = document.querySelector("#factory-gallery-page-status");
-      const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
       let activeHeroSlide = 0;
-      let heroPaused = reduceMotionQuery.matches;
       let heroPointerInside = false;
       let heroFocusInside = false;
       let heroTimer = null;
       let factoryGalleryPage = 0;
       let factoryGalleryPageSize = window.matchMedia("(max-width: 720px)").matches ? 4 : 8;
-
-      function galleryTitle(fileName) {
-        return fileName
-          .replace(/\.jpg$/i, "")
-          .replace(/-\d+$/, "")
-          .split("-")
-          .map((word) => {
-            if (word === "upvc") return "U-PVC";
-            if (word === "hdpe") return "HDPE";
-            return word.charAt(0).toUpperCase() + word.slice(1);
-          })
-          .join(" ");
-      }
 
       function renderFactoryGallery(language = currentLanguage()) {
         factoryGalleryGrid.replaceChildren();
@@ -3114,18 +5388,10 @@
 
         visibleFiles.forEach((fileName, pageIndex) => {
           const index = firstFileIndex + pageIndex;
-          const title = galleryTitle(fileName);
           const itemNumber = String(index + 1).padStart(2, "0");
-          const chineseCategory = /delivery/.test(fileName)
-            ? "管材运输与配送"
-            : /quality|test|testing|control/.test(fileName)
-              ? "管材质量检测"
-              : /stock|samples|sections|closeup|coil/.test(fileName)
-                ? "管材与原料实拍"
-                : "工厂生产与设备";
           const caption = isChinese
-            ? `${chineseCategory} ${itemNumber}`
-            : `${title} ${itemNumber}`;
+            ? `工厂图片 ${itemNumber}`
+            : `Factory image ${itemNumber}`;
           const imagePath = `assets/factory-gallery/${fileName}`;
           const item = document.createElement("figure");
           item.className = "factory-gallery-item";
@@ -3138,7 +5404,10 @@
 
           const image = document.createElement("img");
           image.src = imagePath;
-          image.alt = isChinese ? `Pipe World ${caption}` : `Pipe World ${title}`;
+          const description = fileName.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ");
+          image.alt = isChinese
+            ? `Pipe World ${description}`
+            : `PIPE WORLD factory ${description}`;
           image.loading = "lazy";
           image.decoding = "async";
 
@@ -3156,18 +5425,19 @@
       }
 
       function showHeroSlide(index, language = currentLanguage()) {
+        if (heroSlides.length === 0) return;
         activeHeroSlide = (index + heroSlides.length) % heroSlides.length;
         const image = heroSlides[activeHeroSlide].querySelector("img");
         if (!image.hasAttribute("src")) {
+          image.loading = "eager";
           image.src = image.dataset.src;
           image.addEventListener("error", () => {
             console.error("Homepage slideshow image could not be loaded:", image.dataset.src);
           }, { once: true });
         }
 
-        heroSlides.forEach((slide, slideIndex) => {
-          slide.classList.toggle("is-active", slideIndex === activeHeroSlide);
-        });
+        heroSlides.forEach((slide) => slide.classList.remove("active"));
+        heroSlides[activeHeroSlide].classList.add("active");
         heroSlidePickers.forEach((picker, pickerIndex) => {
           picker.setAttribute("aria-pressed", String(pickerIndex === activeHeroSlide));
           picker.setAttribute(
@@ -3175,21 +5445,19 @@
             language === "zh" ? `显示第 ${pickerIndex + 1} 张图片` : `Show slide ${pickerIndex + 1}`
           );
         });
-        heroElement.style.setProperty("--hero-progress", `${((activeHeroSlide + 1) / heroSlides.length) * 100}%`);
-        heroCaption.textContent = heroSlideCaptions[activeHeroSlide][language];
+        if (heroCaption) heroCaption.textContent = heroSlideCaptions[activeHeroSlide][language];
       }
 
       function updateHeroTimer() {
-        window.clearInterval(heroTimer);
-        if (heroPaused || heroPointerInside || heroFocusInside || document.hidden) return;
-        heroTimer = window.setInterval(() => {
+        window.clearTimeout(heroTimer);
+        heroSlidePickers.forEach((picker) => picker.style.setProperty("--hero-progress", "0"));
+        if (heroSlides.length < 2 || heroPointerInside || heroFocusInside || document.hidden) return;
+        const activePicker = heroSlidePickers[activeHeroSlide];
+        requestAnimationFrame(() => activePicker?.style.setProperty("--hero-progress", "1"));
+        heroTimer = window.setTimeout(() => {
           showHeroSlide(activeHeroSlide + 1);
+          updateHeroTimer();
         }, 6000);
-      }
-
-      function setHeroPaused(paused) {
-        heroPaused = paused;
-        updateHeroTimer();
       }
 
       function setLanguage(language) {
@@ -3226,9 +5494,10 @@
         document.documentElement.lang = isChinese ? "zh-CN" : "en";
         renderFactoryGallery(language);
         showHeroSlide(activeHeroSlide, language);
-        document.title = isChinese ? "博茨瓦纳 HDPE 和 PVC 管材供应商 | PIPE WORLD" : originalTitle;
+        updateHeroTimer();
+        document.title = isChinese ? "博茨瓦纳 U-PVC、HDPE 管材及电气套管 | PIPE WORLD" : originalTitle;
         document.querySelector('meta[name="description"]').content = isChinese
-          ? "在博茨瓦纳寻找 HDPE 或 PVC 管材？PIPE WORLD 提供 HDPE、U-PVC 压力管、管件及电气导管，欢迎联系哈博罗内团队询价并确认规格。"
+          ? "PIPE WORLD (PTY) LTD 是一家位于博茨瓦纳哈博罗内的 U-PVC 压力管、HDPE 压力管及电气套管制造商和供应商，成立于 2019 年。"
           : originalDescription;
         languageButton.textContent = isChinese ? "English" : "中文";
         languageButton.lang = isChinese ? "en" : "zh";
@@ -3253,6 +5522,18 @@
       const menuButton = document.querySelector(".menu-toggle");
       const navigation = document.querySelector(".nav-links");
       const productCards = [...document.querySelectorAll(".product-card")];
+      const productSceneImage = document.querySelector("#product-scene-image");
+      const updateProductScene = (card) => {
+        const image = card.querySelector(".product-image img");
+        if (!image || !productSceneImage) return;
+        productSceneImage.src = image.getAttribute("src");
+        productCards.forEach((item) => item.classList.toggle("is-active", item === card));
+      };
+      productCards.forEach((card) => {
+        card.addEventListener("pointerenter", () => updateProductScene(card));
+        card.addEventListener("focusin", () => updateProductScene(card));
+      });
+      if (productCards[0]) updateProductScene(productCards[0]);
       const applicationCards = [...document.querySelectorAll(".application-card")];
       const productTabs = [...document.querySelectorAll(".product-tab")];
       const searchForm = document.querySelector("#product-search");
@@ -3427,8 +5708,23 @@
           email: String(values.get("email") || "").trim(),
           phone: String(values.get("phone") || "").trim(),
           type: String(values.get("type") || "").trim(),
-          subject: String(values.get("subject") || "").trim(),
-          message: String(values.get("message") || "").trim(),
+          subject: String(values.get("product") || values.get("subject") || "").trim(),
+          message: [
+            String(values.get("message") || "").trim(),
+            [
+              ["Company", values.get("company")],
+              ["Product", values.get("product")],
+              ["Size / specification", values.get("size")],
+              ["Quantity", [
+                String(values.get("quantity") || "").trim(),
+                String(values.get("quantityUnit") || "").trim()
+              ].filter(Boolean).join(" ")],
+              ["Delivery location", values.get("deliveryLocation")]
+            ]
+              .filter(([, value]) => String(value || "").trim())
+              .map(([label, value]) => `${label}: ${String(value).trim()}`)
+              .join("\n")
+          ].filter(Boolean).join("\n\n"),
           website: String(values.get("website") || "").trim()
         };
 
@@ -3441,9 +5737,7 @@
         const result = await response.json();
         if (!response.ok || !result.ok) {
           if (response.status === 429) {
-            throw new Error(currentLanguage() === "zh"
-              ? "提交过于频繁，请稍后再试。"
-              : "Too many submissions. Please try again later.");
+            throw new Error("Too many submissions. Please try again later.");
           }
           throw new Error(result.message || 'Submission failed.');
         }
@@ -3477,7 +5771,8 @@
         let visibleCount = 0;
 
         productCards.forEach((card) => {
-          const matchesCategory = category === "all" || card.dataset.category === category;
+          const matchesCategory = category === "all"
+            || (category === "popular" ? card.dataset.popular === "true" : card.dataset.category === category);
           const searchableText = `${card.innerText} ${card.dataset.search || ""}`.toLowerCase();
           const matchesSearch = !normalizedSearch || searchableText.includes(normalizedSearch);
           const isVisible = matchesCategory && matchesSearch;
@@ -3564,34 +5859,26 @@
         if (!inquiryForm.reportValidity()) return;
 
         const submitButton = inquiryForm.querySelector('button[type="submit"]');
+        const submitLabel = submitButton.querySelector(".submit-label");
         submitButton.disabled = true;
+        submitButton.classList.add("is-loading");
+        submitLabel.textContent = "Sending...";
         inquiryStatus.hidden = false;
-        inquiryStatus.textContent = currentLanguage() === "zh"
-          ? "正在提交您的询价信息..."
-          : "Submitting your enquiry...";
-        inquiryStatus.style.color = "#0868b2";
+        inquiryStatus.dataset.state = "loading";
+        inquiryStatus.textContent = "Submitting your enquiry...";
 
         try {
           const result = await submitInquiry(inquiryForm);
-          if (result.emailNotificationSent) {
-            inquiryStatus.textContent = currentLanguage() === "zh"
-              ? "您的询价已成功提交，Pipe World 团队将尽快联系您。"
-              : "Your enquiry has been submitted successfully. The Pipe World team will contact you soon.";
-            inquiryStatus.style.color = "#1d8d5b";
-          } else {
-            inquiryStatus.textContent = currentLanguage() === "zh"
-              ? "您的询价已保存，但邮件通知未能发送。如有紧急需求，请直接发送邮件联系我们。"
-              : "Your enquiry was saved, but the email notification could not be sent. Please email us directly if your request is urgent.";
-            inquiryStatus.style.color = "#915b00";
-          }
+          inquiryStatus.dataset.state = "success";
+          inquiryStatus.textContent = "Thanks, we'll be in touch shortly.";
           inquiryForm.reset();
         } catch (error) {
-          inquiryStatus.textContent = error.message || (currentLanguage() === "zh"
-            ? "提交失败，请稍后重试。"
-            : "Submission failed. Please try again.");
-          inquiryStatus.style.color = "#ad2d2d";
+          inquiryStatus.dataset.state = "error";
+          inquiryStatus.textContent = error.message || "Submission failed. Please try again.";
         } finally {
           submitButton.disabled = false;
+          submitButton.classList.remove("is-loading");
+          submitLabel.textContent = "Send Enquiry";
         }
       });
 
@@ -3626,9 +5913,6 @@
         }
       });
       document.addEventListener("visibilitychange", updateHeroTimer);
-      reduceMotionQuery.addEventListener("change", (event) => {
-        if (event.matches) setHeroPaused(true);
-      });
       factoryGalleryPrevious.addEventListener("click", () => {
         if (factoryGalleryPage === 0) return;
         factoryGalleryPage -= 1;
@@ -3672,7 +5956,144 @@
       }));
 
       document.querySelector("#year").textContent = new Date().getFullYear();
-      loadPublishedCases();
+    </script>
+    <script>
+      (() => {
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const progressBar = document.querySelector(".scroll-progress");
+        const stickyQuote = document.querySelector("#sticky-quote");
+        const timeline = document.querySelector("#company-timeline");
+        const timelineProgress = timeline?.querySelector(".timeline-progress");
+        const revealItems = [...document.querySelectorAll("[data-reveal]")];
+        const counters = [...document.querySelectorAll(".counter[data-count]")];
+        const parallaxItems = [...document.querySelectorAll("[data-parallax]")];
+        let motionEnabled = !reducedMotion;
+        let framePending = false;
+
+        const finishCounters = () => {
+          counters.forEach((counter) => {
+            const decimals = Number(counter.dataset.decimals) || 0;
+            const value = Number(counter.dataset.count);
+            counter.textContent = new Intl.NumberFormat("en", {
+              minimumFractionDigits: decimals,
+              maximumFractionDigits: decimals,
+              useGrouping: counter.dataset.group !== "false"
+            }).format(value);
+            counter.dataset.counted = "true";
+          });
+        };
+
+        const revealAll = () => revealItems.forEach((item) => item.classList.add("is-revealed"));
+        const revealObserver = "IntersectionObserver" in window
+          ? new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add("is-revealed");
+              observer.unobserve(entry.target);
+            });
+          }, { threshold: 0.12 })
+          : null;
+
+        if (motionEnabled && revealObserver) {
+          revealItems.forEach((item) => revealObserver.observe(item));
+        } else {
+          revealAll();
+        }
+
+        const animateCounter = (counter) => {
+          if (counter.dataset.counted) return;
+          const target = Number(counter.dataset.count);
+          const decimals = Number(counter.dataset.decimals) || 0;
+          if (!motionEnabled || reducedMotion) {
+            finishCounters();
+            return;
+          }
+          const start = performance.now();
+          const duration = 1100;
+          const update = (now) => {
+            if (!motionEnabled) {
+              finishCounters();
+              return;
+            }
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const value = target * eased;
+            counter.textContent = new Intl.NumberFormat("en", {
+              minimumFractionDigits: decimals,
+              maximumFractionDigits: decimals,
+              useGrouping: counter.dataset.group !== "false"
+            }).format(progress === 1 ? target : value);
+            if (progress < 1) requestAnimationFrame(update);
+            else counter.dataset.counted = "true";
+          };
+          requestAnimationFrame(update);
+        };
+
+        const counterObserver = "IntersectionObserver" in window
+          ? new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              animateCounter(entry.target);
+              observer.unobserve(entry.target);
+            });
+          }, { threshold: 0.35 })
+          : null;
+
+        if (counterObserver && motionEnabled) {
+          counters.forEach((counter) => counterObserver.observe(counter));
+        } else {
+          finishCounters();
+        }
+
+        const scheduleScrollEffects = () => {
+          if (framePending) return;
+          framePending = true;
+          requestAnimationFrame(() => {
+            framePending = false;
+            const scrollY = window.scrollY;
+            const viewportHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight;
+            const maxScroll = Math.max(documentHeight - viewportHeight, 1);
+            const progress = Math.min(Math.max(scrollY / maxScroll, 0), 1);
+            const isMobile = window.matchMedia("(max-width: 720px)").matches;
+            const parallaxFactor = isMobile ? 0.3 : 1;
+            const timelineRect = timeline?.getBoundingClientRect();
+            const parallaxRects = parallaxItems.map((item) => ({
+              item,
+              rect: item.getBoundingClientRect(),
+              speed: Number(item.dataset.parallax) || 0
+            }));
+
+            progressBar.style.transform = `scaleX(${progress})`;
+            document.body.classList.toggle("is-scrolled", scrollY > 32);
+            if (motionEnabled && !reducedMotion) {
+              document.querySelector(".hero")?.style.setProperty("--hero-bg-y", `${scrollY * 0.07 * parallaxFactor}px`);
+              parallaxRects.forEach(({ item, rect, speed }) => {
+                const offset = (viewportHeight / 2 - (rect.top + rect.height / 2)) * speed * (isMobile ? 0.3 : 1);
+                const limit = isMobile ? 8 : 20;
+                item.style.setProperty("--parallax-y", `${Math.max(-limit, Math.min(limit, offset))}px`);
+              });
+              if (timelineRect && timelineProgress) {
+                const draw = Math.min(Math.max((viewportHeight - timelineRect.top) / (timelineRect.height + viewportHeight * 0.15), 0), 1);
+                timelineProgress.style.transform = `scaleY(${draw})`;
+              }
+            } else {
+              document.querySelector(".hero")?.style.setProperty("--hero-bg-y", "0px");
+              parallaxItems.forEach((item) => item.style.setProperty("--parallax-y", "0px"));
+              if (timelineProgress) timelineProgress.style.transform = "scaleY(1)";
+            }
+          });
+        };
+
+        document.body.classList.toggle("motion-off", !motionEnabled);
+        window.addEventListener("scroll", scheduleScrollEffects, { passive: true });
+        window.addEventListener("resize", scheduleScrollEffects, { passive: true });
+        stickyQuote.querySelector(".sticky-quote-close").addEventListener("click", () => {
+          stickyQuote.hidden = true;
+          document.body.classList.add("sticky-quote-dismissed");
+        });
+        scheduleScrollEffects();
+      })();
     </script>
   </body>
 </html>

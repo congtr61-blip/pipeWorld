@@ -70,10 +70,10 @@
           },
           {
             "@type": "Question",
-            "name": "Does PIPE WORLD provide SABS-certified pipes?",
+            "name": "What BOBS product certification does PIPE WORLD hold?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Applicable standards and certification depend on the specific product and project. Request the current technical datasheet and supporting compliance documents from PIPE WORLD; do not assume certification without confirming it for the selected product."
+              "text": "BOBS product licences are SM/24-12 for PVC-U pipes (valid to August 2027) and SM/24-20 for PE pipes (valid to December 2027). PIPE WORLD also has EDD registration EDDP6953, with a 5% preference margin on qualifying tenders of P20,000,000 and above, valid to January 2029, and an SPEDU Off-Take Certificate. Confirm scope and terms for the relevant procurement."
             }
           },
           {
@@ -162,11 +162,12 @@
             </p>
           </article>
           <article class="faq-item">
-            <h2>Does PIPE WORLD provide SABS-certified pipes?</h2>
+            <h2>What BOBS product certification does PIPE WORLD hold?</h2>
             <p>
-              Applicable standards and certification depend on the specific product and project. Request the current
-              technical datasheet and supporting compliance documents from PIPE WORLD; do not assume certification
-              without confirming it for the selected product.
+              BOBS product licences are SM/24-12 for PVC-U pipes (valid to August 2027) and SM/24-20 for PE pipes
+              (valid to December 2027). PIPE WORLD also has EDD registration EDDP6953, with a 5% preference margin
+              on qualifying tenders of P20,000,000 and above, valid to January 2029, and an SPEDU Off-Take
+              Certificate. Confirm scope and terms for the relevant procurement.
             </p>
           </article>
           <article class="faq-item">
@@ -200,9 +201,27 @@
     </main>
     <footer class="footer">
       <div class="container footer-inner">
-        <span>© 2026 PIPE WORLD (PTY) LTD · Gaborone, Botswana</span>
+        <span>© <span data-current-year>2026</span> PIPE WORLD (PTY) LTD · Gaborone, Botswana</span>
+        <span class="footer-contact">
+          <a href="tel:+26774082086">Cell: +267 7408 2086</a>
+          <a href="tel:+2672650000">Tel: +267 265 0000</a>
+        </span>
         <a href="index.html">PIPE WORLD homepage</a>
       </div>
     </footer>
+    <a
+      class="whatsapp-float"
+      href="https://wa.me/26774082086?text=Hello%20PIPE%20WORLD%2C%20I%20would%20like%20to%20enquire%20about%20pipes."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Contact PIPE WORLD on WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.48 15.02L2.2 21.8l4.9-1.28A9.9 9.9 0 1 0 12.04 2Zm0 18.05a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-2.9.76.78-2.82-.2-.31a8.12 8.12 0 1 1 6.75 3.68Zm4.46-6.08c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.95-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.1-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.1.15 1.51.09.46-.07 1.43-.58 1.63-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg>
+    </a>
+    <script>
+      document.querySelectorAll("[data-current-year]").forEach((year) => {
+        year.textContent = new Date().getFullYear();
+      });
+    </script>
   </body>
 </html>
