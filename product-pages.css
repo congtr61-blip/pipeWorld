@@ -1,14 +1,18 @@
 :root {
   color-scheme: light;
-  --ink: #172331;
-  --muted: #667381;
-  --blue: #1384d5;
-  --blue-dark: #0868b2;
-  --pale: #f3f6f8;
-  --line: #e1e7ec;
+  --navy: #1B4A6E;
+  --blue: #0B93DC;
+  --green: #8DC63F;
+  --bg-soft: #F3F7FA;
+  --text: #1E293B;
+  --ink: var(--text);
+  --muted: #64748B;
+  --blue-dark: #0876B2;
+  --pale: var(--bg-soft);
+  --line: #D8E3EA;
   --white: #fff;
-  --content: 1120px;
-  font-family: "DM Sans", "Manrope", Arial, sans-serif;
+  --content: 1200px;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
   color: var(--ink);
   background: var(--white);
 }
@@ -27,12 +31,12 @@ a {
 }
 
 .container {
-  width: min(var(--content), calc(100% - 40px));
+  width: min(var(--content), calc(100% - 32px));
   margin: 0 auto;
 }
 
 .topline {
-  background: #10283a;
+  background: var(--navy);
   color: #dce7ef;
   font-size: 12px;
 }
@@ -65,7 +69,7 @@ a {
   z-index: 2;
   top: 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(16, 40, 58, 0.98);
+  background: var(--navy);
 }
 
 .site-nav {
@@ -91,12 +95,13 @@ a {
 
 .nav-links a:hover,
 .text-link:hover {
-  color: var(--blue);
+  color: var(--green);
 }
 
 .page-hero {
-  padding: 62px 0 68px;
-  background: linear-gradient(115deg, #f3f6f8 0%, #fff 72%);
+  padding: 36px 0 42px;
+  background: var(--navy);
+  color: var(--white);
 }
 
 .breadcrumbs {
@@ -134,15 +139,15 @@ p {
 
 h1,
 h2 {
-  font-family: "Manrope", "DM Sans", Arial, sans-serif;
-  letter-spacing: -0.04em;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  letter-spacing: normal;
 }
 
 h1 {
   max-width: 660px;
   margin: 13px 0 18px;
-  font-size: clamp(38px, 5vw, 58px);
-  line-height: 1.12;
+  font-size: clamp(36px, 4vw, 48px);
+  line-height: 1.2;
 }
 
 .hero-copy {
@@ -160,34 +165,34 @@ h1 {
 
 .button {
   display: inline-flex;
-  min-height: 46px;
+  min-height: 48px;
   align-items: center;
   justify-content: center;
   padding: 0 20px;
-  border: 1px solid var(--blue);
-  border-radius: 3px;
-  background: var(--blue);
-  color: var(--white);
-  font-size: 13px;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  background: var(--green);
+  color: var(--navy);
+  font-size: 16px;
   font-weight: 700;
   transition: background 160ms ease;
 }
 
 .button:hover {
-  border-color: var(--blue-dark);
-  background: var(--blue-dark);
+  border-color: #79AE30;
+  background: #79AE30;
 }
 
 .button-secondary {
-  border-color: #cbd7e0;
+  border-color: var(--blue);
   background: var(--white);
-  color: var(--ink);
+  color: var(--blue);
 }
 
 .button-secondary:hover {
   border-color: var(--blue);
-  background: var(--white);
-  color: var(--blue-dark);
+  background: var(--blue);
+  color: var(--white);
 }
 
 .hero-image {
@@ -205,7 +210,7 @@ h1 {
 }
 
 .section {
-  padding: 72px 0;
+  padding: 80px 0;
 }
 
 .section-tint {
@@ -219,7 +224,7 @@ h1 {
 
 .section-heading h2 {
   margin: 10px 0 12px;
-  font-size: clamp(28px, 3.5vw, 40px);
+  font-size: clamp(26px, 3vw, 32px);
   line-height: 1.2;
 }
 
@@ -227,7 +232,7 @@ h1 {
 .info-card p,
 .info-card li {
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.8;
 }
 
@@ -240,13 +245,13 @@ h1 {
 .info-card {
   padding: 26px;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 8px;
   background: var(--white);
 }
 
 .info-card h3 {
   margin-bottom: 12px;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .info-card p:last-child,
@@ -266,21 +271,21 @@ h1 {
 .faq-item {
   padding: 22px 24px;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 8px;
   background: var(--white);
 }
 
 .faq-item h2 {
   margin: 0 0 9px;
-  font-family: "DM Sans", "Manrope", Arial, sans-serif;
-  font-size: 18px;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 20px;
   letter-spacing: 0;
 }
 
 .faq-item p {
   margin: 0;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.8;
 }
 
@@ -308,7 +313,7 @@ h1 {
 
 .contact-band {
   padding: 54px 0;
-  background: #10283a;
+  background: var(--navy);
   color: var(--white);
 }
 
@@ -331,10 +336,11 @@ h1 {
 }
 
 .footer {
-  padding: 26px 0;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 12px;
+  padding: 92px 0 24px;
+  border: 0;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 14px;
 }
 
 .footer-inner {
@@ -413,7 +419,10 @@ h1 {
     gap: 30px;
   }
 
-  .page-hero,
+  .page-hero {
+    padding: 28px 0 34px;
+  }
+
   .section {
     padding: 48px 0;
   }

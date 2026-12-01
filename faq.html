@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f7f8fa" />
+    <meta name="theme-color" content="#1B4A6E" />
     <meta
       name="description"
       content="Answers to common questions about HDPE pipe, U-PVC pipe, electrical conduit, technical specifications and requesting a quotation from PIPE WORLD in Botswana."
@@ -98,10 +98,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="product-pages.css" />
+    <link rel="stylesheet" href="site.css" />
+    <script src="site-nav.js" defer></script>
   </head>
   <body>
     <div class="topline">
@@ -121,22 +123,33 @@
         <a class="brand" href="index.html" aria-label="PIPE WORLD home">
           <img src="assets/pipe-world-logo.png" alt="PIPE WORLD (PTY) LTD" />
         </a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+        </button>
         <div class="nav-links">
-          <a href="index.html#products">All products</a>
-          <a href="hdpe-pressure-pipes-botswana.html">HDPE pipes</a>
-          <a href="upvc-pressure-pipes-botswana.html">U-PVC pipes</a>
-          <a href="electrical-conduit-botswana.html">Electrical conduit</a>
+          <a href="index.html">Home</a>
+          <a href="products.html">Products</a>
+          <a href="upvc-pressure-pipes-botswana.html">U-PVC</a>
+          <a href="hdpe-pressure-pipes-botswana.html">HDPE</a>
+          <a href="electrical-conduit-botswana.html">Electrical Conduit</a>
+          <a href="company.html">Company</a>
+          <a href="faq.html">FAQs</a>
           <a href="index.html#contact">Contact</a>
+          <a class="nav-contact" href="index.html#contact">Get a Quote</a>
         </div>
       </nav>
     </header>
     <main>
-      <section class="page-hero">
+      <section class="page-title-bar">
         <div class="container">
           <div class="breadcrumbs"><a href="index.html">Home</a> / Product FAQs</div>
+          <h1>Pipe Product FAQs</h1>
+        </div>
+      </section>
+      <section class="page-intro">
+        <div class="container">
           <div class="section-heading">
             <div class="eyebrow">Product support · Botswana</div>
-            <h1>Pipe Product FAQs</h1>
             <p class="hero-copy">
               Answers to common questions about PIPE WORLD's listed pipe products, project specifications, standards
               and requesting a quotation.
@@ -200,13 +213,36 @@
       </section>
     </main>
     <footer class="footer">
-      <div class="container footer-inner">
-        <span>© <span data-current-year>2026</span> PIPE WORLD (PTY) LTD · Gaborone, Botswana</span>
-        <span class="footer-contact">
-          <a href="tel:+26774082086">Cell: +267 7408 2086</a>
-          <a href="tel:+2672650000">Tel: +267 265 0000</a>
-        </span>
-        <a href="index.html">PIPE WORLD homepage</a>
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-brand-block">
+            <a class="footer-brand" href="index.html"><img src="assets/pipe-world-logo.png" alt="PIPE WORLD (PTY) LTD" loading="lazy" /></a>
+            <p>PIPE WORLD (PTY) LTD manufactures PVC-U, PVC-M, HDPE and structured-wall pipes in Botswana.</p>
+          </div>
+          <div>
+            <h3>Explore Pipe World</h3>
+            <ul>
+              <li><a href="upvc-pressure-pipes-botswana.html">U-PVC Pressure Pipe</a></li>
+              <li><a href="hdpe-pressure-pipes-botswana.html">HDPE Pressure Pipe</a></li>
+              <li><a href="electrical-conduit-botswana.html">Electrical Conduit</a></li>
+              <li><a href="products.html">All Products</a></li>
+              <li><a href="company.html">Company</a></li>
+              <li><a href="faq.html">Product FAQs</a></li>
+            </ul>
+          </div>
+          <div class="footer-contact">
+            <h3>Contact</h3>
+            <a href="tel:+26774082086">Cell: +267 74 082 086</a>
+            <a href="tel:+2672650000">Tel: +267 265 0000</a>
+            <a href="mailto:pipeworldbw@gmail.com">pipeworldbw@gmail.com</a>
+            <a href="https://wa.me/26774082086" target="_blank" rel="noopener noreferrer">WhatsApp: +267 74 082 086</a>
+            <address>Plot 54225, Block 3, Gaborone, Botswana<br />Factory: Plot 19004, Bolelanoto Industrial Site, Selebi Phikwe</address>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-current-year>2026</span> PIPE WORLD (PTY) LTD. All rights reserved.</span>
+          <span>BOBS licences: SM/24-12 (PVC-U) · SM/24-20 (PE pipes)</span>
+        </div>
       </div>
     </footer>
     <a

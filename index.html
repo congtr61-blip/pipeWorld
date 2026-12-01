@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#10283a" />
+    <meta name="theme-color" content="#1B4A6E" />
     <meta
       name="description"
       content="PIPE WORLD manufactures BOBS-certified HDPE, PVC-U and PVC-M pipes in Botswana at its Selebi Phikwe factory, serving water, sewerage, agriculture, mining and municipal projects."
@@ -30,7 +30,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -4239,8 +4239,9 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="site.css" />
   </head>
-  <body>
+  <body class="home-page">
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="topline">
       <div class="container topline-inner">
@@ -4257,7 +4258,7 @@
     </div>
 
     <header class="topbar">
-      <div class="container nav-inner">
+      <nav class="container nav-inner site-nav" aria-label="Main navigation">
         <a class="brand" href="#home" aria-label="Pipe World home">
           <img src="assets/pipe-world-logo.png" alt="PIPE WORLD (PTY) LTD" />
         </a>
@@ -4266,18 +4267,19 @@
             <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
           </svg>
         </button>
-        <nav class="nav-links" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="index.html" aria-current="page">Home</a>
           <a href="products.html">Products</a>
-          <a href="company.html#factory-lab">Factory</a>
-          <a href="company.html#certifications">Quality</a>
-          <a href="company.html#about-journey">About</a>
-          <a href="company.html#gallery">Gallery</a>
-          <a href="company.html#news-insights">News</a>
+          <a href="upvc-pressure-pipes-botswana.html">U-PVC</a>
+          <a href="hdpe-pressure-pipes-botswana.html">HDPE</a>
+          <a href="electrical-conduit-botswana.html">Electrical Conduit</a>
+          <a href="company.html">Company</a>
+          <a href="faq.html">FAQs</a>
           <a href="#contact">Contact</a>
           <button class="language-toggle" type="button" aria-label="切换到中文" lang="zh">中文</button>
-          <a class="nav-contact" href="#contact">Request a Quote <span aria-hidden="true">↗</span></a>
-        </nav>
-      </div>
+          <a class="nav-contact" href="#contact">Get a Quote <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
     </header>
 
     <main>
@@ -4295,7 +4297,8 @@
             mining and municipal infrastructure.
           </p>
           <div class="hero-actions">
-            <a class="button" href="#contact">Request a Quote <span aria-hidden="true">↗</span></a>
+            <a class="button" href="#contact">Get a Quote <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#products">View Products</a>
           </div>
           <div class="hero-caption">PIPE WORLD · Botswana delivery</div>
           <div class="hero-controls" role="group" aria-label="Homepage image slideshow controls">
@@ -4719,46 +4722,35 @@
     <footer class="footer">
       <div class="container">
         <div class="footer-grid">
-          <div>
+          <div class="footer-brand-block">
             <a class="footer-brand" href="#home">
               <img src="assets/pipe-world-logo.png" alt="PIPE WORLD (PTY) LTD" loading="lazy" />
             </a>
             <p>PIPE WORLD (PTY) LTD manufactures PVC-U, PVC-M, HDPE and structured-wall pipes in Botswana.</p>
-            <p>Plot 54225, Block 3, Gaborone, Botswana<br />Factory: Plot 19004, Bolelanoto Industrial Site, Selebi Phikwe</p>
-            <p><a href="tel:+26774082086">Cell: +267 74 082 086</a><br /><a href="tel:+2672650000">Tel: +267 265 0000</a></p>
-            <p><a href="mailto:pipeworldbw@gmail.com">Email: pipeworldbw@gmail.com</a></p>
-            <p>BOBS licences: SM/24-12 (PVC-U) · SM/24-20 (PE pipes)</p>
           </div>
           <div>
-            <h3>About us</h3>
-            <ul>
-              <li><a href="company.html#about-journey">Company milestones</a></li>
-              <li><a href="company.html#factory-lab">Factory &amp; Lab</a></li>
-              <li><a href="company.html#certifications">Certifications</a></li>
-              <li><a href="company.html#gallery">Gallery</a></li>
-              <li><a href="company.html#news-insights">News / Insights</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Products</h3>
+            <h3>Explore Pipe World</h3>
             <ul>
               <li><a href="upvc-pressure-pipes-botswana.html">U-PVC Pressure Pipe</a></li>
-              <li><a href="electrical-conduit-botswana.html">Electrical Conduit</a></li>
               <li><a href="hdpe-pressure-pipes-botswana.html">HDPE Pressure Pipe</a></li>
-              <li><a href="products.html#applications">Applications</a></li>
+              <li><a href="electrical-conduit-botswana.html">Electrical Conduit</a></li>
+              <li><a href="products.html">All Products</a></li>
+              <li><a href="company.html">Company</a></li>
+              <li><a href="faq.html">Product FAQs</a></li>
             </ul>
           </div>
-          <div>
-            <h3>News &amp; support</h3>
-            <ul>
-              <li><a href="faq.html">Product FAQs</a></li>
-              <li><a href="#contact">Contact us</a></li>
-            </ul>
+          <div class="footer-contact">
+            <h3>Contact</h3>
+            <a href="tel:+26774082086">Cell: +267 74 082 086</a>
+            <a href="tel:+2672650000">Tel: +267 265 0000</a>
+            <a href="mailto:pipeworldbw@gmail.com">pipeworldbw@gmail.com</a>
+            <a href="https://wa.me/26774082086" target="_blank" rel="noopener noreferrer">WhatsApp: +267 74 082 086</a>
+            <address>Plot 54225, Block 3, Gaborone, Botswana<br />Factory: Plot 19004, Bolelanoto Industrial Site, Selebi Phikwe</address>
           </div>
         </div>
         <div class="footer-bottom">
           <span>© <span id="year">2026</span> PIPE WORLD (PTY) LTD. All rights reserved.</span>
-          <span>Plot 54225, Block 3, Gaborone · Factory: Plot 19004, Selebi Phikwe</span>
+          <span>BOBS licences: SM/24-12 (PVC-U) · SM/24-20 (PE pipes)</span>
         </div>
       </div>
     </footer>
@@ -4796,6 +4788,11 @@
         "Home": "首页",
         "About Us": "关于我们",
         "Products": "产品中心",
+        "Company": "公司",
+        "FAQs": "常见问题",
+        "Contact": "联系我们",
+        "Get a Quote": "获取报价",
+        "View Products": "查看产品",
         "Factory": "工厂",
         "Quality": "资质",
         "About": "关于",
@@ -5362,7 +5359,7 @@
 
       const heroElement = document.querySelector(".hero");
       const heroSlides = [...document.querySelectorAll(".hero-slide")];
-      const heroSlidePickers = [...document.querySelectorAll(".hero-thumbnail")];
+      const heroSlidePickers = [...document.querySelectorAll(".hero-slide-picker")];
       const heroCaption = document.querySelector(".hero-caption");
       const factoryGalleryGrid = document.querySelector("#factory-gallery-grid");
       const factoryGalleryPrevious = document.querySelector("#factory-gallery-previous");
@@ -5371,6 +5368,7 @@
       let activeHeroSlide = 0;
       let heroPointerInside = false;
       let heroFocusInside = false;
+      let heroManualPauseUntil = 0;
       let heroTimer = null;
       let factoryGalleryPage = 0;
       let factoryGalleryPageSize = window.matchMedia("(max-width: 720px)").matches ? 4 : 8;
@@ -5427,14 +5425,6 @@
       function showHeroSlide(index, language = currentLanguage()) {
         if (heroSlides.length === 0) return;
         activeHeroSlide = (index + heroSlides.length) % heroSlides.length;
-        const image = heroSlides[activeHeroSlide].querySelector("img");
-        if (!image.hasAttribute("src")) {
-          image.loading = "eager";
-          image.src = image.dataset.src;
-          image.addEventListener("error", () => {
-            console.error("Homepage slideshow image could not be loaded:", image.dataset.src);
-          }, { once: true });
-        }
 
         heroSlides.forEach((slide) => slide.classList.remove("active"));
         heroSlides[activeHeroSlide].classList.add("active");
@@ -5452,6 +5442,11 @@
         window.clearTimeout(heroTimer);
         heroSlidePickers.forEach((picker) => picker.style.setProperty("--hero-progress", "0"));
         if (heroSlides.length < 2 || heroPointerInside || heroFocusInside || document.hidden) return;
+        const manualPauseRemaining = heroManualPauseUntil - Date.now();
+        if (manualPauseRemaining > 0) {
+          heroTimer = window.setTimeout(updateHeroTimer, manualPauseRemaining);
+          return;
+        }
         const activePicker = heroSlidePickers[activeHeroSlide];
         requestAnimationFrame(() => activePicker?.style.setProperty("--hero-progress", "1"));
         heroTimer = window.setTimeout(() => {
@@ -5521,6 +5516,26 @@
 
       const menuButton = document.querySelector(".menu-toggle");
       const navigation = document.querySelector(".nav-links");
+      const setNavigationOpen = (isOpen) => {
+        navigation.classList.toggle("is-open", isOpen);
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+        document.body.classList.toggle("menu-open", isOpen);
+      };
+      const preloadHeroImages = () => {
+        heroSlides.forEach((slide) => {
+          const image = slide.querySelector("img");
+          if (!image) return;
+          image.addEventListener("error", () => {
+            console.error("Homepage slideshow image could not be loaded:", image.currentSrc || image.dataset.src);
+          }, { once: true });
+          if (!image.hasAttribute("src")) {
+            image.loading = "eager";
+            image.src = image.dataset.src;
+          }
+        });
+      };
+      preloadHeroImages();
       const productCards = [...document.querySelectorAll(".product-card")];
       const productSceneImage = document.querySelector("#product-scene-image");
       const updateProductScene = (card) => {
@@ -5748,22 +5763,21 @@
       languageButton.addEventListener("click", () => {
         const nextLanguage = document.documentElement.lang === "en" ? "zh" : "en";
         setLanguage(nextLanguage);
-        navigation.classList.remove("is-open");
-        menuButton.setAttribute("aria-expanded", "false");
+        setNavigationOpen(false);
       });
 
       menuButton.addEventListener("click", () => {
-        const isOpen = navigation.classList.toggle("is-open");
-        menuButton.setAttribute("aria-expanded", String(isOpen));
-        menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+        setNavigationOpen(!navigation.classList.contains("is-open"));
       });
 
       navigation.addEventListener("click", (event) => {
         if (event.target.closest("a")) {
-          navigation.classList.remove("is-open");
-          menuButton.setAttribute("aria-expanded", "false");
-          menuButton.setAttribute("aria-label", "Open navigation menu");
+          setNavigationOpen(false);
         }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") setNavigationOpen(false);
       });
 
       function filterProducts(category, searchTerm = "") {
@@ -5891,6 +5905,7 @@
       heroSlidePickers.forEach((picker) => {
         picker.addEventListener("click", () => {
           showHeroSlide(Number(picker.dataset.heroSlide));
+          heroManualPauseUntil = Date.now() + 10000;
           updateHeroTimer();
         });
       });
@@ -5936,7 +5951,15 @@
       updateHeroTimer();
 
       const topbar = document.querySelector(".topbar");
-      const updateTopbar = () => topbar.classList.toggle("is-scrolled", window.scrollY > 24);
+      let topbarFramePending = false;
+      const updateTopbar = () => {
+        if (topbarFramePending) return;
+        topbarFramePending = true;
+        requestAnimationFrame(() => {
+          topbarFramePending = false;
+          topbar.classList.toggle("is-scrolled", window.scrollY > 60);
+        });
+      };
       updateTopbar();
       window.addEventListener("scroll", updateTopbar, { passive: true });
 
@@ -6065,7 +6088,7 @@
             }));
 
             progressBar.style.transform = `scaleX(${progress})`;
-            document.body.classList.toggle("is-scrolled", scrollY > 32);
+            document.body.classList.toggle("is-scrolled", scrollY > 60);
             if (motionEnabled && !reducedMotion) {
               document.querySelector(".hero")?.style.setProperty("--hero-bg-y", `${scrollY * 0.07 * parallaxFactor}px`);
               parallaxRects.forEach(({ item, rect, speed }) => {
