@@ -1850,6 +1850,120 @@
           animation-duration: 0.01ms !important;
         }
       }
+
+      /* Industrial visual system */
+      :root {
+        --ink: #071d31;
+        --muted: #526574;
+        --blue: #1098f7;
+        --blue-dark: #07538c;
+        --lime: #d4ef5a;
+        --line: rgba(7, 29, 49, 0.16);
+        --pale: #f4f7f8;
+      }
+
+      body { overflow-x: hidden; }
+      .topline { display: none; }
+      .topbar {
+        position: fixed;
+        z-index: 20;
+        width: 100%;
+        border-bottom-color: transparent;
+        background: transparent;
+        box-shadow: none;
+        color: #fff;
+        transition: background 240ms ease, color 240ms ease, border-color 240ms ease;
+      }
+      .topbar.is-scrolled {
+        border-bottom-color: var(--line);
+        background: rgba(255, 255, 255, 0.96);
+        color: var(--ink);
+      }
+      .topbar .nav-links { flex-wrap: nowrap; gap: clamp(13px, 1.8vw, 28px); color: inherit; }
+      .topbar .nav-links a { white-space: nowrap; }
+      .topbar .brand img { filter: brightness(0) invert(1); }
+      .topbar.is-scrolled .brand img { filter: none; }
+      .topbar .language-toggle { border-color: currentColor; background: transparent; color: inherit; }
+      .topbar .nav-contact { padding: 9px 14px; border: 1px solid currentColor; background: transparent; color: inherit; }
+      .topbar.is-scrolled .nav-contact { border-color: var(--blue); background: var(--blue); color: #fff; }
+
+      .hero {
+        min-height: max(720px, 100svh);
+        display: flex;
+        align-items: flex-end;
+        isolation: isolate;
+        background: #08243b;
+      }
+      .hero::after { display: none; }
+      .hero-slides { position: absolute; z-index: 0; inset: 0; overflow: hidden; }
+      .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 900ms ease; }
+      .hero-slide.is-active { opacity: 1; }
+      .hero-slide img { width: 100%; height: 100%; object-fit: cover; }
+      .hero-slide:nth-child(1) img { object-position: 68% center; }
+      .hero-slide:nth-child(2) img { object-position: 72% center; }
+      .hero-slide:nth-child(3) img { object-position: 64% center; }
+      .hero-content { position: relative; z-index: 1; width: min(var(--content), calc(100% - 64px)); padding: 0 0 170px; }
+      .hero h1 { max-width: 920px; margin: 0; font-size: clamp(62px, 9vw, 138px); line-height: .91; letter-spacing: -.075em; color: rgba(255,255,255,.92); }
+      .hero h1 span { color: rgba(255,255,255,.7); }
+      .hero-copy { max-width: 500px; color: rgba(255,255,255,.9); font-size: 15px; line-height: 1.7; }
+      .hero .eyebrow { color: var(--lime); }
+      .hero-actions .button { border-color: var(--blue); background: var(--blue); color: #fff; }
+      .hero-actions .button-light { display: none; }
+      .hero-caption { right: max(32px, calc((100vw - var(--content)) / 2)); bottom: 132px; color: var(--lime); }
+      .hero-rail { position: absolute; z-index: 2; right: max(32px, calc((100vw - var(--content)) / 2)); bottom: 30px; left: max(32px, calc((100vw - var(--content)) / 2)); display: flex; align-items: end; gap: 12px; }
+      .hero-thumbnails { display: flex; gap: 10px; }
+      .hero-thumbnail { width: 112px; padding: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.45); background: transparent; cursor: pointer; }
+      .hero-thumbnail img { display: block; width: 100%; aspect-ratio: 1.7; object-fit: cover; opacity: .6; transition: opacity 180ms ease, transform 180ms ease; }
+      .hero-thumbnail[aria-pressed="true"] { border-color: var(--lime); }
+      .hero-thumbnail[aria-pressed="true"] img, .hero-thumbnail:hover img { opacity: 1; transform: scale(1.04); }
+      .hero-progress { height: 3px; flex: 1; margin: 0 0 2px 16px; background: rgba(255,255,255,.35); }
+      .hero-progress::before { display: block; width: var(--hero-progress, 33.33%); height: 100%; background: var(--lime); content: ""; transition: width 300ms ease; }
+
+      .section { padding: 124px 0; }
+      .section-header { margin-bottom: 52px; }
+      .section-kicker { color: var(--blue-dark); }
+      .section-header h2, .split-copy h2 { font-size: clamp(34px, 4.6vw, 62px); letter-spacing: -.055em; }
+      .product-grid { position: relative; z-index: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      #products { position: relative; overflow: hidden; background: #071d31; color: #fff; }
+      #products::before { position: absolute; inset: 0; background: var(--product-backdrop, url("assets/product-hdpe-pressure.jpg")) center / cover; opacity: .2; content: ""; transition: background 400ms ease; }
+      #products .section-header, #products .product-tabs, #products .empty-state { position: relative; z-index: 1; }
+      #products .section-kicker, #products .section-header p { color: var(--lime); }
+      #products .product-tab { border-color: rgba(255,255,255,.38); background: transparent; color: #fff; }
+      #products .product-tab[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); }
+      .product-card { border: 1px solid rgba(255,255,255,.34); border-radius: 0; background: rgba(7,29,49,.72); box-shadow: none; }
+      .product-card:hover { transform: translateY(-4px); box-shadow: none; border-color: var(--lime); }
+      .product-card:nth-child(1), .product-card:nth-child(2), .product-card:nth-child(3) { --product-image: url("assets/product-upvc-pressure.jpg"); }
+      .product-card:nth-child(4) { --product-image: url("assets/product-electricity-pipe.jpg"); }
+      .product-card:nth-child(5), .product-card:nth-child(6) { --product-image: url("assets/product-hdpe-pressure.jpg"); }
+      .product-body { color: #fff; }
+      .product-body h3, .product-body p { color: inherit; }
+      .icon-link { border-color: rgba(255,255,255,.6); color: #fff; }
+      .product-card:hover .icon-link { border-color: var(--blue); background: var(--blue); }
+
+      .credentials { margin-top: 76px; padding-top: 30px; border-top: 1px solid var(--line); }
+      .credential-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .credential-grid img { border: 1px solid var(--line); box-shadow: none; }
+      .credential-grid img:nth-child(n + 4) { display: none; }
+      .about-points { display: none; }
+      .news-card, .tender-panel, .inquiry-panel { box-shadow: none; }
+
+      @media (max-width: 720px) {
+        .topbar .nav-inner { min-height: 68px; }
+        .topbar .brand img { width: 132px; }
+        .topbar .nav-links { background: #fff; color: var(--ink); }
+        .hero { min-height: 760px; }
+        .hero-slide:nth-child(n) img { object-position: 64% center; }
+        .hero-content { width: min(var(--content), calc(100% - 36px)); padding-bottom: 190px; }
+        .hero h1 { font-size: clamp(50px, 14vw, 76px); }
+        .hero-caption { display: none; }
+        .hero-rail { right: 18px; bottom: 22px; left: 18px; gap: 8px; }
+        .hero-thumbnails { gap: 7px; }
+        .hero-thumbnail { width: min(27vw, 98px); }
+        .hero-progress { margin-left: 2px; }
+        .section { padding: 82px 0; }
+        .product-grid { grid-template-columns: 1fr; }
+        .credential-grid { grid-template-columns: 1fr; }
+      }
     </style>
   </head>
   <body>
@@ -1894,10 +2008,9 @@
     <main>
       <section class="hero" id="home">
         <div class="hero-slides" aria-hidden="true">
-          <div class="hero-slide is-active"><img data-src="assets/hero-pipeworld-delivery.jpg" alt="" fetchpriority="high" /></div>
-          <div class="hero-slide"><img data-src="assets/hero-production-line.jpg" alt="" /></div>
-          <div class="hero-slide"><img data-src="assets/hero-factory-floor.jpg" alt="" /></div>
-          <div class="hero-slide"><img data-src="assets/hero-extrusion-system.jpg" alt="" /></div>
+          <div class="hero-slide is-active"><img src="assets/delivery-pipeworld-truck.jpg" alt="" fetchpriority="high" decoding="async" /></div>
+          <div class="hero-slide"><img src="assets/product-upvc-pressure.jpg" alt="" loading="lazy" decoding="async" /></div>
+          <div class="hero-slide"><img src="assets/factory-production-floor.jpg" alt="" loading="lazy" decoding="async" /></div>
         </div>
         <div class="hero-content">
           <div class="eyebrow">PIPE WORLD · BOTSWANA</div>
@@ -1912,12 +2025,13 @@
           </div>
         </div>
         <div class="hero-caption">QUALITY · SERVICE · TRUST</div>
-        <div class="hero-controls" role="group" aria-label="Homepage image slideshow controls">
-          <button class="hero-slide-picker" type="button" data-hero-slide="0" aria-label="Show slide 1" aria-pressed="true"></button>
-          <button class="hero-slide-picker" type="button" data-hero-slide="1" aria-label="Show slide 2" aria-pressed="false"></button>
-          <button class="hero-slide-picker" type="button" data-hero-slide="2" aria-label="Show slide 3" aria-pressed="false"></button>
-          <button class="hero-slide-picker" type="button" data-hero-slide="3" aria-label="Show slide 4" aria-pressed="false"></button>
-          <button class="hero-play-toggle" type="button" aria-label="Pause slideshow">Ⅱ</button>
+        <div class="hero-rail" role="group" aria-label="Homepage image slideshow controls">
+          <div class="hero-thumbnails">
+            <button class="hero-thumbnail" type="button" data-hero-slide="0" aria-label="Show delivery image" aria-pressed="true"><img src="assets/delivery-pipeworld-truck.jpg" alt="" /></button>
+            <button class="hero-thumbnail" type="button" data-hero-slide="1" aria-label="Show pipe image" aria-pressed="false"><img src="assets/product-upvc-pressure.jpg" alt="" /></button>
+            <button class="hero-thumbnail" type="button" data-hero-slide="2" aria-label="Show factory image" aria-pressed="false"><img src="assets/factory-production-floor.jpg" alt="" /></button>
+          </div>
+          <div class="hero-progress" aria-hidden="true"></div>
         </div>
       </section>
 
@@ -2959,9 +3073,8 @@
 
       const heroElement = document.querySelector(".hero");
       const heroSlides = [...document.querySelectorAll(".hero-slide")];
-      const heroSlidePickers = [...document.querySelectorAll(".hero-slide-picker")];
+      const heroSlidePickers = [...document.querySelectorAll(".hero-thumbnail")];
       const heroCaption = document.querySelector(".hero-caption");
-      const heroPlayToggle = document.querySelector(".hero-play-toggle");
       const factoryGalleryGrid = document.querySelector("#factory-gallery-grid");
       const factoryGalleryPrevious = document.querySelector("#factory-gallery-previous");
       const factoryGalleryNext = document.querySelector("#factory-gallery-next");
@@ -3042,18 +3155,6 @@
           : `Page ${factoryGalleryPage + 1} of ${pageCount}`;
       }
 
-      function updateHeroPauseButton() {
-        const isChinese = currentLanguage() === "zh";
-        heroPlayToggle.textContent = heroPaused ? "▶" : "Ⅱ";
-        heroPlayToggle.setAttribute(
-          "aria-label",
-          heroPaused
-            ? (isChinese ? "播放轮播" : "Start slideshow")
-            : (isChinese ? "暂停轮播" : "Pause slideshow")
-        );
-        heroPlayToggle.setAttribute("aria-pressed", String(heroPaused));
-      }
-
       function showHeroSlide(index, language = currentLanguage()) {
         activeHeroSlide = (index + heroSlides.length) % heroSlides.length;
         const image = heroSlides[activeHeroSlide].querySelector("img");
@@ -3074,6 +3175,7 @@
             language === "zh" ? `显示第 ${pickerIndex + 1} 张图片` : `Show slide ${pickerIndex + 1}`
           );
         });
+        heroElement.style.setProperty("--hero-progress", `${((activeHeroSlide + 1) / heroSlides.length) * 100}%`);
         heroCaption.textContent = heroSlideCaptions[activeHeroSlide][language];
       }
 
@@ -3087,7 +3189,6 @@
 
       function setHeroPaused(paused) {
         heroPaused = paused;
-        updateHeroPauseButton();
         updateHeroTimer();
       }
 
@@ -3125,7 +3226,6 @@
         document.documentElement.lang = isChinese ? "zh-CN" : "en";
         renderFactoryGallery(language);
         showHeroSlide(activeHeroSlide, language);
-        updateHeroPauseButton();
         document.title = isChinese ? "博茨瓦纳 HDPE 和 PVC 管材供应商 | PIPE WORLD" : originalTitle;
         document.querySelector('meta[name="description"]').content = isChinese
           ? "在博茨瓦纳寻找 HDPE 或 PVC 管材？PIPE WORLD 提供 HDPE、U-PVC 压力管、管件及电气导管，欢迎联系哈博罗内团队询价并确认规格。"
@@ -3507,11 +3607,6 @@
           updateHeroTimer();
         });
       });
-      heroPlayToggle.addEventListener("click", () => {
-        const pause = !heroPaused;
-        if (!pause) heroFocusInside = false;
-        setHeroPaused(pause);
-      });
       heroElement.addEventListener("pointerenter", () => {
         heroPointerInside = true;
         updateHeroTimer();
@@ -3554,8 +3649,27 @@
       });
       renderFactoryGallery();
       showHeroSlide(0);
-      updateHeroPauseButton();
       updateHeroTimer();
+
+      const topbar = document.querySelector(".topbar");
+      const updateTopbar = () => topbar.classList.toggle("is-scrolled", window.scrollY > 24);
+      updateTopbar();
+      window.addEventListener("scroll", updateTopbar, { passive: true });
+
+      const productsSection = document.querySelector("#products");
+      const setProductBackdrop = (card) => {
+        if (card?.dataset.backdrop) productsSection.style.setProperty("--product-backdrop", `url("${card.dataset.backdrop}")`);
+      };
+      productCards.forEach((card) => {
+        const image = card.querySelector("img");
+        if (image) card.dataset.backdrop = image.getAttribute("src");
+        card.addEventListener("pointerenter", () => setProductBackdrop(card));
+        card.addEventListener("focusin", () => setProductBackdrop(card));
+      });
+      productTabs.forEach((tab) => tab.addEventListener("click", () => {
+        const nextCard = productCards.find((card) => tab.dataset.filter === "all" || card.dataset.category === tab.dataset.filter);
+        setProductBackdrop(nextCard);
+      }));
 
       document.querySelector("#year").textContent = new Date().getFullYear();
       loadPublishedCases();
