@@ -465,6 +465,13 @@ main .section li {
   filter: none !important;
 }
 
+.home-page #plant > .plant-layout.container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-inline: 0;
+}
+
 .home-page .topbar,
 .home-page .topbar.is-scrolled {
   position: fixed;
