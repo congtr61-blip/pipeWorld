@@ -33,6 +33,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script src="site-translations.js"></script>
+    <script src="site-i18n.js" defer></script>
     <style>
       :root {
         color-scheme: light;
@@ -4637,7 +4639,7 @@
                   <span class="contact-method-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none"><path d="M4 20V8l8-4 8 4v12M8 20v-6h8v6M8 9h.01M12 9h.01M16 9h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
-                  <span><small>Factory</small><strong>Plot 19004, Bolelanoto Industrial Site,<br />Selebi Phikwe</strong></span>
+                  <span><small data-i18n="Factory address">Factory</small><strong>Plot 19004, Bolelanoto Industrial Site,<br />Selebi Phikwe</strong></span>
                 </div>
               </div>
               <a class="whatsapp-cta" href="https://wa.me/26774082086" target="_blank" rel="noopener noreferrer">
@@ -4779,404 +4781,8 @@
 
     <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
     <script>
-      const languageButton = document.querySelector(".language-toggle");
       const currentLanguage = () => document.documentElement.lang === "zh-CN" ? "zh" : "en";
-      const translations = {
-        "Call: +267 7408 2086": "电话：+267 7408 2086",
-        "Gaborone, Botswana": "博茨瓦纳，哈博罗内",
-        "Quality pipes. Trusted supply.": "优质管材，值得信赖",
-        "Home": "首页",
-        "About Us": "关于我们",
-        "Products": "产品中心",
-        "Company": "公司",
-        "FAQs": "常见问题",
-        "Contact": "联系我们",
-        "Get a Quote": "获取报价",
-        "View Products": "查看产品",
-        "Factory": "工厂",
-        "Quality": "资质",
-        "About": "关于",
-        "Gallery": "图库",
-        "Request a Quote": "询价",
-        "Delivery": "运输",
-        "Original qualification documents": "资质文件原件",
-        "Qualification document": "资质文件",
-        "Cooperation": "合作与工厂",
-        "Projects": "合作案例",
-        "News": "新闻资讯",
-        "Contact Us": "联系我们",
-        "PIPE WORLD · BOTSWANA": "PIPE WORLD · 博茨瓦纳",
-        "HDPE & PVC Pipes": "HDPE 与 PVC 管材",
-        "for Botswana projects.": "服务博茨瓦纳项目。",
-        "HDPE and U-PVC pressure pipes, fittings and electrical conduit for homes, water networks, agriculture and infrastructure projects across Botswana. Contact us for current product details and project quotations.":
-          "为博茨瓦纳的住宅、供水网络、农业及基础设施项目提供 HDPE、U-PVC 压力管、管件及电气导管。欢迎联系我们确认产品详情并获取项目报价。",
-        "Explore our products": "查看产品",
-        "Discover Pipe World": "了解 Pipe World",
-        "QUALITY · SERVICE · TRUST": "品质 · 服务 · 信赖",
-        "Find the right pipe": "寻找合适的管材",
-        "Search products and applications": "搜索产品或应用领域",
-        "Search products": "搜索产品",
-        "Popular:": "热门搜索：",
-        "U-PVC Pressure Pipe": "U-PVC 压力管",
-        "Electricity Pipe": "电力管",
-        "HDPE Pressure Pipe": "HDPE 压力管",
-        "Product display": "产品展示",
-        "Products made for dependable performance": "可靠耐用的管材产品",
-        "Explore our pipe range, developed for reliable everyday use across homes, public infrastructure and industry.":
-          "了解我们的管材产品，为住宅、市政基础设施及工业应用提供可靠选择。",
-        "All products": "全部产品",
-        "U-PVC": "U-PVC 管",
-        "Electricity pipe": "电力管",
-        "HDPE": "HDPE 管",
-        "U-PVC Pipe Series": "U-PVC 管系列",
-        "Reliable water conveyance": "可靠输水",
-        "U-PVC Pipe & Fittings": "U-PVC 管材及管件",
-        "Complete system solutions": "完整管道系统方案",
-        "Electrical conduit range": "电气套管系列",
-        "Durable pressure piping": "耐用压力管道",
-        "HDPE Pipe Series": "HDPE 管系列",
-        "Flexible infrastructure piping": "灵活的基础设施管道",
-        "Pressure piping range": "压力管道系列",
-        "No matching products or applications found. Try another search.": "没有找到匹配的产品或应用领域，请尝试其他关键词。",
-        "Product application": "产品应用",
-        "Supporting the places we live and work": "服务于生活与建设",
-        "Pipe World is committed to providing quality products and services that earn the trust and confidence of our customers.":
-          "Pipe World 致力于提供优质产品与服务，赢得客户的信任与认可。",
-        "Talk to our team": "联系团队",
-        "Civil Building Pipeline": "民用建筑管道",
-        "Municipal Engineering Pipelines": "市政工程管道",
-        "Home Decoration Piping": "家装管道",
-        "Agricultural Pipes": "农业管道",
-        "Project experience": "项目经验",
-        "Cooperation cases": "合作案例",
-        "Selected projects and partnerships delivered with Pipe World products and support.":
-          "展示使用 Pipe World 产品并获得团队支持的项目与合作案例。",
-        "Project cases will be published here.": "合作案例将在此发布。",
-        "Project cases could not be loaded. Please try again later.": "暂时无法加载合作案例，请稍后重试。",
-        "Facebook page ↗": "Facebook 专页 ↗",
-        "Plant & equipment": "厂房与设备",
-        "Pipe manufacturing": "管材生产",
-        "Pipe World factory production floor": "Pipe World 工厂生产区域",
-        "Pipe extrusion production line": "管材挤出生产线",
-        "Pipe material testing machine": "管材检测设备",
-        "Finished blue pipes ready for supply": "待供货的成品蓝色管材",
-        "Pipe World truck loaded with pipes at the distribution yard": "Pipe World 满载管材的运输卡车",
-        "Inside our factory": "走进 Pipe World 工厂",
-        "Production, pipe products, quality testing and delivery from Pipe World.": "Pipe World 的生产现场、管材产品、质量检测与运输实拍。",
-        "Homepage image slideshow controls": "首页图片轮播控制",
-        "Pause slideshow": "暂停轮播",
-        "Start slideshow": "播放轮播",
-        "Factory gallery pages": "工厂图库分页",
-        "Previous": "上一页",
-        "Next": "下一页",
-        "Pipe World factory": "Pipe World 工厂",
-        "Pipe World factory facilities": "Pipe World 工厂设施",
-        "Investing in better products and processes": "持续提升产品与生产工艺",
-        "Pipe World continues to develop new products and technologies to meet changing market needs. Our manufacturing capabilities and equipment support consistent quality from production through delivery.":
-          "Pipe World 持续开发新产品与新技术，以满足市场需求。完善的制造能力和生产设备，为稳定的产品品质提供保障。",
-        "Production equipment": "生产设备",
-        "Factory machinery": "工厂机械",
-        "Pipe manufacturing equipment": "管材生产设备",
-        "Pipe production line": "管材生产线",
-        "Learn about cooperation": "了解合作方式",
-        "About Pipe World": "关于 Pipe World",
-        "Local expertise. A commitment to quality.": "立足本地，坚守品质。",
-        "PIPE WORLD (PTY) LTD was established in Botswana in 2019. We provide a full range of customer service—from pre-sales consultation to after-sales support and technical assistance.":
-          "PIPE WORLD (PTY) LTD 于 2019 年在博茨瓦纳成立，为客户提供售前咨询、售后服务及技术支持等全方位服务。",
-        "Company profile": "公司简介",
-        "Our values": "我们的价值观",
-        "Quality qualifications": "质量资质",
-        "Plant and equipment": "厂房与设备",
-        "More about Pipe World": "了解更多 Pipe World 信息",
-        "Qualifications & certifications": "资质与认证",
-        "Quality you can rely on": "值得信赖的品质",
-        "Pipe World qualification certificate": "Pipe World 资质证书",
-        "News & information": "新闻与资讯",
-        "Updates from Pipe World": "Pipe World 最新动态",
-        "Company news and industry perspectives from our team.": "了解公司动态与行业资讯。",
-        "Pipe manufacturing technology": "管材制造技术",
-        "Pipe World company news": "Pipe World 公司新闻",
-        "Industry dynamics · 16 Dec": "行业动态 · 12 月 16 日",
-        "What are the advantages of PIPE WORLD?": "PIPE WORLD 有哪些优势？",
-        "Advanced pipeline manufacturing technology and a customer-focused approach support dependable products and service.":
-          "先进的管材制造技术与以客户为中心的理念，为可靠的产品与服务提供支持。",
-        "Read more →": "了解详情 →",
-        "Corporate news · 16 Dec": "公司新闻 · 12 月 16 日",
-        "How about PIPE WORLD (PTY) LTD?": "PIPE WORLD (PTY) LTD 是怎样的企业？",
-        "Established in Botswana in 2019, Pipe World supplies pipe products and service for a wide range of applications.":
-          "Pipe World 于 2019 年在博茨瓦纳成立，为多种应用场景提供管材产品与服务。",
-        "Here for your project": "为您的项目提供支持",
-        "Customer service from enquiry to delivery": "从咨询到交付，全程客户服务",
-        "Our service commitments": "我们的服务承诺",
-        "CONSULTATION": "专业咨询",
-        "QUALITY": "品质保障",
-        "TECHNICAL": "技术支持",
-        "AFTER-SALES": "售后服务",
-        "Looking for the right pipe solution?": "正在寻找合适的管道解决方案？",
-        "Talk to our team about products, availability and technical support.":
-          "欢迎联系我们，咨询产品、供货情况及技术支持。",
-        "Get in touch": "立即联系",
-        "Quality pipe products and customer support, based in Gaborone, Botswana.":
-          "立足博茨瓦纳哈博罗内，提供优质管材产品与客户服务。",
-        "Cell: +267 7408 2086": "手机：+267 7408 2086",
-        "Tel: +267 265 0000": "电话：+267 265 0000",
-        "Email: pipeworldbw@gmail.com": "邮箱：pipeworldbw@gmail.com",
-        "Plot 54225, Block 3": "Plot 54225，Block 3",
-        "About us": "关于我们",
-        "Qualifications": "资质认证",
-        "News & support": "新闻与支持",
-        "Applications": "应用领域",
-        "Corporate news": "公司新闻",
-        "Industry dynamics": "行业动态",
-        "Contact us": "联系我们",
-        "View U-PVC Pressure Pipe details": "查看 U-PVC 压力管详情",
-        "View U-PVC pipe series details": "查看 U-PVC 管系列详情",
-        "View U-PVC fittings details": "查看 U-PVC 管件详情",
-        "View Electricity Pipe details": "查看电力管详情",
-        "View HDPE Pressure Pipe details": "查看 HDPE 压力管详情",
-        "View HDPE pipe series details": "查看 HDPE 管系列详情",
-        "View Civil Building Pipeline details": "查看民用建筑管道详情",
-        "View Municipal Engineering Pipelines details": "查看市政工程管道详情",
-        "View Home Decoration Piping details": "查看家装管道详情",
-        "View Agricultural Pipes details": "查看农业管道详情",
-        "Send enquiry": "发送询价",
-        "Send us an enquiry": "发送询价",
-        "Tell us what you need. We will review your enquiry and follow up with the right information.":
-          "请告诉我们您的需求。我们会审核询价并尽快提供相关信息。",
-        "Your enquiry will be submitted securely and stored for the Pipe World team to review.":
-          "您的询价将安全提交并保存，供 Pipe World 团队跟进。",
-        "We use your details only to respond to this enquiry and provide requested information. Your enquiry is stored securely for our team to follow up.":
-          "我们仅使用您提供的信息回复本次咨询并提供所需资料。询价信息将安全保存，供团队跟进。",
-        "Your enquiry was saved, but the email notification could not be sent. Please email us directly if your request is urgent.":
-          "您的询价已保存，但邮件通知未能发送。如有紧急需求，请直接发送邮件联系我们。",
-        "Or email us directly": "或直接发送邮件",
-        "Your name *": "姓名 *",
-        "Email address *": "邮箱 *",
-        "Phone number": "电话号码",
-        "Enquiry type *": "询价类型 *",
-        "General enquiry": "一般咨询",
-        "Product enquiry": "产品询价",
-        "Application enquiry": "应用咨询",
-        "Cooperation enquiry": "合作咨询",
-        "Technical support": "技术支持",
-        "Product or subject": "产品或主题",
-        "How can we help? *": "请描述您的需求 *",
-        "Your enquiry will be submitted securely and stored for the Pipe World team to review.":
-          "您的询价将安全提交并保存，供 Pipe World 团队跟进。",
-        "We use your details only to respond to this enquiry and provide requested information. Your enquiry is stored securely for our team to follow up.":
-          "我们仅使用您提供的信息回复本次咨询并提供所需资料。询价信息将安全保存，供团队跟进。",
-        "View Civil Building Pipeline details": "查看民用建筑管道详情",
-        "View Municipal Engineering Pipelines details": "查看市政工程管道详情",
-        "View Home Decoration Piping details": "查看家装管道详情",
-        "View Agricultural Pipes details": "查看农业管道详情",
-        "Enquire about U-PVC Pressure Pipe": "咨询 U-PVC 压力管",
-        "Enquire about U-PVC pipe series": "咨询 U-PVC 管系列",
-        "Enquire about U-PVC fittings": "咨询 U-PVC 管件",
-        "Enquire about Electricity Pipe": "咨询电力管",
-        "Enquire about HDPE Pressure Pipe": "咨询 HDPE 压力管",
-        "Enquire about HDPE pipe series": "咨询 HDPE 管系列",
-        "PIPE WORLD (PTY) LTD. All rights reserved.": "PIPE WORLD (PTY) LTD。版权所有。",
-        "Gaborone, Botswana · Quality pipes. Trusted supply.": "博茨瓦纳哈博罗内 · 优质管材，值得信赖",
-        "Send us an enquiry": "发送询价",
-        "Tell us what you need. We will review your enquiry and follow up with the right information.":
-          "请告诉我们您的需求。我们会审核询价并尽快提供相关信息。",
-        "Or email us directly": "或直接发送邮件",
-        "Your name *": "姓名 *",
-        "Email address *": "邮箱 *",
-        "Phone number": "电话号码",
-        "Enquiry type *": "询价类型 *",
-        "General enquiry": "一般咨询",
-        "Product enquiry": "产品询价",
-        "Application enquiry": "应用咨询",
-        "Cooperation enquiry": "合作咨询",
-        "Technical support": "技术支持",
-        "Product or subject": "产品或主题",
-        "How can we help? *": "请描述您的需求 *",
-        "Your enquiry will be submitted securely and stored for the Pipe World team to review.":
-          "您的询价将安全提交并保存，供 Pipe World 团队跟进。",
-        "Close": "关闭",
-        "Close details": "关闭详情",
-        "Ask about this": "咨询此项目",
-        "Your name *": "姓名 *",
-        "Email address *": "邮箱 *",
-        "Phone number": "电话号码",
-        "Enquiry type *": "询价类型 *",
-        "General enquiry": "一般咨询",
-        "Product enquiry": "产品询价",
-        "Application enquiry": "应用咨询",
-        "Cooperation enquiry": "合作咨询",
-        "Technical support": "技术支持",
-        "Product or subject": "产品或主题",
-        "How can we help? *": "请描述您的需求 *",
-        "Submitting opens your email app. Review and send the prepared message to pipeworldbw@gmail.com.":
-          "提交后将打开邮件客户端，请核对并发送已填写好的邮件至 pipeworldbw@gmail.com。",
-        "Close details": "关闭详情",
-        "Ask about this": "咨询此项目",
-        "Close": "关闭",
-        "View U-PVC Pressure Pipe details": "查看 U-PVC 压力管详情",
-        "View U-PVC pipe series details": "查看 U-PVC 管系列详情",
-        "View U-PVC fittings details": "查看 U-PVC 管件详情",
-        "View Electricity Pipe details": "查看电力管详情",
-        "View HDPE Pressure Pipe details": "查看 HDPE 压力管详情",
-        "View U-PVC Pressure Pipe details": "查看 U-PVC 压力管详情",
-        "View U-PVC pipe series details": "查看 U-PVC 管系列详情",
-        "View U-PVC fittings details": "查看 U-PVC 管件详情",
-        "View Electricity Pipe details": "查看电力管详情",
-        "View HDPE pipe series details": "查看 HDPE 管系列详情",
-        "Product information": "产品信息",
-        "Application information": "应用信息",
-        "Company profile": "公司简介",
-        "Industry dynamics": "行业动态",
-        "Corporate news": "公司新闻",
-        "Please select an enquiry type.": "请选择询价类型。",
-        "Product:": "产品：",
-        "Application:": "应用领域：",
-        "Subject:": "主题：",
-        "Name:": "姓名：",
-        "Email:": "邮箱：",
-        "Phone:": "电话：",
-        "Enquiry type:": "咨询类型：",
-        "Message:": "需求描述：",
-        "Engineering application:": "工程应用：",
-        "Ask about this product": "咨询此产品",
-        "Ask about this application": "咨询此应用领域",
-        "Send an enquiry": "发送询价",
-        "Product details": "产品详情",
-        "Application details": "应用详情",
-        "About Pipe World": "关于 Pipe World",
-        "No specific sizes or pressure ratings are listed here. Contact our team to confirm current specifications and availability.":
-          "此处未列明具体尺寸或压力等级，请联系我们确认当前规格及供货情况。",
-        "A pipe selection depends on the project design and local requirements. Contact our team to discuss suitable product options.":
-          "管材选择取决于项目设计和当地要求，欢迎联系我们讨论合适的产品方案。",
-        "PIPE WORLD (PTY) LTD was established in Botswana in 2019 and provides pre-sales consultation, after-sales service and technical support.":
-          "PIPE WORLD (PTY) LTD 于 2019 年在博茨瓦纳成立，提供售前咨询、售后服务及技术支持。",
-        "Pipe World describes its manufacturing approach as using advanced pipeline manufacturing technology, automated production and ongoing product development.":
-          "Pipe World 介绍其制造方式包括先进管材制造技术、自动化生产及持续的产品开发。",
-        "The company profile states that PIPE WORLD (PTY) LTD was established in Botswana in 2019 and offers customer service from pre-sales consultation to technical support.":
-          "公司资料显示，PIPE WORLD (PTY) LTD 于 2019 年在博茨瓦纳成立，并提供售前咨询及技术支持等客户服务。",
-        "Civil building pipeline": "民用建筑管道",
-        "Municipal engineering pipelines": "市政工程管道",
-        "Home decoration piping": "家装管道",
-        "Agricultural pipes": "农业管道",
-        "This application can involve water supply, drainage and ventilation in buildings. Confirm the appropriate pipe type and specifications with the project designer.":
-          "建筑管道可用于给水、排水和通风等场景。具体管材类型和规格请与项目设计方确认。",
-        "Municipal pipeline projects may include public water and drainage infrastructure. Product selection should follow the engineering design and applicable standards.":
-          "市政管道项目可能涉及公共给水及排水基础设施。产品选择应遵循工程设计及适用标准。",
-        "Home piping requirements vary by renovation plan and building layout. Confirm the intended use and specifications before ordering.":
-          "家装管道需求因装修方案和建筑布局而异，订购前请确认用途及规格。",
-        "Agricultural piping may be used in farm water supply and irrigation projects. Contact us to discuss the project requirements and available products.":
-          "农业管道可用于农田供水及灌溉项目，欢迎联系我们讨论项目需求和可供产品。",
-        "This is the information currently available on the company website. Contact Pipe World for product specifications, stock availability or project-specific guidance.":
-          "以上为公司网站当前公开的信息。如需产品规格、库存情况或项目建议，请联系 Pipe World。",
-        "The company introduction states that Pipe World was established in Botswana in 2019. Contact the team for current company, product and service information.":
-          "公司介绍显示，Pipe World 于 2019 年在博茨瓦纳成立。如需了解最新公司、产品及服务信息，请联系团队。",
-        "Back to top": "返回顶部",
-        "Open navigation menu": "打开导航菜单",
-        "Close navigation menu": "关闭导航菜单",
-        "Pipe World home": "Pipe World 首页",
-        "Main navigation": "主导航",
-        "Filter products": "筛选产品",
-        "Factory equipment": "工厂设备",
-        "Customer service": "客户服务",
-        "切换到中文": "切换到中文",
-        "Enquire about U-PVC Pressure Pipe": "咨询 U-PVC 压力管",
-        "Enquire about U-PVC pipe series": "咨询 U-PVC 管系列",
-        "Enquire about U-PVC fittings": "咨询 U-PVC 管件",
-        "Enquire about Electricity Pipe": "咨询电力管",
-        "Enquire about HDPE Pressure Pipe": "咨询 HDPE 压力管",
-        "U-PVC pressure pipe product": "U-PVC 压力管产品",
-        "U-PVC pipe series": "U-PVC 管系列",
-        "U-PVC pipe and fittings": "U-PVC 管材及管件",
-        "Electrical conduit pipe": "电力套管",
-        "HDPE pressure pipe product": "HDPE 压力管产品",
-        "HDPE pipe series": "HDPE 管系列",
-        "Pipe World team and facilities": "Pipe World 团队与厂房",
-        "Manufacturer and supplier · Established 2019": "制造商与供应商 · 成立于 2019 年",
-        "PIPE WORLD · SELEBI-PHIKWE & GABORONE": "PIPE WORLD · Selebi-Phikwe 与哈博罗内",
-        "U-PVC & HDPE Pressure Pipes": "U-PVC 与 HDPE 压力管",
-        "and Electrical Conduit": "及电气套管",
-        "PIPE WORLD (PTY) LTD manufactures and supplies U-PVC pressure pipes, HDPE pressure pipes and electrical conduit from its manufacturing plant in Selebi-Phikwe, Botswana. Sales office in Gaborone.":
-          "PIPE WORLD (PTY) LTD 在博茨瓦纳 Selebi-Phikwe 的制造厂生产并供应 U-PVC 压力管、HDPE 压力管及电气套管。销售办事处位于哈博罗内。",
-        "Pipe manufacturer and supplier in Gaborone": "博茨瓦纳管材制造商与供应商",
-        "Manufacturing plant: Selebi-Phikwe": "制造厂：Selebi-Phikwe",
-        "Sales office: Gaborone (Plot 54225, Block 3)": "销售办事处：哈博罗内（Plot 54225, Block 3）",
-        "Sales office: Gaborone (Plot 54225, Block 3), Botswana": "销售办事处：博茨瓦纳哈博罗内（Plot 54225, Block 3）",
-        "Sales office: Gaborone (Plot 54225, Block 3). PIPE WORLD (PTY) LTD manufactures and supplies U-PVC pressure pipes, HDPE pressure pipes and electrical conduit. Established in 2019.":
-          "销售办事处：哈博罗内（Plot 54225, Block 3）。PIPE WORLD (PTY) LTD 制造并供应 U-PVC 压力管、HDPE 压力管及电气套管，公司成立于 2019 年。",
-        "Established in 2019, PIPE WORLD (PTY) LTD is a manufacturer and supplier of U-PVC pressure pipes, HDPE pressure pipes and electrical conduit. Manufacturing plant: Selebi-Phikwe. Sales office: Gaborone (Plot 54225, Block 3).":
-          "PIPE WORLD (PTY) LTD 于 2019 年成立，是 U-PVC 压力管、HDPE 压力管及电气套管的制造商和供应商。制造厂：Selebi-Phikwe。销售办事处：哈博罗内（Plot 54225, Block 3）。",
-        "Enquiries are relevant to contractors, government procurement teams, agricultural users and distributors. For a product enquiry, provide the intended use, required product, specification, quantity and delivery location.":
-          "产品咨询面向承包商、政府工程采购方、农业用户及经销商。咨询产品时，请提供用途、所需产品、规格、数量和交付地点。",
-        "PIPE WORLD (PTY) LTD is a manufacturer and supplier of U-PVC pressure pipes, HDPE pressure pipes and electrical conduit. Established in 2019, with its manufacturing plant in Selebi-Phikwe and sales office in Gaborone.":
-          "PIPE WORLD (PTY) LTD 是 U-PVC 压力管、HDPE 压力管及电气套管的制造商和供应商。公司成立于 2019 年，制造厂位于 Selebi-Phikwe，销售办事处位于哈博罗内。",
-        "PIPE WORLD (PTY) LTD manufactures and supplies U-PVC pressure pipes, HDPE pressure pipes and electrical conduit. Established in 2019.":
-          "PIPE WORLD (PTY) LTD 制造并供应 U-PVC 压力管、HDPE 压力管及电气套管。公司成立于 2019 年。",
-        "Factory": "工厂",
-        "Manufacturing": "制造",
-        "Selebi-Phikwe · Gaborone": "Selebi-Phikwe · 哈博罗内",
-        "— BOBS product licences are SM/24-12 for PVC-U pipes (valid to August 2027) and SM/24-20 for PE pipes (valid to December 2027).":
-          "— BOBS 产品许可证：SM/24-12 适用于 PVC-U 管（有效期至 2027 年 8 月），SM/24-20 适用于 PE 管（有效期至 2027 年 12 月）。",
-        "Manufacturing plant: Selebi-Phikwe. Sales office: Gaborone (Plot 54225, Block 3).":
-          "制造厂：Selebi-Phikwe。销售办事处：哈博罗内（Plot 54225, Block 3）。",
-        "Confirm current dimensions, pressure ratings, applicable standards, documentation, availability and delivery arrangements with PIPE WORLD before specifying or ordering.":
-          "在编制规格或订购前，请向 PIPE WORLD 确认当前尺寸、压力等级、适用标准、文件、供货情况及交付安排。",
-        "Product range": "产品范围",
-        "U-PVC pressure pipes, HDPE pressure pipes and electrical conduit. Confirm current dimensions, pressure classes and applicable standards against the project specification.":
-          "U-PVC 压力管、HDPE 压力管及电气套管。当前尺寸、压力等级及适用标准需根据项目规格确认。",
-        "Manufacturer and supplier": "制造商与供应商",
-        "Manufacturer": "制造商",
-        "Supplier": "供应商",
-        "Electrical Conduit": "电气套管",
-        "Electrical conduit": "电气套管",
-        "Electrical conduit pipe": "电气套管",
-        "Enquiries are welcome from contractors, government procurement teams, agricultural users and distributors.":
-          "欢迎承包商、政府工程采购方、农业用户及经销商咨询。",
-        "Contractors": "承包商",
-        "Government procurement": "政府工程采购",
-        "Agricultural users": "农业用户",
-        "Distributors": "经销商",
-        "Project references": "项目参考",
-        "Selected projects": "项目案例",
-        "Project references may be published here once details and permission to publish are confirmed.":
-          "在项目详情及发布许可确认后，可在此发布项目参考信息。",
-        "Manufacturing": "制造",
-        "Manufacturing plant: Selebi-Phikwe": "制造厂：Selebi-Phikwe",
-        "Factory and equipment": "厂房与设备",
-        "Company and product documentation": "公司及产品文件",
-        "For procurement enquiries": "采购咨询",
-        "News and information": "新闻与资讯",
-        "Company updates": "公司动态",
-        "Publish verified company updates and industry information here.": "在此发布经核实的公司动态及行业信息。",
-        "For a project enquiry": "项目咨询",
-        "Include these details in your request": "提交咨询时请提供以下信息",
-        "Enquiry requirements": "询价所需信息",
-        "PRODUCT": "产品",
-        "SPECIFICATION": "规格",
-        "QUANTITY": "数量",
-        "DELIVERY LOCATION": "交付地点",
-        "Request product information": "索取产品信息",
-        "Send your project or procurement requirements for confirmation of current product details.":
-          "请发送项目或采购需求，以便确认当前产品详情。",
-        "Visit PIPE WORLD": "访问 PIPE WORLD",
-        "Coordinates": "坐标",
-        "Business hours": "营业时间",
-        "Include the product, required specification, quantity and delivery location.":
-          "请提供产品、所需规格、数量和交付地点。",
-        "Manufacturer and supplier of U-PVC pressure pipes, HDPE pressure pipes and electrical conduit. Established in 2019. Manufacturing plant: Selebi-Phikwe. Sales office: Gaborone (Plot 54225, Block 3).":
-          "PIPE WORLD (PTY) LTD 于 2019 年成立，是 U-PVC 压力管、HDPE 压力管及电气套管的制造商与供应商。制造厂：Selebi-Phikwe。销售办事处：哈博罗内（Plot 54225, Block 3）。",
-        "Established 2019": "成立于 2019 年",
-        "Company and product documents": "公司及产品文件",
-        "Project enquiries": "项目咨询",
-        "Factory image": "工厂图片",
-        "Gaborone, Botswana · Established 2019": "博茨瓦纳哈博罗内 · 成立于 2019 年",
-        "PIPE WORLD factory image": "PIPE WORLD 工厂图片",
-        "PIPE WORLD manufacturing facility": "PIPE WORLD 制造厂房",
-        "PIPE WORLD pipe products and applications": "PIPE WORLD 管材产品及应用",
-        "Factory images": "工厂图片"
-      };
 
-      const originalTextNodes = new Map();
-      const originalImageAlts = new Map();
       const factoryGalleryFiles = [
         "upvc-pipe-sections-01.jpg",
         "upvc-pipe-sections-02.jpg",
@@ -5222,36 +4828,12 @@
         "raw-material-mixer-02.jpg"
       ];
       const heroSlideCaptions = [
-        { en: "PIPE WORLD · Botswana delivery", zh: "PIPE WORLD · 博茨瓦纳运输" },
-        { en: "U-PVC pressure pipes", zh: "U-PVC 压力管" },
-        { en: "HDPE pressure pipes", zh: "HDPE 压力管" },
-        { en: "Electrical conduit", zh: "电气套管" }
+        "PIPE WORLD · Botswana delivery",
+        "U-PVC pressure pipes",
+        "HDPE pressure pipes",
+        "Electrical conduit"
       ];
-      heroSlideCaptions[3] = { en: "Quality testing lab", zh: "质量检测实验室" };
-
-      const localizedAttributes = [
-        [".brand", "aria-label", "Pipe World home", "Pipe World 首页"],
-        [".menu-toggle", "aria-label", "Open navigation menu", "打开导航菜单"],
-        [".nav-links", "aria-label", "Main navigation", "主导航"],
-        [".hero-controls", "aria-label", "Homepage image slideshow controls", "首页图片轮播控制"],
-        [".hero-dot-controls", "aria-label", "Choose slide", "选择幻灯片"],
-        ["#hero-previous", "aria-label", "Previous slide", "上一张"],
-        ["#hero-next", "aria-label", "Next slide", "下一张"],
-        [".factory-gallery-pagination", "aria-label", "Factory gallery pages", "工厂图库分页"],
-        [".search-label", "for", "search-input", "search-input"],
-        ["#search-input", "placeholder", "Search products and applications", "搜索产品或应用领域"],
-        ['.search-box button', "aria-label", "Search products", "搜索产品"],
-        [".product-tabs", "aria-label", "Filter products", "筛选产品"],
-        [".equipment-grid", "aria-label", "Factory images", "工厂图片"],
-        [".customer-band", "aria-label", "Project enquiries", "项目咨询"],
-        [".customer-logos", "aria-label", "Enquiry requirements", "询价所需信息"],
-        [".back-to-top", "aria-label", "Back to top", "返回顶部"],
-        [".whatsapp-float", "aria-label", "Contact PIPE WORLD on WhatsApp", "通过 WhatsApp 联系 PIPE WORLD"],
-        [".contact-map iframe", "title", "Google Maps location for PIPE WORLD, Plot 54225, Block 3, Gaborone", "PIPE WORLD 地图位置：博茨瓦纳哈博罗内 Block 3，Plot 54225"],
-        [".dialog-close", "aria-label", "Close details", "关闭详情"]
-      ];
-      const originalTitle = document.title;
-      const originalDescription = document.querySelector('meta[name="description"]').content;
+      heroSlideCaptions[3] = "Quality testing lab";
 
       const details = {
         application: {
@@ -5353,10 +4935,6 @@
         },
       };
 
-      function normalizeText(value) {
-        return value.trim().replace(/\s+/g, " ");
-      }
-
       const heroElement = document.querySelector(".hero");
       const heroSlides = [...document.querySelectorAll(".hero-slide")];
       const heroSlidePickers = [...document.querySelectorAll(".hero-slide-picker")];
@@ -5373,9 +4951,8 @@
       let factoryGalleryPage = 0;
       let factoryGalleryPageSize = window.matchMedia("(max-width: 720px)").matches ? 4 : 8;
 
-      function renderFactoryGallery(language = currentLanguage()) {
+      function renderFactoryGallery() {
         factoryGalleryGrid.replaceChildren();
-        const isChinese = language === "zh";
         const pageCount = Math.ceil(factoryGalleryFiles.length / factoryGalleryPageSize);
         factoryGalleryPage = Math.min(factoryGalleryPage, pageCount - 1);
         const firstFileIndex = factoryGalleryPage * factoryGalleryPageSize;
@@ -5387,8 +4964,8 @@
         visibleFiles.forEach((fileName, pageIndex) => {
           const index = firstFileIndex + pageIndex;
           const itemNumber = String(index + 1).padStart(2, "0");
-          const caption = isChinese
-            ? `工厂图片 ${itemNumber}`
+          const caption = window.t
+            ? window.t("Factory image {number}", { number: itemNumber })
             : `Factory image ${itemNumber}`;
           const imagePath = `assets/factory-gallery/${fileName}`;
           const item = document.createElement("figure");
@@ -5402,10 +4979,9 @@
 
           const image = document.createElement("img");
           image.src = imagePath;
-          const description = fileName.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ");
-          image.alt = isChinese
-            ? `Pipe World ${description}`
-            : `PIPE WORLD factory ${description}`;
+          image.alt = window.t
+            ? window.t("Pipe World factory gallery photo {number}", { number: itemNumber })
+            : `Pipe World factory gallery photo ${itemNumber}`;
           image.loading = "lazy";
           image.decoding = "async";
 
@@ -5417,12 +4993,12 @@
         });
         factoryGalleryPrevious.disabled = factoryGalleryPage === 0;
         factoryGalleryNext.disabled = factoryGalleryPage >= pageCount - 1;
-        factoryGalleryPageStatus.textContent = isChinese
-          ? `第 ${factoryGalleryPage + 1} / ${pageCount} 页`
+        factoryGalleryPageStatus.textContent = window.t
+          ? window.t("Page {page} of {total}", { page: factoryGalleryPage + 1, total: pageCount })
           : `Page ${factoryGalleryPage + 1} of ${pageCount}`;
       }
 
-      function showHeroSlide(index, language = currentLanguage()) {
+      function showHeroSlide(index) {
         if (heroSlides.length === 0) return;
         activeHeroSlide = (index + heroSlides.length) % heroSlides.length;
 
@@ -5432,10 +5008,16 @@
           picker.setAttribute("aria-pressed", String(pickerIndex === activeHeroSlide));
           picker.setAttribute(
             "aria-label",
-            language === "zh" ? `显示第 ${pickerIndex + 1} 张图片` : `Show slide ${pickerIndex + 1}`
+            window.t
+              ? window.t("Show slide {number}", { number: pickerIndex + 1 })
+              : `Show slide ${pickerIndex + 1}`
           );
         });
-        if (heroCaption) heroCaption.textContent = heroSlideCaptions[activeHeroSlide][language];
+        if (heroCaption) {
+          heroCaption.textContent = window.t
+            ? window.t(heroSlideCaptions[activeHeroSlide])
+            : heroSlideCaptions[activeHeroSlide];
+        }
       }
 
       function updateHeroTimer() {
@@ -5453,65 +5035,6 @@
           showHeroSlide(activeHeroSlide + 1);
           updateHeroTimer();
         }, 6000);
-      }
-
-      function setLanguage(language) {
-        const isChinese = language === "zh";
-        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-        let textNode = walker.nextNode();
-
-        while (textNode) {
-          if (!originalTextNodes.has(textNode)) originalTextNodes.set(textNode, textNode.nodeValue);
-          const original = originalTextNodes.get(textNode);
-          const normalized = normalizeText(original);
-          const translation = translations[normalized];
-          if (isChinese && translation) {
-            const leading = original.match(/^\s*/)[0];
-            const trailing = original.match(/\s*$/)[0];
-            textNode.nodeValue = `${leading}${translation}${trailing}`;
-          } else {
-            textNode.nodeValue = original;
-          }
-          textNode = walker.nextNode();
-        }
-
-        localizedAttributes.forEach(([selector, attribute, english, chinese]) => {
-          const element = document.querySelector(selector);
-          if (element) element.setAttribute(attribute, isChinese ? chinese : english);
-        });
-
-        document.querySelectorAll("img[alt]").forEach((image) => {
-          if (!originalImageAlts.has(image)) originalImageAlts.set(image, image.alt);
-          const originalAlt = originalImageAlts.get(image);
-          image.alt = isChinese ? translations[originalAlt] || originalAlt : originalAlt;
-        });
-
-        document.documentElement.lang = isChinese ? "zh-CN" : "en";
-        renderFactoryGallery(language);
-        showHeroSlide(activeHeroSlide, language);
-        updateHeroTimer();
-        document.title = isChinese ? "博茨瓦纳 U-PVC、HDPE 管材及电气套管 | PIPE WORLD" : originalTitle;
-        document.querySelector('meta[name="description"]').content = isChinese
-          ? "PIPE WORLD (PTY) LTD 是一家位于博茨瓦纳哈博罗内的 U-PVC 压力管、HDPE 压力管及电气套管制造商和供应商，成立于 2019 年。"
-          : originalDescription;
-        languageButton.textContent = isChinese ? "English" : "中文";
-        languageButton.lang = isChinese ? "en" : "zh";
-        languageButton.setAttribute("aria-label", isChinese ? "Switch to English" : "切换到中文");
-        languageButton.setAttribute("aria-pressed", String(isChinese));
-        document.querySelectorAll("[data-detail-kind][aria-label]").forEach((link) => {
-          const label = link.getAttribute("aria-label");
-          if (isChinese) {
-            if (!link.dataset.englishLabel) link.dataset.englishLabel = label;
-            link.setAttribute("aria-label", translations[link.dataset.englishLabel] || link.dataset.englishLabel);
-          } else if (link.dataset.englishLabel) {
-            link.setAttribute("aria-label", link.dataset.englishLabel);
-          }
-        });
-        if (activeDetail) renderDetail(activeDetail.kind, activeDetail.id, activeDetail.element);
-        renderPublishedCases();
-        if (inquiryMessage.value === previousPrefilledMessage && previousPrefilledMessage) {
-          prepareInquiry(inquiryType.value, inquirySubject.value);
-        }
       }
 
       const menuButton = document.querySelector(".menu-toggle");
@@ -5608,7 +5131,11 @@
           link.dataset.detailId = projectCase.id;
           link.setAttribute(
             "aria-label",
-            language === "zh" ? `查看案例：${projectCase.title_zh}` : `Read case: ${projectCase.title_en}`
+            window.t
+              ? window.t("Read case: {title}", {
+                title: language === "zh" ? projectCase.title_zh : projectCase.title_en
+              })
+              : `Read case: ${projectCase.title_en}`
           );
 
           const imageContainer = document.createElement("div");
@@ -5693,7 +5220,7 @@
         inquiryButton.dataset.inquirySubject = entry.subject;
         inquiryButton.setAttribute(
           "aria-label",
-          currentLanguage() === "zh" ? `咨询：${copy.title}` : `Enquire about ${copy.title}`
+          window.t ? window.t("Enquire about {title}", { title: copy.title }) : `Enquire about ${copy.title}`
         );
         detailOpener = element;
         if (!detailDialog.open) detailDialog.showModal();
@@ -5702,13 +5229,11 @@
       function prepareInquiry(type, subject) {
         inquiryType.value = type;
         inquirySubject.value = subject || "";
-        const englishMessage = subject
-          ? `I would like to enquire about ${subject}.`
+        const nextPrefill = subject
+          ? window.t
+            ? window.t("I would like to enquire about {subject}.", { subject })
+            : `I would like to enquire about ${subject}.`
           : "";
-        const chineseMessage = subject
-          ? `我想咨询：${subject}。`
-          : "";
-        const nextPrefill = currentLanguage() === "zh" ? chineseMessage : englishMessage;
 
         if (!inquiryMessage.value.trim() || inquiryMessage.value === previousPrefilledMessage) {
           inquiryMessage.value = nextPrefill;
@@ -5759,12 +5284,6 @@
 
         return result;
       }
-
-      languageButton.addEventListener("click", () => {
-        const nextLanguage = document.documentElement.lang === "en" ? "zh" : "en";
-        setLanguage(nextLanguage);
-        setNavigationOpen(false);
-      });
 
       menuButton.addEventListener("click", () => {
         setNavigationOpen(!navigation.classList.contains("is-open"));
@@ -5868,6 +5387,11 @@
         inquiryMessage.focus({ preventScroll: true });
       });
 
+      const setInquiryStatus = (key) => {
+        inquiryStatus.dataset.i18n = key;
+        inquiryStatus.textContent = window.t(key);
+      };
+
       inquiryForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         if (!inquiryForm.reportValidity()) return;
@@ -5876,23 +5400,23 @@
         const submitLabel = submitButton.querySelector(".submit-label");
         submitButton.disabled = true;
         submitButton.classList.add("is-loading");
-        submitLabel.textContent = "Sending...";
+        submitLabel.textContent = window.t("Sending...");
         inquiryStatus.hidden = false;
         inquiryStatus.dataset.state = "loading";
-        inquiryStatus.textContent = "Submitting your enquiry...";
+        setInquiryStatus("Submitting your enquiry...");
 
         try {
           const result = await submitInquiry(inquiryForm);
           inquiryStatus.dataset.state = "success";
-          inquiryStatus.textContent = "Thanks, we'll be in touch shortly.";
+          setInquiryStatus("Thanks, we'll be in touch shortly.");
           inquiryForm.reset();
         } catch (error) {
           inquiryStatus.dataset.state = "error";
-          inquiryStatus.textContent = error.message || "Submission failed. Please try again.";
+          setInquiryStatus(error.message || "Submission failed. Please try again.");
         } finally {
           submitButton.disabled = false;
           submitButton.classList.remove("is-loading");
-          submitLabel.textContent = "Send Enquiry";
+          submitLabel.textContent = window.t("Send Enquiry");
         }
       });
 
@@ -5946,9 +5470,17 @@
         factoryGalleryPage = 0;
         renderFactoryGallery();
       });
-      renderFactoryGallery();
       showHeroSlide(0);
       updateHeroTimer();
+      document.addEventListener("pipeworld:languagechange", () => {
+        renderFactoryGallery();
+        showHeroSlide(activeHeroSlide);
+        renderPublishedCases();
+        if (activeDetail) renderDetail(activeDetail.kind, activeDetail.id, activeDetail.element);
+        if (inquiryMessage.value === previousPrefilledMessage && previousPrefilledMessage) {
+          prepareInquiry(inquiryType.value, inquirySubject.value);
+        }
+      });
 
       const topbar = document.querySelector(".topbar");
       let topbarFramePending = false;

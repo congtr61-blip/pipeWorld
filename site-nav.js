@@ -6,13 +6,20 @@ document.querySelectorAll(".topbar").forEach((topbar) => {
   const closeMenu = () => {
     navigation.classList.remove("is-open");
     menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "Open navigation menu");
+    menuButton.setAttribute("aria-label", window.siteI18n?.t("Open navigation menu") || "Open navigation menu");
   };
 
   menuButton.addEventListener("click", () => {
     const isOpen = navigation.classList.toggle("is-open");
     menuButton.setAttribute("aria-expanded", String(isOpen));
-    menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    const label = isOpen ? "Close navigation menu" : "Open navigation menu";
+    menuButton.setAttribute("aria-label", window.siteI18n?.t(label) || label);
+  });
+
+  document.addEventListener("pipeworld:languagechange", () => {
+    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+    const label = isOpen ? "Close navigation menu" : "Open navigation menu";
+    menuButton.setAttribute("aria-label", window.siteI18n?.t(label) || label);
   });
 
   navigation.addEventListener("click", (event) => {

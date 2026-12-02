@@ -66,7 +66,9 @@
       }
     </style>
     <link rel="stylesheet" href="site.css" />
+    <script src="site-translations.js" defer></script>
     <script src="site-nav.js" defer></script>
+    <script src="site-i18n.js" defer></script>
   </head>
   <body>
     <div class="topline">
@@ -91,6 +93,7 @@
           <a href="faq.html">FAQs</a>
           <a href="index.html#contact">Contact</a>
           <a class="nav-contact" href="index.html#contact">Get a Quote</a>
+          <button class="language-toggle" type="button" aria-label="Switch to Chinese" lang="zh">中文</button>
         </div>
       </nav>
     </header>
@@ -286,12 +289,13 @@
         const figure = document.createElement("figure");
         const link = document.createElement("a");
         const image = document.createElement("img");
-        const description = fileName.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ");
         link.href = `assets/factory-gallery/${fileName}`;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         image.src = `assets/factory-gallery/${fileName}`;
-        image.alt = `PIPE WORLD ${description}`;
+        image.alt = window.t
+          ? window.t("PIPE WORLD factory gallery image")
+          : "PIPE WORLD factory gallery image";
         image.loading = "lazy";
         image.decoding = "async";
         link.appendChild(image);

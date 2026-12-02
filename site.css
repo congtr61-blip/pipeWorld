@@ -13,7 +13,7 @@
   --blue-dark: #0876B2;
   --lime: var(--green);
   --pale: var(--bg-soft);
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
   color: var(--text);
   background: var(--white);
 }
@@ -34,11 +34,11 @@ button,
 input,
 select,
 textarea {
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
 }
 
 body * {
-  font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", "Segoe UI", Arial, sans-serif !important;
 }
 
 .topline {
@@ -68,7 +68,7 @@ h1,
 h2,
 h3 {
   color: var(--navy);
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
   letter-spacing: normal;
   line-height: 1.2;
 }
@@ -502,6 +502,17 @@ main .section li {
   text-shadow: 0 1px 6px rgba(15, 36, 56, 0.65);
 }
 
+.home-page .topbar .nav-links .language-toggle {
+  border-color: #fff;
+  background: #fff;
+  color: var(--navy) !important;
+  text-shadow: none;
+}
+
+.home-page .topbar .nav-links .language-toggle:hover {
+  color: var(--blue-dark) !important;
+}
+
 .home-page .topbar.is-scrolled .brand img {
   filter: brightness(0) invert(1) !important;
 }
@@ -748,6 +759,14 @@ textarea:focus-visible {
 
   .topbar .nav-links a[aria-current="page"] {
     color: var(--green) !important;
+  }
+
+  .home-page .topbar .nav-links .language-toggle,
+  .home-page .topbar .nav-links .language-toggle:hover {
+    border-color: rgba(255, 255, 255, 0.22);
+    background: transparent;
+    color: #fff !important;
+    text-shadow: none;
   }
 
   .topbar .nav-links a::after {
